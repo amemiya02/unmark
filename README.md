@@ -342,6 +342,8 @@ to it when `UNMARK_DEV_PIPE` is set. The screenshots above were made this way. S
   cancelled after 24 hours.
 - **Messages from the service** (for example tracking exclusion reasons) that the app doesn't
   recognise are shown in English.
+- **Elevated paths in 0.1.0.** ETW process tracing, USN journal reads and reboot-time deletion
+  are not yet covered by passing automated tests (see [CHANGELOG](CHANGELOG.md#known-issues)).
 
 ## Contributing
 

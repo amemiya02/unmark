@@ -44,6 +44,18 @@ The first public release.
   current user for development, live UI testing and screenshots.
 - **App icon and brand assets** in `assets/brand`.
 
+### Fixed (before release)
+
+- Pipe clients with a full administrator token (UAC turned off, the built-in Administrator
+  account, elevated clients) were treated as standard users.
+
+### Known issues
+
+- The elevated code paths are not yet verified by automated tests: the `[admin]` test cases
+  (ETW process tracing, USN journal reads, reboot-time deletion) fail or hang on the hosted CI
+  runner. Tracking without ETW (snapshots), uninstalling, quarantine and restore are covered by
+  the regular test suites.
+
 ### Security
 
 - The 0.1.0 binaries are **not Authenticode-signed**. Clients are trusted by install location,

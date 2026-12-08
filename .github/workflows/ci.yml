@@ -58,6 +58,7 @@ jobs:
         # Hosted runners are elevated, so the [admin] cases (ETW, USN, reboot deletions) can run
         # here. They are reported but do not fail the build while they are being stabilised.
         continue-on-error: true
+        timeout-minutes: 15
         shell: pwsh
         run: |
           foreach ($t in 'unmark_integration_tests', 'unmark_service_tests') {
