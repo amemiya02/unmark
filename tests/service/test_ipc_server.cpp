@@ -773,3 +773,23 @@ TEST_CASE("an audit integrity violation survives restarts and freezes the anchor
     REQUIRE(st);
     CHECK((*st)["database"]["auditChainValid"] == false);  // a restart does not launder it
 }
+
+TEST_CASE("administrators are recognised through a query-only identification token", "[service][security]") {
+    // The pipe server keeps each client's token as a TOKEN_QUERY-only identification copy.
+    // Admin detection must work on exactly that kind of token, for UAC-filtered tokens (via
+    // the linked token) and for full administrator tokens (UAC off, elevated clients) alike.
+    wil::unique_handle primary;
+    REQUIRE(::OpenProcessToken(::GetCurrentProcess(), TOKEN_QUERY | TOKEN_DUPLICATE, &primary));
+    HANDLE copy = nullptr;
+    REQUIRE(::DuplicateTokenEx(primary.get(), TOKEN_QUERY, nullptr, SecurityIdentification, TokenImpersonation, &copy));
+    wil::unique_handle query_only(copy);
+
+    const auto via_primary = security::token_is_admin_capable(primary.get());
+    const auto via_identification = security::token_is_admin_capable(query_only.get());
+    REQUIRE(via_primary);
+    REQUIRE(via_identification);
+    CHECK(*via_identification == *via_primary);
+    if (test::is_elevated()) {
+        CHECK(*via_identification);  // a full (elevated) administrator token
+    }
+}

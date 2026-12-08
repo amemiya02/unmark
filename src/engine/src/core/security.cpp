@@ -34,13 +34,25 @@ bool token_has_sid(HANDLE token, WELL_KNOWN_SID_TYPE type) {
     if (!::CreateWellKnownSid(type, nullptr, sid, &sid_size)) {
         return false;
     }
-    BOOL member = FALSE;
-    // CheckTokenMembership requires an impersonation token; duplicate if needed.
-    wil::unique_handle dup;
-    if (!::DuplicateToken(token, SecurityIdentification, &dup)) {
+    // CheckTokenMembership needs an impersonation token. Use one as it is: the service keeps
+    // client tokens as TOKEN_QUERY-only identification copies, which cannot be duplicated (that
+    // used to make every full administrator token, e.g. with UAC off, look like a non-admin).
+    // Only a primary token is duplicated, which needs TOKEN_DUPLICATE.
+    TOKEN_TYPE token_type{};
+    DWORD size = 0;
+    if (!::GetTokenInformation(token, TokenType, &token_type, sizeof(token_type), &size)) {
         return false;
     }
-    if (!::CheckTokenMembership(dup.get(), sid, &member)) {
+    HANDLE check = token;
+    wil::unique_handle dup;
+    if (token_type != TokenImpersonation) {
+        if (!::DuplicateToken(token, SecurityIdentification, &dup)) {
+            return false;
+        }
+        check = dup.get();
+    }
+    BOOL member = FALSE;
+    if (!::CheckTokenMembership(check, sid, &member)) {
         return false;
     }
     return member != FALSE;
