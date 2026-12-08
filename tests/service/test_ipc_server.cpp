@@ -29,6 +29,13 @@ using namespace unmark;
 using namespace unmark::service;
 using ipc::Json;
 
+// REQUIRE for a Result<T> that reports the error text when it fails.
+#define UM_REQUIRE_OK(expr)                                           \
+    do {                                                              \
+        const auto& um_require_ok_ = (expr);                          \
+        if (!um_require_ok_) FAIL(um_require_ok_.error().describe()); \
+    } while (false)
+
 namespace {
 
 struct Fixture {
@@ -313,7 +320,7 @@ TEST_CASE("track, plan, uninstall with a lock prompt, restore and audit over the
 
     // ---- tracked install ----
     const auto begun = client->call("tracking.begin", {{"displayName", "Contoso Tool"}, {"captureEtw", false}});
-    REQUIRE(begun);
+    UM_REQUIRE_OK(begun);
     const auto sid = (*begun)["sessionId"].get<std::int64_t>();
     CHECK(client->call("tracking.begin", {{"displayName", "second"}}).error().code == Errc::busy);
     test::write_text(f.install_dir + L"\\tool.exe", "MZ tool");
@@ -417,7 +424,7 @@ TEST_CASE("leftover removal only accepts the service's own findings", "[service]
     f.start(f.config());
     auto client = f.connect();
     const auto begun = client->call("tracking.begin", {{"displayName", "Fabrikam Notes"}, {"captureEtw", false}});
-    REQUIRE(begun);
+    UM_REQUIRE_OK(begun);
     const auto sid = (*begun)["sessionId"].get<std::int64_t>();
     test::write_text(f.root + L"\\Program Files\\Fabrikam\\Notes\\notes.exe", "MZ");
     REQUIRE(client->call("tracking.end", {{"sessionId", sid}}));
@@ -449,7 +456,7 @@ TEST_CASE("work interrupted by a service stop is recovered at the next start", "
     f.start(cfg);
     {
         auto client = f.connect();
-        REQUIRE(client->call("tracking.begin", {{"displayName", "Interrupted"}, {"captureEtw", false}}));
+        UM_REQUIRE_OK(client->call("tracking.begin", {{"displayName", "Interrupted"}, {"captureEtw", false}}));
     }
     // Simulate a crash: the session row stays 'tracking' (stop() would cancel it cleanly).
     {
@@ -656,9 +663,22 @@ TEST_CASE("state directory verification (policy trusting the test user)", "[serv
         CHECK_FALSE(std::filesystem::exists(state / L"db"));
         CHECK(std::filesystem::exists(dir.path() / L"elsewhere"));  // the link target is untouched
     }
-    SECTION("an existing directory with an inherited, shared DACL is not trusted") {
-        std::filesystem::create_directories(state);  // inherits TEMP's ACL: not provably private
+    SECTION("an existing directory that other users may write to is not trusted") {
+        std::filesystem::create_directories(state);
         test::write_text(state / L"db\\unmark.db", "planted");
+        // Shared like a folder below a world-writable parent (the inherited TEMP ACL is not
+        // shared everywhere: an elevated runner's TEMP is admin-only).
+        PSECURITY_DESCRIPTOR sd = nullptr;
+        REQUIRE(::ConvertStringSecurityDescriptorToSecurityDescriptorW(
+            (L"D:P(A;OICI;FA;;;" + me + L")(A;OICI;0x1301BF;;;BU)").c_str(), SDDL_REVISION_1, &sd, nullptr));
+        BOOL present = FALSE, defaulted = FALSE;
+        PACL dacl = nullptr;
+        ::GetSecurityDescriptorDacl(sd, &present, &dacl, &defaulted);
+        std::wstring s = state.wstring();
+        REQUIRE(::SetNamedSecurityInfoW(s.data(), SE_FILE_OBJECT,
+                                        DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION, nullptr,
+                                        nullptr, dacl, nullptr) == ERROR_SUCCESS);
+        ::LocalFree(sd);
         REQUIRE(secure_state_directory(state, policy));
         CHECK(asides() == 1);
         CHECK_FALSE(std::filesystem::exists(state / L"db\\unmark.db"));
@@ -729,7 +749,7 @@ TEST_CASE("an audit integrity violation survives restarts and freezes the anchor
     f.start(cfg);
     {
         auto client = f.connect();
-        REQUIRE(client->call("tracking.begin", {{"displayName", "Anchor"}, {"captureEtw", false}}));
+        UM_REQUIRE_OK(client->call("tracking.begin", {{"displayName", "Anchor"}, {"captureEtw", false}}));
     }
     f.host->stop();
     f.host.reset();
@@ -742,7 +762,7 @@ TEST_CASE("an audit integrity violation survives restarts and freezes the anchor
     auto st = client->call("system.status");
     REQUIRE(st);
     CHECK((*st)["database"]["auditChainValid"] == false);
-    REQUIRE(client->call("tracking.begin", {{"displayName", "after"}, {"captureEtw", false}}));  // appends rows
+    UM_REQUIRE_OK(client->call("tracking.begin", {{"displayName", "after"}, {"captureEtw", false}}));  // appends rows
     ::Sleep(700);  // a few maintenance ticks
     CHECK(f.reg.get_binary(L"Anchor", L"AuditAnchor") == anchor_before);  // never advanced over a bad chain
     f.host->stop();

@@ -862,17 +862,52 @@ TEST_CASE("the signer recorded at installation is required even when unverifiabl
     CHECK(signer_policy(platform, record, L"C:\\nowhere\\unmark-setup.exe").sha256.empty());
 }
 
+// Helper for the cross-process lock test below: run by that test as a separate process.
+TEST_CASE("(helper) hold the setup lock for a while", "[.lockholder]") {
+    // The parent polls with short-lived acquisitions of its own: retry until this one wins.
+    auto lock = SetupLock::acquire();
+    for (int i = 0; i < 100 && lock->state() != SetupLock::State::acquired; ++i) {
+        ::Sleep(50);
+        lock = SetupLock::acquire();
+    }
+    REQUIRE(lock->state() == SetupLock::State::acquired);
+    ::Sleep(20000);
+}
+
 TEST_CASE("only administrators can create the setup lock", "[setup][platform][security]") {
-    const auto lock = SetupLock::acquire();
+    auto lock = SetupLock::acquire();
     if (!test::is_elevated()) {
         // A standard (or UAC-filtered) user cannot create the Administrators-bound namespace,
         // so nobody but an administrator can squat the lock.
         CHECK(lock->state() == SetupLock::State::unavailable);
         INFO(lock->detail());
-    } else {
-        REQUIRE(lock->state() == SetupLock::State::acquired);
-        CHECK(SetupLock::acquire()->state() == SetupLock::State::held_elsewhere);
+        return;
     }
+    REQUIRE(lock->state() == SetupLock::State::acquired);
+    lock.reset();
+
+    // Another process holding the lock: this one must see it as held elsewhere.
+    wchar_t self[MAX_PATH]{};
+    REQUIRE(::GetModuleFileNameW(nullptr, self, MAX_PATH) > 0);
+    std::wstring cmdline = L"\"" + std::wstring(self) + L"\" \"[.lockholder]\"";
+    STARTUPINFOW si{};
+    si.cb = sizeof(si);
+    PROCESS_INFORMATION pi{};
+    REQUIRE(::CreateProcessW(self, cmdline.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi));
+    wil::unique_handle process(pi.hProcess);
+    wil::unique_handle thread(pi.hThread);
+    auto stop_holder = wil::scope_exit([&] {
+        ::TerminateProcess(process.get(), 0);
+        ::WaitForSingleObject(process.get(), 10000);
+    });
+    SetupLock::State seen = SetupLock::State::acquired;
+    for (int i = 0; i < 100 && seen != SetupLock::State::held_elsewhere; ++i) {
+        ::Sleep(100);
+        seen = SetupLock::acquire()->state();
+    }
+    CHECK(seen == SetupLock::State::held_elsewhere);
+    stop_holder.reset();
+    CHECK(SetupLock::acquire()->state() == SetupLock::State::acquired);  // released with the holder
 }
 
 TEST_CASE("child processes run by absolute path with bounded waits", "[setup][platform]") {
