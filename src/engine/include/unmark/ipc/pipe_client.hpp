@@ -16,6 +16,7 @@
 #include <mutex>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <thread>
 
 #include "unmark/core/error.hpp"
@@ -39,21 +40,44 @@ inline constexpr std::uint32_t k_client_pipe_access = 0x0012008B;
 // Identity of the process serving a pipe (the client-side anti-squatting check).
 struct ServerIdentity {
     std::uint32_t pid = 0;
-    std::wstring image_path;
+    std::wstring image_path;               // from the process, or from the SCM configuration
     std::optional<std::wstring> user_sid;  // empty when the token cannot be opened
 };
-[[nodiscard]] Result<ServerIdentity> pipe_server_identity(void* pipe);
 
 struct ServerVerification {
     // Production defaults: the server must be the registered Unmark service process.
     bool require_registered_service = true;   // server PID == SCM-reported PID of the service
     std::wstring service_name = L"UnmarkSvc";
     std::wstring image_file_name = L"unmark-service.exe";  // compared case-insensitively
-    bool require_local_system = true;          // enforced when the token is readable
+    bool require_local_system = true;          // token user, else the SCM account
     std::optional<std::uint32_t> expected_pid; // tests: the in-process server
 };
 
-[[nodiscard]] Status verify_server(void* pipe, const ServerVerification& policy);
+// What a client found out about the pipe server. Windows never lets a standard or UAC-filtered
+// token open a service process (not even with PROCESS_QUERY_LIMITED_INFORMATION), so for the
+// real service only the SCM facts are available to most callers.
+struct ServerFacts {
+    std::uint32_t pid = 0;                            // GetNamedPipeServerProcessId
+    std::optional<std::wstring> process_image;        // empty: OpenProcess was denied
+    std::optional<std::wstring> process_user_sid;     // the process token's user, when readable
+    std::optional<std::uint32_t> service_pid;         // SCM: process of the running service
+    std::optional<std::wstring> service_binary_path;  // SCM: lpBinaryPathName
+    std::optional<std::wstring> service_account;      // SCM: lpServiceStartName
+};
+
+// The executable of an SCM lpBinaryPathName: the text inside the first pair of quotes, or
+// (unquoted) everything up to the first whitespace. Empty, unterminated, relative or
+// otherwise malformed values give nullopt.
+[[nodiscard]] std::optional<std::wstring> image_from_service_binary_path(std::wstring_view binary_path);
+
+// The decision (pure). In order: expected PID; the SCM anchor (pipe server PID == registered
+// service PID); the image file name, from the process or, when the process could not be
+// opened and only then if the SCM anchor holds, from the SCM configuration; LocalSystem, from
+// the token or else the SCM account (always required on the SCM-only path).
+[[nodiscard]] Result<ServerIdentity> evaluate_server(const ServerFacts& facts, const ServerVerification& policy);
+
+// Gathers the facts about the server of `pipe` and evaluates them.
+[[nodiscard]] Result<ServerIdentity> verify_server(void* pipe, const ServerVerification& policy);
 
 struct ClientOptions {
     std::wstring pipe_name;

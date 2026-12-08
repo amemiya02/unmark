@@ -376,4 +376,113 @@ public class ClientTests
     [InlineData(@"C:\Temp\evil.exe", false)]
     [InlineData(@"C:\Temp\xunmark-service.exe", false)]
     public void ImageNameCheck(string path, bool expected) => Assert.Equal(expected, ServerVerifier.IsExpectedImage(path));
+
+    [Theory]
+    [InlineData(@"""C:\Program Files\Unmark\0.1.1\unmark-service.exe""", @"C:\Program Files\Unmark\0.1.1\unmark-service.exe")]
+    [InlineData(@"""C:\Program Files\Unmark\unmark-service.exe"" --service -x ""y z""", @"C:\Program Files\Unmark\unmark-service.exe")]
+    [InlineData(@"C:\Unmark\unmark-service.exe --service", @"C:\Unmark\unmark-service.exe")]
+    [InlineData(@"C:\Unmark\unmark-service.exe", @"C:\Unmark\unmark-service.exe")]
+    [InlineData(@"C:\Program Files\Unmark\unmark-service.exe", @"C:\Program")] // unquoted: up to the first space
+    [InlineData("", null)]
+    [InlineData(null, null)]
+    [InlineData(@"""", null)]
+    [InlineData(@"""""", null)]
+    [InlineData(@"""C:\Unmark\unmark-service.exe", null)]
+    [InlineData(@" C:\Unmark\unmark-service.exe", null)]
+    [InlineData("unmark-service.exe", null)]
+    [InlineData(@"""unmark-service.exe""", null)]
+    [InlineData(@"C:\a""b""\unmark-service.exe", null)]
+    public void ServiceBinaryPathIsParsedStrictly(string? binaryPath, string? expected) =>
+        Assert.Equal(expected, ServerVerifier.ImageFromServiceBinaryPath(binaryPath));
+
+    private const uint ServerPid = 4242;
+    private const string ServiceBinary = @"""C:\Program Files\Unmark\0.1.1\unmark-service.exe""";
+
+    // An elevated client: the process and its token are readable.
+    private static readonly ServerFacts ReadableProcess = new(
+        ServerPid, @"C:\Program Files\Unmark\0.1.1\unmark-service.exe", "S-1-5-18", ServerPid, ServiceBinary, "LocalSystem");
+
+    // A standard or UAC-filtered client: OpenProcess is denied, the SCM answers.
+    private static readonly ServerFacts AccessDenied = ReadableProcess with { ProcessImage = null, ProcessUserSid = null };
+
+    [Fact]
+    public void ServerCheckAcceptsTheRegisteredService()
+    {
+        ServerVerifier.Evaluate(ReadableProcess);
+        ServerVerifier.Evaluate(ReadableProcess with { ProcessUserSid = null }); // token unreadable: the SCM account decides
+        ServerVerifier.Evaluate(AccessDenied);
+        ServerVerifier.Evaluate(AccessDenied with { ServiceBinaryPath = @"""C:\Program Files\Unmark\0.1.1\UNMARK-SERVICE.EXE"" --service" });
+        ServerVerifier.Evaluate(AccessDenied with { ServiceAccount = "localsystem" });
+    }
+
+    [Fact]
+    public void ServerCheckRejectsWhatTheScmDoesNotVouchFor()
+    {
+        (string Reason, ServerFacts Facts)[] rejected =
+        [
+            ("squatter, process readable", ReadableProcess with { ServicePid = ServerPid + 1 }),
+            ("squatter, access denied", AccessDenied with { ServicePid = ServerPid + 1 }),
+            ("service not running", AccessDenied with { ServicePid = null }),
+            ("process image is not unmark-service.exe", ReadableProcess with { ProcessImage = @"C:\Users\me\Downloads\evil.exe" }),
+            ("process token is not LocalSystem", ReadableProcess with { ProcessUserSid = "S-1-5-21-1-2-3-1001" }),
+            ("token unreadable, SCM account is not LocalSystem",
+                ReadableProcess with { ProcessUserSid = null, ServiceAccount = @"NT AUTHORITY\LocalService" }),
+            ("access denied, SCM image is not unmark-service.exe",
+                AccessDenied with { ServiceBinaryPath = @"""C:\Program Files\Other\other-service.exe""" }),
+            ("access denied, SCM image is a lookalike",
+                AccessDenied with { ServiceBinaryPath = @"""C:\Program Files\Unmark\unmark-service.exe.evil.exe""" }),
+            ("access denied, SCM account is not LocalSystem", AccessDenied with { ServiceAccount = @"NT AUTHORITY\LocalService" }),
+            ("access denied, SCM account is empty", AccessDenied with { ServiceAccount = "" }),
+            ("access denied, SCM account unknown", AccessDenied with { ServiceAccount = null }),
+            ("access denied, unterminated quote", AccessDenied with { ServiceBinaryPath = @"""C:\Program Files\Unmark\unmark-service.exe" }),
+            ("access denied, unquoted path with spaces", AccessDenied with { ServiceBinaryPath = @"C:\Program Files\Unmark\unmark-service.exe" }),
+            ("access denied, relative path", AccessDenied with { ServiceBinaryPath = "unmark-service.exe" }),
+            ("access denied, SCM binary path unknown", AccessDenied with { ServiceBinaryPath = null }),
+        ];
+        foreach (var (reason, facts) in rejected)
+        {
+            Assert.True(Record.Exception(() => ServerVerifier.Evaluate(facts)) is ServerIdentityException, reason);
+        }
+    }
+
+    [Fact]
+    public void AccessDeniedWithoutTheRegisteredServiceAnchorIsRejected()
+    {
+        // Valid-looking SCM facts prove nothing without the PID anchor.
+        Assert.Throws<ServerIdentityException>(() => ServerVerifier.Evaluate(AccessDenied, requireRegisteredService: false));
+        Assert.Throws<ServerIdentityException>(() =>
+            ServerVerifier.Evaluate(AccessDenied with { ServicePid = null }, requireRegisteredService: false));
+        // Nor can the SCM account vouch for a readable process whose token is not readable.
+        Assert.Throws<ServerIdentityException>(() =>
+            ServerVerifier.Evaluate(ReadableProcess with { ProcessUserSid = null }, requireRegisteredService: false));
+        // Image and token readable: decided from the process alone.
+        ServerVerifier.Evaluate(ReadableProcess with { ServicePid = null }, requireRegisteredService: false);
+    }
+
+    [Theory]
+    [InlineData(4u, ServerPid, ServerPid)]   // SERVICE_RUNNING
+    [InlineData(4u, 0u, null)]               // running without a process: nothing to trust
+    [InlineData(1u, ServerPid, null)]        // SERVICE_STOPPED
+    [InlineData(2u, ServerPid, null)]        // SERVICE_START_PENDING: may not own its pipe yet
+    [InlineData(3u, ServerPid, null)]        // SERVICE_STOP_PENDING
+    [InlineData(5u, ServerPid, null)]        // SERVICE_CONTINUE_PENDING
+    [InlineData(6u, ServerPid, null)]        // SERVICE_PAUSE_PENDING
+    [InlineData(7u, ServerPid, null)]        // SERVICE_PAUSED
+    public void OnlyARunningServiceAnchorsThePipe(uint state, uint pid, uint? expected) =>
+        Assert.Equal(expected, ServerVerifier.RunningServicePid(state, pid));
+
+    [Theory]
+    [InlineData("LocalSystem", true)]
+    [InlineData("localsystem", true)]
+    [InlineData(@".\LocalSystem", true)]
+    [InlineData(@"NT AUTHORITY\SYSTEM", true)]
+    [InlineData(@"nt authority\system", true)]
+    [InlineData(@"NT AUTHORITY\LocalService", false)]
+    [InlineData(@"NT AUTHORITY\NetworkService", false)]
+    [InlineData(@".\Administrator", false)]
+    [InlineData("SYSTEM", false)]
+    [InlineData("", false)]
+    [InlineData(null, false)]
+    public void LocalSystemSpellingsMatchTheNativeClient(string? account, bool expected) =>
+        Assert.Equal(expected, ServerVerifier.IsLocalSystemAccount(account));
 }

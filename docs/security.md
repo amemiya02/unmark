@@ -82,7 +82,7 @@ free. This document lists the invariants the code keeps, and why.
   1. The image is on a local fixed volume, inside an admin-only install folder. This is checked before any file is opened, so a UNC or WebDAV path can't coerce authentication.
   2. The image carries an Authenticode signature pinned to the service's own signer, verified through a handle that doesn't follow links.
   3. The authorization decision is made.
-  - Development presets (`UNMARK_ALLOW_UNSIGNED_CLIENTS`) relax step 2.
+  - Builds that allow unsigned clients (`UNMARK_ALLOW_UNSIGNED_CLIENTS`: the unsigned 0.x releases and the development presets) skip step 2 unless the `RequireSignedClients` policy is set. Step 1 always applies; only LocalSystem clients are exempt. On an unsigned release, setting `RequireSignedClients` locks out every client except LocalSystem, because the service has no signer to pin.
 - **Resource limits.**
   - Handshake deadline: 5 s.
   - Connections: 64 in total. Connections still waiting to be identified: 16 in total, 2 per process, 4 per user. Identified connections: 8 per user.
@@ -93,8 +93,9 @@ free. This document lists the invariants the code keeps, and why.
   - Privileged clients' control messages (respond, cancel, status, ping, subscribe) get a lane of their own.
   - Privileged and standard work also run separately, so a standard user cannot starve prompt answers or cancellation.
 - **Server verification by clients.**
-  - Before sending a byte, the app and CLI check that the pipe server's PID is the one the Service Control Manager reports for `UnmarkSvc`.
+  - Before sending a byte, the app and CLI check that the pipe server's PID is the one the Service Control Manager reports for `UnmarkSvc`, and that the service is running. A squatter can't fake that, so it is checked first. (The service creates the first pipe instance exclusively and doesn't start if the name is taken, so a running service owns its pipe. A pending one may not yet.)
   - They also check that its image is `unmark-service.exe` and its account is LocalSystem.
+  - Windows never lets a standard or UAC-filtered user open a service process, not even to read its image name. For those callers the image comes from the service's SCM configuration (the executable in `lpBinaryPathName`: the quoted path, or an unquoted path up to the first space; anything else is rejected) and its configured account must be LocalSystem. The PID match is what ties that configuration to the pipe server; without it, a process that can't be opened is rejected.
 
 ## Installer and updater
 

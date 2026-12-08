@@ -9,16 +9,37 @@ using Windows.Win32.System.Threading;
 
 namespace Unmark.Client;
 
+/// <summary>What a client found out about the pipe server; <see cref="ServerVerifier.Evaluate"/> decides on it.</summary>
+/// <param name="Pid">GetNamedPipeServerProcessId.</param>
+/// <param name="ProcessImage">The server's image path; null when OpenProcess was denied (always so for the LocalSystem
+/// service and a non-elevated caller).</param>
+/// <param name="ProcessUserSid">The user of the server's token, when readable.</param>
+/// <param name="ServicePid">SCM: the process of the running UnmarkSvc service; null when it is not running.</param>
+/// <param name="ServiceBinaryPath">SCM: the service's lpBinaryPathName.</param>
+/// <param name="ServiceAccount">SCM: the service's lpServiceStartName.</param>
+public sealed record ServerFacts(
+    uint Pid,
+    string? ProcessImage,
+    string? ProcessUserSid,
+    uint? ServicePid,
+    string? ServiceBinaryPath,
+    string? ServiceAccount);
+
 /// <summary>
 /// Anti pipe-squatting check, run on a freshly connected pipe before any data is sent:
 /// the server PID must be the PID the Service Control Manager reports for the running
 /// UnmarkSvc service (a squatter cannot fake that), its image must be unmark-service.exe and it must run
-/// as LocalSystem (from its token when readable, otherwise from the service configuration).
+/// as LocalSystem. Windows never lets a standard or UAC-filtered token open a service process (not even with
+/// PROCESS_QUERY_LIMITED_INFORMATION), so for such callers the image and the account come from the service's SCM
+/// configuration, which the PID match ties to the pipe server.
 /// </summary>
 public static class ServerVerifier
 {
     public const string ExpectedImageName = "unmark-service.exe";
     public const string ServiceName = "UnmarkSvc";
+    private const string LocalSystemSid = "S-1-5-18";
+    private const int ErrorAccessDenied = 5;
+    private const uint ServiceRunningState = 4; // SERVICE_RUNNING
 
     public static void Verify(PipeStream pipe)
     {
@@ -27,12 +48,130 @@ public static class ServerVerifier
             throw new ServerIdentityException(
                 $"Could not determine the pipe server process (error {Marshal.GetLastWin32Error()}).");
         }
-        VerifyRegisteredService(pid);
-        VerifyProcess(pid);
+        Evaluate(GatherFacts(pid));
     }
 
-    /// <summary>The pipe server must be the process of the running UnmarkSvc service.</summary>
-    public static unsafe void VerifyRegisteredService(uint pid)
+    /// <summary>
+    /// The decision (pure). In order: the SCM anchor (pipe server PID == service PID); the image file name, from the
+    /// process or, when the process could not be opened and only with the anchor, from the SCM configuration;
+    /// LocalSystem, from the token or else from the SCM account.
+    /// </summary>
+    /// <param name="requireRegisteredService">Always true in the app; false only to test the decision without the anchor.</param>
+    public static void Evaluate(ServerFacts facts, bool requireRegisteredService = true)
+    {
+        if (requireRegisteredService)
+        {
+            if (facts.ServicePid is not { } servicePid)
+            {
+                throw new ServerIdentityException($"The {ServiceName} service is not running; refusing to talk to the pipe.");
+            }
+            if (servicePid != facts.Pid)
+            {
+                throw new ServerIdentityException(
+                    $"The pipe is served by process {facts.Pid}, but the {ServiceName} service runs as process {servicePid}. Refusing to talk to it.");
+            }
+        }
+
+        var image = facts.ProcessImage;
+        if (image is null)
+        {
+            if (!requireRegisteredService)
+            {
+                throw new ServerIdentityException(
+                    $"Cannot inspect pipe server process {facts.Pid} (access denied) and no registered service vouches for it; refusing to connect.");
+            }
+            image = ImageFromServiceBinaryPath(facts.ServiceBinaryPath) ?? throw new ServerIdentityException(
+                $"Cannot determine the executable of the {ServiceName} service from its configuration ('{facts.ServiceBinaryPath}'). Refusing to talk to it.");
+        }
+        if (!IsExpectedImage(image))
+        {
+            throw new ServerIdentityException(
+                $"The pipe is served by '{image}', not {ExpectedImageName}. Refusing to talk to it.");
+        }
+
+        if (facts.ProcessUserSid is { } sid)
+        {
+            if (!string.Equals(sid, LocalSystemSid, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ServerIdentityException(
+                    $"The pipe server '{image}' is running as {sid}, not LocalSystem. Refusing to talk to it.");
+            }
+        }
+        else if (!requireRegisteredService)
+        {
+            throw new ServerIdentityException(
+                $"Cannot read the account of pipe server process {facts.Pid} and no registered service vouches for it; refusing to connect.");
+        }
+        else if (!IsLocalSystemAccount(facts.ServiceAccount))
+        {
+            // The token of a SYSTEM process is unreadable for standard users (always): the account the service is
+            // configured to run as decides, and only the anchor makes that configuration the server's.
+            throw new ServerIdentityException(
+                $"The {ServiceName} service is configured to run as '{facts.ServiceAccount}', not LocalSystem. Refusing to talk to it.");
+        }
+    }
+
+    /// <summary>
+    /// The executable of an SCM lpBinaryPathName: the text inside the first pair of quotes, or (unquoted) everything up to
+    /// the first whitespace. Null for empty, unterminated, relative or otherwise malformed values.
+    /// </summary>
+    public static string? ImageFromServiceBinaryPath(string? binaryPath)
+    {
+        if (string.IsNullOrEmpty(binaryPath))
+        {
+            return null;
+        }
+        string image;
+        if (binaryPath[0] == '"')
+        {
+            var close = binaryPath.IndexOf('"', 1);
+            if (close < 0)
+            {
+                return null;
+            }
+            image = binaryPath[1..close];
+        }
+        else
+        {
+            var end = binaryPath.IndexOfAny([' ', '\t']);
+            image = end < 0 ? binaryPath : binaryPath[..end];
+            if (image.Contains('"'))
+            {
+                return null;
+            }
+        }
+        return image.Length > 0 && Path.IsPathFullyQualified(image) ? image : null;
+    }
+
+    /// <summary>
+    /// True when the service start name is LocalSystem (case-insensitive); the same spellings as the C++ client:
+    /// LocalSystem, .\LocalSystem and NT AUTHORITY\SYSTEM.
+    /// </summary>
+    public static bool IsLocalSystemAccount(string? startName) =>
+        startName?.Trim() is { } name &&
+        (string.Equals(name, "LocalSystem", StringComparison.OrdinalIgnoreCase) ||
+         string.Equals(name, @".\LocalSystem", StringComparison.OrdinalIgnoreCase) ||
+         string.Equals(name, @"NT AUTHORITY\SYSTEM", StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>True when the file name of <paramref name="imagePath"/> is unmark-service.exe (case-insensitive).</summary>
+    public static bool IsExpectedImage(string imagePath) =>
+        string.Equals(Path.GetFileName(imagePath), ExpectedImageName, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Collects the facts <see cref="Evaluate"/> decides on; only OS failures throw here.</summary>
+    private static ServerFacts GatherFacts(uint pid)
+    {
+        var servicePid = QueryServicePid();
+        if (servicePid != pid)
+        {
+            return new ServerFacts(pid, null, null, servicePid, null, null); // rejected by Evaluate; a squatter is never inspected
+        }
+        var (binaryPath, account) = QueryServiceConfig();
+        var (image, sid) = QueryProcess(pid);
+        return new ServerFacts(pid, image, sid, servicePid, binaryPath, account);
+    }
+
+    /// <summary>The process of the running UnmarkSvc service, or null when it is not running.</summary>
+    private static unsafe uint? QueryServicePid()
     {
         const uint SC_MANAGER_CONNECT = 0x0001;
         const uint SERVICE_QUERY_STATUS = 0x0004;
@@ -53,52 +192,19 @@ public static class ServerVerifier
         {
             throw new ServerIdentityException($"Cannot query the {ServiceName} service (error {Marshal.GetLastWin32Error()}).");
         }
-        if (status.dwProcessId == 0 || status.dwProcessId != pid)
-        {
-            throw new ServerIdentityException(
-                $"The pipe is served by process {pid}, but the {ServiceName} service runs as process {status.dwProcessId}. Refusing to talk to it.");
-        }
+        return RunningServicePid((uint)status.dwCurrentState, status.dwProcessId);
     }
 
-    public static unsafe void VerifyProcess(uint pid)
-    {
-        using var process = PInvoke.OpenProcess_SafeHandle(PROCESS_ACCESS_RIGHTS.PROCESS_QUERY_LIMITED_INFORMATION, false, pid);
-        if (process.IsInvalid)
-        {
-            throw new ServerIdentityException(
-                $"Cannot inspect pipe server process {pid} (error {Marshal.GetLastWin32Error()}); refusing to connect.");
-        }
+    /// <summary>
+    /// The PID to trust from SERVICE_STATUS_PROCESS: only that of a RUNNING service (as the C++ client does). A service
+    /// in START_PENDING may not own its pipe yet: it creates the first instance exclusively and fails to start when a
+    /// squatter holds the name, so while it is pending a squatter's instance can carry a reused PID equal to the service's.
+    /// </summary>
+    public static uint? RunningServicePid(uint currentState, uint processId) =>
+        currentState == ServiceRunningState && processId != 0 ? processId : null;
 
-        var buffer = new char[32768];
-        uint size = (uint)buffer.Length;
-        if (!PInvoke.QueryFullProcessImageName(process, PROCESS_NAME_FORMAT.PROCESS_NAME_WIN32, buffer, ref size))
-        {
-            throw new ServerIdentityException(
-                $"Cannot read the image path of pipe server process {pid} (error {Marshal.GetLastWin32Error()}).");
-        }
-        var image = new string(buffer, 0, (int)size);
-        if (!IsExpectedImage(image))
-        {
-            throw new ServerIdentityException(
-                $"The pipe is served by '{image}', not {ExpectedImageName}. Refusing to talk to it.");
-        }
-
-        var sid = TryGetProcessUserSid(process);
-        if (sid is null)
-        {
-            // The token of a SYSTEM process is unreadable for standard users (always): ask the SCM which account the
-            // service is configured to run as instead.
-            VerifyServiceAccount();
-        }
-        else if (!sid.IsWellKnown(WellKnownSidType.LocalSystemSid))
-        {
-            throw new ServerIdentityException(
-                $"The pipe server '{image}' is running as {sid.Value}, not LocalSystem. Refusing to talk to it.");
-        }
-    }
-
-    /// <summary>The service's configured account (lpServiceStartName) must be LocalSystem.</summary>
-    public static unsafe void VerifyServiceAccount()
+    /// <summary>The service's configured binary (lpBinaryPathName) and account (lpServiceStartName); readable by standard users.</summary>
+    private static unsafe (string BinaryPath, string Account) QueryServiceConfig()
     {
         const uint SC_MANAGER_CONNECT = 0x0001;
         const uint SERVICE_QUERY_CONFIG = 0x0001;
@@ -126,28 +232,39 @@ public static class ServerVerifier
             {
                 throw new ServerIdentityException($"Cannot query the {ServiceName} service configuration (error {Marshal.GetLastWin32Error()}).");
             }
-            var account = config->lpServiceStartName.ToString();
-            if (!IsLocalSystemAccount(account))
-            {
-                throw new ServerIdentityException(
-                    $"The {ServiceName} service is configured to run as '{account}', not LocalSystem. Refusing to talk to it.");
-            }
+            return (config->lpBinaryPathName.ToString(), config->lpServiceStartName.ToString());
         }
     }
 
-    /// <summary>True when the service start name is LocalSystem (case-insensitive).</summary>
-    public static bool IsLocalSystemAccount(string? startName) =>
-        string.Equals(startName?.Trim(), "LocalSystem", StringComparison.OrdinalIgnoreCase);
+    /// <summary>The server's image and token user; (null, null) when the process cannot be opened (access denied).</summary>
+    private static (string? Image, string? UserSid) QueryProcess(uint pid)
+    {
+        using var process = PInvoke.OpenProcess_SafeHandle(PROCESS_ACCESS_RIGHTS.PROCESS_QUERY_LIMITED_INFORMATION, false, pid);
+        if (process.IsInvalid)
+        {
+            var error = Marshal.GetLastWin32Error();
+            if (error == ErrorAccessDenied)
+            {
+                return (null, null); // a non-elevated caller and a service process: the SCM facts must do
+            }
+            throw new ServerIdentityException($"Cannot inspect pipe server process {pid} (error {error}); refusing to connect.");
+        }
 
-    /// <summary>True when the file name of <paramref name="imagePath"/> is unmark-service.exe (case-insensitive).</summary>
-    public static bool IsExpectedImage(string imagePath) =>
-        string.Equals(Path.GetFileName(imagePath), ExpectedImageName, StringComparison.OrdinalIgnoreCase);
+        var buffer = new char[32768];
+        uint size = (uint)buffer.Length;
+        if (!PInvoke.QueryFullProcessImageName(process, PROCESS_NAME_FORMAT.PROCESS_NAME_WIN32, buffer, ref size))
+        {
+            throw new ServerIdentityException(
+                $"Cannot read the image path of pipe server process {pid} (error {Marshal.GetLastWin32Error()}).");
+        }
+        return (new string(buffer, 0, (int)size), TryGetProcessUserSid(process)?.Value);
+    }
 
     private static unsafe SecurityIdentifier? TryGetProcessUserSid(SafeHandle process)
     {
         if (!PInvoke.OpenProcessToken(process, TOKEN_ACCESS_MASK.TOKEN_QUERY, out SafeFileHandle token))
         {
-            return null; // access denied for non-admin callers: rely on the image check
+            return null; // access denied for non-admin callers: the SCM account decides
         }
         using (token)
         {

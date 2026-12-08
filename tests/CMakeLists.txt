@@ -27,6 +27,7 @@ unmark_add_test_executable(unmark_unit_tests
     unit/test_framing.cpp
     unit/test_jsonrpc.cpp
     unit/test_protocol.cpp
+    unit/test_pipe_client.cpp
     unit/test_logging.cpp
     unit/test_usn_events.cpp
     unit/test_registry_classifier.cpp

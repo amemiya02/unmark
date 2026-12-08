@@ -46,7 +46,9 @@ private:
 
 struct PipeBackendOptions {
     std::wstring pipe_name;
-    bool verify_server = true;  // only a development build may turn this off
+    // Only builds with UNMARK_ALLOW_UNSIGNED_CLIENTS (development presets and the unsigned 0.x
+    // releases) may turn this off, with the explicit --no-verify-server flag.
+    bool verify_server = true;
     std::chrono::milliseconds connect_timeout{5000};
 };
 

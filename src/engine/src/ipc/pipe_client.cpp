@@ -81,28 +81,76 @@ Status write_all(void* pipe, void* stop_event, std::string_view data) {
     return {};
 }
 
-Result<ServerIdentity> pipe_server_identity(void* pipe) {
+std::optional<std::wstring> image_from_service_binary_path(std::wstring_view binary_path) {
+    std::wstring_view image;
+    if (binary_path.starts_with(L'"')) {
+        const auto close = binary_path.find(L'"', 1);
+        if (close == std::wstring_view::npos) return std::nullopt;
+        image = binary_path.substr(1, close - 1);
+    } else {
+        image = binary_path.substr(0, binary_path.find_first_of(L" \t"));
+        if (image.find(L'"') != std::wstring_view::npos) return std::nullopt;
+    }
+    if (image.empty() || !path::is_absolute(image)) return std::nullopt;
+    return std::wstring(image);
+}
+
+Result<ServerIdentity> evaluate_server(const ServerFacts& facts, const ServerVerification& policy) {
+    if (policy.expected_pid && *policy.expected_pid != facts.pid) {
+        return fail(Errc::integrity_violation,
+                    std::format("pipe server is process {} but {} was expected", facts.pid, *policy.expected_pid));
+    }
+    // The anchor: a squatter cannot make the SCM report its PID for the service.
+    if (policy.require_registered_service) {
+        if (!facts.service_pid) {
+            return fail(Errc::precondition_failed, "the process of the Unmark service is unknown");
+        }
+        if (*facts.service_pid != facts.pid) {
+            return fail(Errc::integrity_violation, std::format("pipe server (pid {}) is not the registered service (pid {})",
+                                                               facts.pid, *facts.service_pid));
+        }
+    }
     ServerIdentity id;
-    ULONG pid = 0;
-    if (!::GetNamedPipeServerProcessId(pipe, &pid)) {
-        return fail_win32("GetNamedPipeServerProcessId");
+    id.pid = facts.pid;
+    id.user_sid = facts.process_user_sid;
+    const bool scm_only = !facts.process_image;
+    if (!scm_only) {
+        id.image_path = *facts.process_image;
+    } else {
+        // The process could not be opened (always so for a service and a non-elevated caller):
+        // only the registered service's SCM configuration can vouch for it.
+        if (!policy.require_registered_service) {
+            return fail(Errc::access_denied, std::format("cannot inspect pipe server process {} (access denied) and no "
+                                                         "registered service vouches for it",
+                                                         facts.pid));
+        }
+        auto image = facts.service_binary_path ? image_from_service_binary_path(*facts.service_binary_path)
+                                               : std::nullopt;
+        if (!image) {
+            return fail(Errc::integrity_violation,
+                        "cannot determine the executable of the registered service from its configuration: " +
+                            str::to_utf8(facts.service_binary_path.value_or(L"")));
+        }
+        id.image_path = std::move(*image);
     }
-    id.pid = pid;
-    wil::unique_handle process(::OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid));
-    if (!process) {
-        return fail_win32(std::format("OpenProcess({})", pid));
+    if (!policy.image_file_name.empty() &&
+        !str::iequals(path::filename(path::normalize(id.image_path)), policy.image_file_name)) {
+        return fail(Errc::integrity_violation,
+                    "pipe server image is not " + str::to_utf8(policy.image_file_name) + ": " + str::to_utf8(id.image_path));
     }
-    std::wstring image(32768, L'\0');
-    DWORD size = static_cast<DWORD>(image.size());
-    if (!::QueryFullProcessImageNameW(process.get(), 0, image.data(), &size)) {
-        return fail_win32("QueryFullProcessImageNameW");
-    }
-    image.resize(size);
-    id.image_path = std::move(image);
-    wil::unique_handle token;
-    if (::OpenProcessToken(process.get(), TOKEN_QUERY, &token)) {
-        if (auto sid = security::token_user_sid(token.get())) {
-            id.user_sid = std::move(*sid);
+    // LocalSystem is always required when nothing but the SCM vouches for the server.
+    if (policy.require_local_system || scm_only) {
+        if (facts.process_user_sid) {
+            if (*facts.process_user_sid != L"S-1-5-18") {
+                return fail(Errc::integrity_violation, "pipe server does not run as LocalSystem");
+            }
+        } else if (policy.require_registered_service) {
+            // Token not readable (standard user): the SCM configuration decides.
+            const auto account = facts.service_account.value_or(L"");
+            if (!str::iequals(account, L"LocalSystem") && !str::iequals(account, L".\\LocalSystem") &&
+                !str::iequals(account, L"NT AUTHORITY\\SYSTEM")) {
+                return fail(Errc::integrity_violation, "the Unmark service is not configured to run as LocalSystem");
+            }
         }
     }
     return id;
@@ -131,9 +179,13 @@ Result<std::uint32_t> registered_service_pid(const std::wstring& name) {
     return static_cast<std::uint32_t>(status.dwProcessId);
 }
 
-// The account the service is configured to run as ("LocalSystem"); readable by standard
-// users, unlike the token of a SYSTEM process.
-Result<std::wstring> registered_service_account(const std::wstring& name) {
+// The binary and the account the service is configured with; readable by standard users
+// (SERVICE_QUERY_CONFIG), unlike the process and the token of a LocalSystem service.
+struct RegisteredServiceConfig {
+    std::wstring binary_path;
+    std::wstring account;
+};
+Result<RegisteredServiceConfig> registered_service_config(const std::wstring& name) {
     wil::unique_schandle scm(::OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT));
     if (!scm) return fail_win32("OpenSCManagerW");
     wil::unique_schandle svc(::OpenServiceW(scm.get(), name.c_str(), SERVICE_QUERY_CONFIG));
@@ -144,44 +196,56 @@ Result<std::wstring> registered_service_account(const std::wstring& name) {
     std::vector<std::byte> buf(needed);
     auto* cfg = reinterpret_cast<QUERY_SERVICE_CONFIGW*>(buf.data());
     if (!::QueryServiceConfigW(svc.get(), cfg, needed, &needed)) return fail_win32("QueryServiceConfigW");
-    return std::wstring(cfg->lpServiceStartName != nullptr ? cfg->lpServiceStartName : L"");
+    return RegisteredServiceConfig{cfg->lpBinaryPathName != nullptr ? cfg->lpBinaryPathName : L"",
+                                   cfg->lpServiceStartName != nullptr ? cfg->lpServiceStartName : L""};
+}
+
+// Collects the facts evaluate_server() decides on; only OS failures end it early.
+Result<ServerFacts> gather_server_facts(void* pipe, const ServerVerification& policy) {
+    ServerFacts facts;
+    ULONG pid = 0;
+    if (!::GetNamedPipeServerProcessId(pipe, &pid)) {
+        return fail_win32("GetNamedPipeServerProcessId");
+    }
+    facts.pid = pid;
+    if (policy.require_registered_service) {
+        UM_TRY_ASSIGN(facts.service_pid, registered_service_pid(policy.service_name));
+        if (*facts.service_pid != facts.pid) {
+            return facts;  // evaluate_server() rejects it; a squatter is never inspected further
+        }
+        UM_TRY_ASSIGN(auto config, registered_service_config(policy.service_name));
+        facts.service_binary_path = std::move(config.binary_path);
+        facts.service_account = std::move(config.account);
+    }
+    wil::unique_handle process(::OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid));
+    if (!process) {
+        const DWORD err = ::GetLastError();
+        if (err == ERROR_ACCESS_DENIED) {
+            return facts;  // a non-elevated caller and a service process: the SCM facts must do
+        }
+        return fail_win32(err, std::format("OpenProcess({})", pid));
+    }
+    std::wstring image(32768, L'\0');
+    DWORD size = static_cast<DWORD>(image.size());
+    if (!::QueryFullProcessImageNameW(process.get(), 0, image.data(), &size)) {
+        return fail_win32("QueryFullProcessImageNameW");
+    }
+    image.resize(size);
+    facts.process_image = std::move(image);
+    wil::unique_handle token;
+    if (::OpenProcessToken(process.get(), TOKEN_QUERY, &token)) {
+        if (auto sid = security::token_user_sid(token.get())) {
+            facts.process_user_sid = std::move(*sid);
+        }
+    }
+    return facts;
 }
 
 }  // namespace
 
-Status verify_server(void* pipe, const ServerVerification& policy) {
-    UM_TRY_ASSIGN(const auto id, pipe_server_identity(pipe));
-    if (policy.expected_pid && *policy.expected_pid != id.pid) {
-        return fail(Errc::integrity_violation,
-                    std::format("pipe server is process {} but {} was expected", id.pid, *policy.expected_pid));
-    }
-    if (!policy.image_file_name.empty() &&
-        !str::iequals(path::filename(path::normalize(id.image_path)), policy.image_file_name)) {
-        return fail(Errc::integrity_violation,
-                    "pipe server image is not " + str::to_utf8(policy.image_file_name) + ": " + str::to_utf8(id.image_path));
-    }
-    if (policy.require_registered_service) {
-        UM_TRY_ASSIGN(const auto service_pid, registered_service_pid(policy.service_name));
-        if (service_pid != id.pid) {
-            return fail(Errc::integrity_violation,
-                        std::format("pipe server (pid {}) is not the registered service (pid {})", id.pid, service_pid));
-        }
-    }
-    if (policy.require_local_system) {
-        if (id.user_sid) {
-            if (*id.user_sid != L"S-1-5-18") {
-                return fail(Errc::integrity_violation, "pipe server does not run as LocalSystem");
-            }
-        } else if (policy.require_registered_service) {
-            // Token not readable (standard user): the SCM configuration decides.
-            UM_TRY_ASSIGN(const auto account, registered_service_account(policy.service_name));
-            if (!str::iequals(account, L"LocalSystem") && !str::iequals(account, L".\\LocalSystem") &&
-                !str::iequals(account, L"NT AUTHORITY\\SYSTEM")) {
-                return fail(Errc::integrity_violation, "the Unmark service is not configured to run as LocalSystem");
-            }
-        }
-    }
-    return {};
+Result<ServerIdentity> verify_server(void* pipe, const ServerVerification& policy) {
+    UM_TRY_ASSIGN(const auto facts, gather_server_facts(pipe, policy));
+    return evaluate_server(facts, policy);
 }
 
 Result<std::unique_ptr<PipeClient>> PipeClient::connect(ClientOptions options) {
@@ -214,8 +278,7 @@ Result<std::unique_ptr<PipeClient>> PipeClient::connect(ClientOptions options) {
     if (c->stop_ == nullptr) {
         return fail_win32("CreateEvent");
     }
-    UM_TRY(verify_server(c->pipe_, c->options_.verification));
-    UM_TRY_ASSIGN(c->server_, pipe_server_identity(c->pipe_));
+    UM_TRY_ASSIGN(c->server_, verify_server(c->pipe_, c->options_.verification));
     c->reader_ = std::thread([p = c.get()] { p->reader_loop(); });
     return c;
 }

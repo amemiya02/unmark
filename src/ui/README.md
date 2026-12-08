@@ -25,7 +25,13 @@ Pipe `\\.\pipe\unmark-service-v1`, frames = uint32 LE length + UTF-8 JSON (1 byt
 The pipe is opened with `CreateFile` using explicit rights (FILE_READ_DATA | FILE_WRITE_DATA | FILE_READ_ATTRIBUTES | SYNCHRONIZE,
 SECURITY_IDENTIFICATION) because the server DACL withholds FILE_APPEND_DATA. Before any byte is sent the server is verified:
 `GetNamedPipeServerProcessId` -> the PID must be the one the Service Control Manager reports for the running
-`UnmarkSvc` service -> image must be `unmark-service.exe` -> token user must be LocalSystem when readable.
+`UnmarkSvc` service -> image must be `unmark-service.exe` -> token user must be LocalSystem when readable, else the
+service's configured account (`lpServiceStartName`) must be LocalSystem. Windows never lets a standard or UAC-filtered
+user open a service process (`OpenProcess` fails with access denied even for `PROCESS_QUERY_LIMITED_INFORMATION`), so
+for those callers the image is taken from the service's SCM configuration (`lpBinaryPathName`: the text inside the first
+pair of quotes, or up to the first space when unquoted; anything else is rejected) and the account must be LocalSystem.
+The PID match ties that configuration to the pipe server. Any other `OpenProcess` failure rejects the server.
+`ServerVerifier.Evaluate` is the pure decision over the gathered `ServerFacts` (unit-tested).
 If the service is not running the app starts normally, shows "Unmark service is not available" and keeps retrying with backoff.
 
 Non-administrators only see their own installs; `quarantine.list` / `audit.query` without a session filter need an
@@ -147,7 +153,9 @@ version). `scripts\package.ps1` checks `app\Unmark.exe`'s FileVersion/ProductVer
 MSBuild property `UnmarkDevHarness` (default `true` for Debug, `false` otherwise) defines `UNMARK_DEV_HARNESS`. Only then,
 if the environment variable `UNMARK_DEV_PIPE` holds a full pipe path starting with `\\.\pipe\unmark-dev-`, the app connects
 to that pipe **without** the server identity check (a warning is logged) - for a sandboxed, non-SYSTEM
-`unmark-service.exe --console --sandbox <dir>` used for live testing and screenshots:
+`unmark-service.exe --console --sandbox <dir>` used for live testing and screenshots. The sandbox, like the installed
+service, only accepts clients from trusted folders, so start it with the app's output folder trusted
+(`scripts\dev-sandbox.ps1 -TrustClientDir "$PWD\src\ui\artifacts\bin\Unmark.App"`, i.e. `--trust-client-dir <absolute path>`):
 ```
 dotnet build src/ui/Unmark.sln -c Debug -p:Platform=x64
 set UNMARK_DEV_PIPE=\\.\pipe\unmark-dev-v1
