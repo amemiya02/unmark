@@ -83,7 +83,7 @@ Update integrity: releases come from https://github.com/amemiya02/unmark over HT
 certificate must chain to a root in the local machine's Trusted Root store; a root that only a
 user's own store trusts is not accepted. The package must match its entry in the release's
 SHA256SUMS.txt, contain no links, and its unmark-service.exe must carry the requested version. When the installed version is Authenticode-signed, every
-new executable must be signed by the same certificate. Unsigned releases (such as 0.1.0) have
+new executable must be signed by the same certificate. Unsigned releases (such as 0.1.x) have
 no signature to check: the SHA-256 checksum fetched over HTTPS from the same release is then
 the only integrity anchor, so it protects against corruption, not against a compromised
 release.
@@ -286,12 +286,18 @@ int relaunch_elevated(const Options& o, Log& log) {
     SHELLEXECUTEINFOW sei{};
     sei.cbSize = sizeof(sei);
     sei.fMask = SEE_MASK_NOCLOSEPROCESS | SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI | SEE_MASK_UNICODE;
+    // Without an owner window UAC treats the request as coming from the background and only
+    // flashes a taskbar button. The console window is the owner: under a ConPTY terminal (such
+    // as Windows Terminal as the default terminal) it is a pseudo-window owned by the
+    // terminal's window, so the consent prompt is shown in front of it.
+    sei.hwnd = ::GetConsoleWindow();
     sei.lpVerb = L"runas";
     sei.lpFile = self.c_str();
     sei.lpParameters = params.c_str();
     sei.lpDirectory = dir.c_str();
     sei.nShow = SW_SHOWNORMAL;
-    log.info("Requesting administrator rights...");
+    log.info("Requesting administrator rights: confirm the Windows prompt. If none appears, look for the flashing "
+             "shield icon in the taskbar.");
     if (!::ShellExecuteExW(&sei)) {
         const DWORD err = ::GetLastError();
         if (err == ERROR_CANCELLED) {
