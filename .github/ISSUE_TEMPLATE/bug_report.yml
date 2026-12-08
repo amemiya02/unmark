@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in Unmark does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! **Security problems do not belong here** — please follow SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: Unmark version
+      description: Settings → Updates, or `unmark-service.exe --version`
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      description: Run `winver`
+      placeholder: "Windows 11 24H2 (26100.2605)"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Tracking an install
+        - Uninstalling
+        - Quarantine / restore
+        - Activity / audit log
+        - Desktop app (UI, language, settings)
+        - Command line (unmark.exe)
+        - Setup / update / uninstall of Unmark itself
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Track the installer of …
+        2. Open the uninstall plan …
+        3. …
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        App log: `%LOCALAPPDATA%\Unmark\logs`. Service log (administrator): `%ProgramData%\Unmark\logs`.
+        Please remove anything private (user names, paths) before pasting.
+      render: text

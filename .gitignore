@@ -1,0 +1,23 @@
+# Native build output (CMake presets put everything below build/)
+/build/
+/out/
+/dist/
+
+# .NET build output
+src/ui/artifacts/
+bin/
+obj/
+*.user
+*.suo
+
+# Editors and tools
+.vs/
+.vscode/
+.idea/
+/.omc/
+.claude/settings.local.json
+
+# Runtime state that development runs may leave behind
+state/
+*.log
+*.dmp
