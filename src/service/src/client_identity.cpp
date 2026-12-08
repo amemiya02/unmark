@@ -146,13 +146,13 @@ Status authorize_client(const ClientIdentity& client, const ClientPolicy& policy
     if (client.local_system) {
         return {};  // another SYSTEM component; it could do everything the service does anyway
     }
+    UM_TRY(check_client_location(client, policy));
     if (!policy.require_signature) {
-        return {};  // development build with UNMARK_ALLOW_UNSIGNED_CLIENTS
+        return {};  // unsigned build (UNMARK_ALLOW_UNSIGNED_CLIENTS): the install location is the only check
     }
     if (policy.expected_signer_sha256.empty()) {
         return fail(Errc::access_denied, "the service binary is not signed, so no client can be authenticated");
     }
-    UM_TRY(check_client_location(client, policy));
     if (!client.signature.trusted) {
         return fail(Errc::access_denied, "client image signature is not valid: " + client.signature.status);
     }

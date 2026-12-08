@@ -5,12 +5,14 @@
 //   GetNamedPipeClientProcessId -> process image (QueryFullProcessImageNameW)
 //   ImpersonateNamedPipeClient  -> the client's token (user SID, elevation, admin membership,
 //                                  integrity level, AppContainer), kept at identification level
-// Authorization then requires (production builds), in this order:
+// Authorization then requires, in this order (LocalSystem clients are exempt):
 //   1. the image is on a local fixed volume inside a trusted (administrator-only) directory:
 //      nothing outside them is ever opened, so a client started from a UNC/WebDAV path
-//      cannot make SYSTEM authenticate to a remote host;
-//   2. a valid Authenticode signature, verified through a handle that does not follow links,
-//      by the same certificate that signed the service.
+//      cannot make SYSTEM authenticate to a remote host. Always enforced, also by builds
+//      that accept unsigned clients (UNMARK_ALLOW_UNSIGNED_CLIENTS);
+//   2. when signatures are required (production builds): a valid Authenticode signature,
+//      verified through a handle that does not follow links, by the same certificate that
+//      signed the service.
 // A same-user attacker therefore cannot sideload DLLs into a copied, genuinely signed client.
 
 #include <windows.h>
@@ -62,7 +64,7 @@ struct ClientPolicy {
 [[nodiscard]] Status check_client_location(const ClientIdentity& client, const ClientPolicy& policy);
 // Step 2: fills client.signature by verifying the image through a no-follow handle.
 void verify_client_signature(ClientIdentity& client);
-// Pure decision over the identity (location, signature, signer pin).
+// Decision over the identity: location always; signature and signer pin when required.
 [[nodiscard]] Status authorize_client(const ClientIdentity& client, const ClientPolicy& policy);
 
 // May `token` read `file` (FILE_READ_DATA)? Used to make sure the service never reads a file

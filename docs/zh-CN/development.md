@@ -63,13 +63,16 @@ dotnet test src\ui\Unmark.App.Tests               # 应用测试
 ```
 
 - 它使用独立的状态目录（`<dir>\state`）和独立的管道（`\\.\pipe\unmark-dev-v1` 或 `unmark-dev-<suffix>`），并拒绝使用正式环境的管道和 `%ProgramData%\Unmark`。
-- 客户端无需签名。构建输出目录以及每个 `-TrustClientDir` 中的客户端都会被接受。
+- 客户端无需签名，但与已安装的服务一样，它只接受从受信任目录运行的客户端：构建输出目录（`build\x64-debug\bin`）以及每个 `-TrustClientDir`（绝对路径）。其他位置的客户端一律被拒绝。
 - 除非命令提示符已提升权限，否则 ETW 和 USN 跟踪处于关闭状态，此时改为对 `-ScanRoot` 目录和 `-RegistryRoot` 注册表项拍摄快照来发现更改。
 - 经 UAC 筛选（未提升权限）的管理员可以调用特权方法；真正的标准用户则只会得到一个只读的服务，正好可以用来测试这条路径。
 
-可以通过 CLI 或 Debug 版本的应用与它通信：
+可以通过 CLI 或 Debug 版本的应用与它通信。应用从 `src\ui\artifacts` 运行，不在构建输出目录中，因此启动沙盒时需要信任该目录，然后在另一个命令提示符中执行：
 
 ```powershell
+.\scripts\dev-sandbox.ps1 -TrustClientDir "$PWD\src\ui\artifacts\bin\Unmark.App"
+
+# 另一个命令提示符
 build\x64-debug\bin\unmark.exe --pipe \\.\pipe\unmark-dev-v1 --no-verify-server status
 $env:UNMARK_DEV_PIPE = '\\.\pipe\unmark-dev-v1'
 src\ui\artifacts\bin\Unmark.App\x64\Debug\net10.0-windows10.0.22621.0\win-x64\Unmark.exe

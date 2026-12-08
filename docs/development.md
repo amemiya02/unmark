@@ -72,16 +72,22 @@ The real service needs LocalSystem. For development, live UI testing and screens
 
 - It has its own state folder (`<dir>\state`) and its own pipe (`\\.\pipe\unmark-dev-v1`, or
   `unmark-dev-<suffix>`). The production pipe and `%ProgramData%\Unmark` are refused.
-- Clients need no signature. Clients from the build folder and every `-TrustClientDir` are
-  accepted.
+- Clients need no signature, but like the installed service it only accepts clients that run
+  from a trusted folder: the build folder (`build\x64-debug\bin`) and every `-TrustClientDir`
+  (absolute paths). Anything else is rejected.
 - ETW and USN tracking are off unless the prompt is elevated, so changes are found by snapshots
   of the `-ScanRoot` folders and `-RegistryRoot` keys.
 - A UAC-filtered administrator may call privileged methods. A real standard user gets a
   read-only service, which is handy for testing that path too.
 
-Talk to it with the CLI or a Debug build of the app:
+Talk to it with the CLI or a Debug build of the app. The app runs from `src\ui\artifacts`,
+outside the build folder, so start the sandbox with that folder trusted, then use a second
+prompt:
 
 ```powershell
+.\scripts\dev-sandbox.ps1 -TrustClientDir "$PWD\src\ui\artifacts\bin\Unmark.App"
+
+# second prompt
 build\x64-debug\bin\unmark.exe --pipe \\.\pipe\unmark-dev-v1 --no-verify-server status
 $env:UNMARK_DEV_PIPE = '\\.\pipe\unmark-dev-v1'
 src\ui\artifacts\bin\Unmark.App\x64\Debug\net10.0-windows10.0.22621.0\win-x64\Unmark.exe

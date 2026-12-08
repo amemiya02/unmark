@@ -7,9 +7,11 @@
 
 .DESCRIPTION
     Uses unmark.exe either in-process (-Mode Local, default: no service needed) or against the
-    installed service (-Mode Service). The sample installer writes to Program Files and HKLM,
-    so run this only where that is acceptable. Every check prints PASS/FAIL; the exit code is
-    the number of failed checks.
+    installed service (-Mode Service). -Mode Service uses the unmark.exe installed next to the
+    service: the service only accepts clients from its own (admin-only) folder and the
+    TrustedClientDirectories policy, so the one in -BinDir would be rejected. The sample
+    installer writes to Program Files and HKLM, so run this only where that is acceptable.
+    Every check prints PASS/FAIL; the exit code is the number of failed checks.
 
 .EXAMPLE
     .\scripts\e2e.ps1 -BinDir .\build\x64-release\bin
@@ -26,6 +28,13 @@ param(
 $ErrorActionPreference = 'Stop'
 $BinDir = (Resolve-Path $BinDir).Path
 $cli = Join-Path $BinDir 'unmark.exe'
+if ($Mode -eq 'Service') {
+    $service = Get-CimInstance Win32_Service -Filter "Name='UnmarkSvc'"
+    if (-not $service) { throw 'the UnmarkSvc service is not installed' }
+    $serviceImage = if ($service.PathName -match '^"([^"]+)"') { $Matches[1] } else { ($service.PathName -split '\s+')[0] }
+    $cli = Join-Path (Split-Path -Parent $serviceImage) 'unmark.exe'
+    if (-not (Test-Path $cli)) { throw "$cli not found: install unmark.exe next to the service" }
+}
 $installer = Join-Path $BinDir 'unmark_sample_installer.exe'
 $installDir = Join-Path $env:ProgramFiles 'Unmark E2E Sample'
 $vendorKey = 'HKLM:\SOFTWARE\Unmark E2E Sample'

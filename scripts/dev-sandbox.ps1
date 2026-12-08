@@ -12,8 +12,9 @@
       * pipe \\.\pipe\unmark-dev-v1, or \\.\pipe\unmark-dev-<suffix> with -PipeSuffix; it can
         never use the production pipe \\.\pipe\unmark-service-v1;
       * audit anchor below HKCU\Software\Unmark\DevSandbox\State (one subkey per sandbox dir);
-      * no client signature requirement (clients from the build directory and every
-        -TrustClientDir are listed as trusted directories);
+      * no client signature requirement, but clients must run from the build directory or
+        from a -TrustClientDir (absolute path); everything else is rejected. A Debug build
+        of the app needs -TrustClientDir "$PWD\src\ui\artifacts\bin\Unmark.App";
       * no USN journal / ETW tracking unless the prompt is elevated (snapshots only);
       * -ScanRoot / -RegistryRoot (HKCU\... only) / -LeftoverRoot replace the default
         tracking and leftover roots, e.g. to keep a tracking demo inside a temp folder.
@@ -27,6 +28,7 @@
 .EXAMPLE
     .\scripts\dev-sandbox.ps1
     .\scripts\dev-sandbox.ps1 -Dir D:\Temp\unmark-sandbox -PipeSuffix screens
+    .\scripts\dev-sandbox.ps1 -TrustClientDir "$PWD\src\ui\artifacts\bin\Unmark.App"
     .\scripts\dev-sandbox.ps1 -ScanRoot $env:TEMP\demo\Programs -RegistryRoot 'HKCU\Software\UnmarkDemo'
 #>
 [CmdletBinding()]

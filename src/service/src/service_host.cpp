@@ -158,16 +158,13 @@ Result<std::unique_ptr<ClientContext>> ServiceHost::on_connect(HANDLE pipe) {
     UM_TRY_ASSIGN(auto verified, identify_pipe_client(pipe));
     auto& id = verified.identity;
     Status st;
-    if (config_.clients.require_signature && !id.local_system) {
-        // Location first: the image is only opened when it lives in a trusted local directory.
+    if (!id.local_system) {
+        // Location first, signed or not: the image is only opened (to verify its signature)
+        // when it lives in a trusted local directory.
         st = check_client_location(id, config_.clients);
-        if (st) {
-            verify_client_signature(id);
-            st = authorize_client(id, config_.clients);
-        }
-    } else {
-        st = authorize_client(id, config_.clients);
+        if (st && config_.clients.require_signature) verify_client_signature(id);
     }
+    if (st) st = authorize_client(id, config_.clients);
     if (!st) {
         diag::log_event(*log(), spdlog::level::warn, "client.rejected",
                         {{"pid", id.pid},

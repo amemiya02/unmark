@@ -1,7 +1,8 @@
 // In-process tests of the service: the real hardened pipe server, client identification,
 // authorization, the JSON-RPC dispatcher and the full track -> plan -> uninstall -> restore
 // flow over the pipe, run under the current (non-elevated) user with signature enforcement
-// disabled (UNMARK_ALLOW_UNSIGNED_CLIENTS semantics) and sandboxed tracking roots.
+// disabled (UNMARK_ALLOW_UNSIGNED_CLIENTS semantics: clients are trusted by location only, here
+// the folder of this test executable) and sandboxed tracking roots.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -38,6 +39,13 @@ using ipc::Json;
 
 namespace {
 
+// The folder of this test executable: the in-process clients run from here.
+std::wstring own_directory() {
+    std::wstring buf(32768, L'\0');
+    buf.resize(::GetModuleFileNameW(nullptr, buf.data(), static_cast<DWORD>(buf.size())));
+    return std::wstring(path::parent(path::normalize(buf)));
+}
+
 struct Fixture {
     test::TempDir dir;
     test::RegKeySandbox reg;
@@ -63,6 +71,7 @@ struct Fixture {
         c.pipe.pipe_name = pipe;
         c.pipe.sddl = service_pipe_sddl_for(sid);
         c.clients.require_signature = false;
+        c.clients.trusted_directories = {own_directory()};  // unsigned clients are still checked by location
         c.tick_interval = std::chrono::milliseconds(200);
         return c;
     }
@@ -196,6 +205,20 @@ TEST_CASE("unsigned clients are rejected when signatures are required", "[servic
     CHECK_FALSE(client->connected());
 }
 
+TEST_CASE("unsigned clients outside every trusted directory are rejected", "[service][ipc][security]") {
+    Fixture f;
+    auto cfg = f.config();
+    REQUIRE_FALSE(cfg.clients.require_signature);  // UNMARK_ALLOW_UNSIGNED_CLIENTS semantics
+    cfg.clients.trusted_directories = {f.root + L"\\Program Files\\Unmark"};  // not where this client runs
+    f.start(std::move(cfg));
+    auto client = f.connect();
+    const auto r = client->call("system.ping");
+    REQUIRE_FALSE(r);
+    CHECK(r.error().code == Errc::access_denied);
+    for (int i = 0; i < 50 && client->connected(); ++i) ::Sleep(20);
+    CHECK_FALSE(client->connected());
+}
+
 TEST_CASE("client authorization policy", "[service][security]") {
     ClientIdentity id;
     id.image_path = L"C:\\Program Files\\Unmark\\Unmark.exe";
@@ -220,6 +243,23 @@ TEST_CASE("client authorization policy", "[service][security]") {
     CHECK(authorize_client(system, policy));
     ClientPolicy unsigned_service;
     CHECK_FALSE(authorize_client(id, unsigned_service));  // no signer to pin: nobody is trusted
+
+    // Unsigned clients allowed (UNMARK_ALLOW_UNSIGNED_CLIENTS): the install location still decides.
+    ClientPolicy unsigned_clients;
+    unsigned_clients.require_signature = false;
+    unsigned_clients.trusted_directories = {L"C:\\Program Files\\Unmark"};
+    CHECK(authorize_client(unsigned_client, unsigned_clients));
+    auto unsigned_elsewhere = unsigned_client;
+    unsigned_elsewhere.image_path = L"C:\\Users\\me\\Downloads\\Unmark.exe";
+    CHECK(authorize_client(unsigned_elsewhere, unsigned_clients).error().code == Errc::access_denied);
+    auto unsigned_unc = unsigned_client;
+    unsigned_unc.image_path = L"\\\\server\\share\\Unmark\\Unmark.exe";
+    CHECK(authorize_client(unsigned_unc, unsigned_clients).error().code == Errc::access_denied);
+    auto unsigned_system = unsigned_elsewhere;
+    unsigned_system.local_system = true;
+    CHECK(authorize_client(unsigned_system, unsigned_clients));
+    unsigned_clients.trusted_directories.clear();
+    CHECK_FALSE(authorize_client(unsigned_client, unsigned_clients));  // no trusted directory: nobody
 
     const auto self = verify_authenticode(L"C:\\Windows\\System32\\notepad.exe");
     if (self.trusted) {  // catalog-signed binaries have no embedded signature on some builds
