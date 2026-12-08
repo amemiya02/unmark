@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\vcpkg-cache
+
+jobs:
+  native:
+    name: Native (engine, service, CLI, setup)
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore vcpkg binary cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-x64-windows-static-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
+          restore-keys: vcpkg-x64-windows-static-
+
+      - name: Configure and build (x64-debug)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
+          $env:VCPKG_ROOT = $env:VCPKG_INSTALLATION_ROOT
+          . .\scripts\devenv.ps1
+          cmake --preset x64-debug
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build --preset x64-debug --parallel
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Tests (without [admin] cases)
+        shell: pwsh
+        run: |
+          $failed = @()
+          foreach ($t in 'unmark_unit_tests', 'unmark_integration_tests', 'unmark_service_tests', 'unmark_setup_tests') {
+            Write-Host "::group::$t"
+            & ".\build\x64-debug\bin\$t.exe" '~[admin]' --reporter console --order lex
+            if ($LASTEXITCODE) { $failed += $t }
+            Write-Host "::endgroup::"
+          }
+          if ($failed) { Write-Error "failed: $($failed -join ', ')"; exit 1 }
+
+      - name: Elevated tests ([admin] cases, informational)
+        # Hosted runners are elevated, so the [admin] cases (ETW, USN, reboot deletions) can run
+        # here. They are reported but do not fail the build while they are being stabilised.
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          foreach ($t in 'unmark_integration_tests', 'unmark_service_tests') {
+            & ".\build\x64-debug\bin\$t.exe" '[admin]' --reporter console
+          }
+
+  app:
+    name: Desktop app
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build (Debug and Release)
+        shell: pwsh
+        run: |
+          dotnet build src/ui/Unmark.sln -c Debug -p:Platform=x64
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet build src/ui/Unmark.sln -c Release -p:Platform=x64
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Test
+        shell: pwsh
+        run: dotnet test src/ui/Unmark.App.Tests -c Release --logger "console;verbosity=normal"
