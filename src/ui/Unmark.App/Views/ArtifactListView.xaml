@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Unmark.App.Views.ArtifactListView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Unmark.App.ViewModels"
+    xmlns:helpers="using:Unmark.App.Helpers">
+
+    <Grid RowSpacing="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <ListView x:Name="List" ItemsSource="{x:Bind Tab.Rows, Mode=OneWay, FallbackValue={x:Null}}" SelectionMode="None" TabFocusNavigation="Local">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ArtifactRow">
+                        <Grid Padding="2,6" ColumnSpacing="12" Opacity="{x:Bind RowOpacity}" AutomationProperties.Name="{x:Bind Automation}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="90" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{x:Bind OpText}" VerticalAlignment="Top" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{x:Bind Primary}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock Text="{x:Bind Secondary}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           Visibility="{x:Bind helpers:Format.VisText(Secondary)}" />
+                                <TextBlock Text="{x:Bind Flags}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                           Visibility="{x:Bind helpers:Format.VisText(Flags)}" />
+                                <Border Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" Margin="0,2,0,0"
+                                        Visibility="{x:Bind helpers:Format.Vis(IsExcluded)}">
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind ExcludedReason}" TextWrapping="Wrap" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="{x:Bind Attribution}" VerticalAlignment="Top" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <Border Grid.Column="3" VerticalAlignment="Top" HorizontalAlignment="Left" CornerRadius="4" Padding="6,2"
+                                    Background="{x:Bind helpers:Format.ConfidenceBrush(Confidence)}" Visibility="{x:Bind helpers:Format.VisText(Confidence)}">
+                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind ConfidenceText}" />
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <TextBlock Text="{x:Bind Tab.PageText, Mode=OneWay, FallbackValue=''}" Visibility="{x:Bind helpers:Format.Vis(Tab.IsEmpty), Mode=OneWay, FallbackValue=Collapsed}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </Grid>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+            <Button x:Uid="Common_PrevPage" Command="{x:Bind Tab.PrevCommand, Mode=OneWay}" IsEnabled="{x:Bind Tab.CanPrev, Mode=OneWay}" />
+            <Button x:Uid="Common_NextPage" Command="{x:Bind Tab.NextCommand, Mode=OneWay}" IsEnabled="{x:Bind Tab.CanNext, Mode=OneWay}" />
+            <TextBlock Text="{x:Bind Tab.PageText, Mode=OneWay}" VerticalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</UserControl>

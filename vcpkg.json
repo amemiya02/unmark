@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "unmark",
+  "version-semver": "0.1.0",
+  "description": "Driverless Windows software installation tracker and clean uninstaller.",
+  "supports": "windows & !uwp & (x64 | arm64)",
+  "dependencies": [
+    "wil",
+    "sqlite3",
+    "nlohmann-json",
+    "spdlog",
+    "catch2"
+  ]
+}

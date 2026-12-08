@@ -1,0 +1,2460 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_Dashboard.Content" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav_Dashboard.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Service status and quick actions</value>
+  </data>
+  <data name="Nav_Dashboard.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav_Installs.Content" xml:space="preserve">
+    <value>Installs</value>
+  </data>
+  <data name="Nav_Installs.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tracked installations</value>
+  </data>
+  <data name="Nav_Installs.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Installs</value>
+  </data>
+  <data name="Nav_Track.Content" xml:space="preserve">
+    <value>Track new install</value>
+  </data>
+  <data name="Nav_Track.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Record what an installer changes</value>
+  </data>
+  <data name="Nav_Track.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Track new install</value>
+  </data>
+  <data name="Nav_Uninstall.Content" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Nav_Uninstall.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clean uninstall wizard</value>
+  </data>
+  <data name="Nav_Uninstall.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Nav_Quarantine.Content" xml:space="preserve">
+    <value>Quarantine</value>
+  </data>
+  <data name="Nav_Quarantine.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Restore or purge removed items</value>
+  </data>
+  <data name="Nav_Quarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Quarantine</value>
+  </data>
+  <data name="Nav_Activity.Content" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Nav_Activity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Audit log</value>
+  </data>
+  <data name="Nav_Activity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="ServiceBar.Title" xml:space="preserve">
+    <value>Unmark service not available</value>
+  </data>
+  <data name="ServiceBar.Message" xml:space="preserve">
+    <value>Unmark cannot reach its background service. It keeps retrying automatically; pages will work again as soon as the service is running.</value>
+  </data>
+  <data name="UpdateBar_Install.Content" xml:space="preserve">
+    <value>Update and restart</value>
+  </data>
+  <data name="UpdateBar_RestartIntoInstalled.Content" xml:space="preserve">
+    <value>Restart into the installed version</value>
+  </data>
+  <data name="UpdateBar_Download.Content" xml:space="preserve">
+    <value>Download from GitHub</value>
+  </data>
+  <data name="UpdateBar_ReleaseNotes.Content" xml:space="preserve">
+    <value>Release notes</value>
+  </data>
+  <data name="UpdateBar_Skip.Content" xml:space="preserve">
+    <value>Skip this version</value>
+  </data>
+  <data name="UpdateBar_Progress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Installing update</value>
+  </data>
+  <data name="Common_Apply.Content" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Common_Apply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Apply filters and refresh</value>
+  </data>
+  <data name="Common_Apply.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Refresh (F5)</value>
+  </data>
+  <data name="Common_RefreshList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Refresh list</value>
+  </data>
+  <data name="Common_RefreshList.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Refresh (F5)</value>
+  </data>
+  <data name="Common_InstallFilter.Header" xml:space="preserve">
+    <value>Install #</value>
+  </data>
+  <data name="Common_InstallFilter.PlaceholderText" xml:space="preserve">
+    <value>any</value>
+  </data>
+  <data name="Common_InstallFilter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Install number filter</value>
+  </data>
+  <data name="Common_RunFilter.Header" xml:space="preserve">
+    <value>Run #</value>
+  </data>
+  <data name="Common_RunFilter.PlaceholderText" xml:space="preserve">
+    <value>any</value>
+  </data>
+  <data name="Common_RunFilter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Uninstall run number filter</value>
+  </data>
+  <data name="Common_Loading.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="Common_Working.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Working</value>
+  </data>
+  <data name="Common_PrevPage.Content" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Common_PrevPage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="Common_NextPage.Content" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Common_NextPage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="Common_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+    <comment>Separator between items of a short list.</comment>
+  </data>
+  <data name="Common_PageRange" xml:space="preserve">
+    <value>{0}-{1} of {2}</value>
+    <comment>{0}-{1}: shown range, {2}: total</comment>
+  </data>
+  <data name="Common_AndMore" xml:space="preserve">
+    <value>... and {0} more</value>
+  </data>
+  <data name="Common_ChooseInstallFirst" xml:space="preserve">
+    <value>Choose an install first</value>
+  </data>
+  <data name="Scope_Install" xml:space="preserve">
+    <value>install #{0}</value>
+  </data>
+  <data name="Scope_Run" xml:space="preserve">
+    <value>run #{0}</value>
+  </data>
+  <data name="Scope_Stage" xml:space="preserve">
+    <value>stage {0}</value>
+  </data>
+  <data name="Dialog_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Dialog_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Size_Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="Size_Units" xml:space="preserve">
+    <value>{0} {1}</value>
+    <comment>{0}: number, {1}: unit symbol (KB, MB, GB, TB)</comment>
+  </data>
+  <data name="Duration_Days" xml:space="preserve">
+    <value>{0}d {1}h {2}m</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0}h {1}m {2}s</value>
+  </data>
+  <data name="Dashboard_Title.Text" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard_DegradedBar.Title" xml:space="preserve">
+    <value>Changes are disabled</value>
+  </data>
+  <data name="Dashboard_Refreshing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Refreshing</value>
+  </data>
+  <data name="Dashboard_Refresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Refresh status</value>
+  </data>
+  <data name="Dashboard_Refresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Refresh (F5)</value>
+  </data>
+  <data name="Dashboard_RefreshText.Text" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Dashboard_TrackedInstalls.Text" xml:space="preserve">
+    <value>Tracked installs</value>
+  </data>
+  <data name="Dashboard_InQuarantine.Text" xml:space="preserve">
+    <value>In quarantine</value>
+  </data>
+  <data name="Dashboard_ActiveRuns.Text" xml:space="preserve">
+    <value>Active uninstall runs</value>
+  </data>
+  <data name="Dashboard_Uptime.Text" xml:space="preserve">
+    <value>Service uptime</value>
+  </data>
+  <data name="Dashboard_ActiveSessions.Text" xml:space="preserve">
+    <value>Active tracking sessions</value>
+  </data>
+  <data name="Dashboard_QuickActions.Text" xml:space="preserve">
+    <value>Quick actions</value>
+  </data>
+  <data name="Dashboard_TrackNew.Content" xml:space="preserve">
+    <value>Track a new install</value>
+  </data>
+  <data name="Dashboard_TrackNew.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Track a new install</value>
+  </data>
+  <data name="Dashboard_ViewInstalls.Content" xml:space="preserve">
+    <value>View installs</value>
+  </data>
+  <data name="Dashboard_ViewInstalls.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>View installs</value>
+  </data>
+  <data name="Dashboard_UninstallProgram.Content" xml:space="preserve">
+    <value>Uninstall a program</value>
+  </data>
+  <data name="Dashboard_UninstallProgram.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Uninstall a program</value>
+  </data>
+  <data name="Dashboard_OpenQuarantine.Content" xml:space="preserve">
+    <value>Quarantine</value>
+  </data>
+  <data name="Dashboard_OpenQuarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Open quarantine</value>
+  </data>
+  <data name="Dashboard_OpenActivity.Content" xml:space="preserve">
+    <value>Activity log</value>
+  </data>
+  <data name="Dashboard_OpenActivity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Open activity log</value>
+  </data>
+  <data name="Dashboard_Checking" xml:space="preserve">
+    <value>Checking the Unmark service...</value>
+  </data>
+  <data name="Dashboard_NotConnectedYet" xml:space="preserve">
+    <value>Not connected yet.</value>
+  </data>
+  <data name="Dashboard_ServiceRunning" xml:space="preserve">
+    <value>Unmark service is running</value>
+  </data>
+  <data name="Dashboard_ConnectedTo" xml:space="preserve">
+    <value>Connected to {0}</value>
+    <comment>{0}: pipe path</comment>
+  </data>
+  <data name="Dashboard_ServiceVersion" xml:space="preserve">
+    <value>Service {0} (protocol {1})</value>
+  </data>
+  <data name="Dashboard_AccessAdmin" xml:space="preserve">
+    <value>Running with administrator rights</value>
+  </data>
+  <data name="Dashboard_AccessAuthorized" xml:space="preserve">
+    <value>Authorized user</value>
+  </data>
+  <data name="Dashboard_AccessReadOnly" xml:space="preserve">
+    <value>Read-only access (changing the system needs an administrator)</value>
+  </data>
+  <data name="Dashboard_DatabaseValid" xml:space="preserve">
+    <value>Database schema v{0}, audit chain valid</value>
+  </data>
+  <data name="Dashboard_DatabaseBroken" xml:space="preserve">
+    <value>Database schema v{0}, audit chain BROKEN</value>
+  </data>
+  <data name="Dashboard_EtwAvailable" xml:space="preserve">
+    <value>Event tracing available</value>
+  </data>
+  <data name="Dashboard_EtwUnavailable" xml:space="preserve">
+    <value>Event tracing unavailable</value>
+  </data>
+  <data name="Dashboard_Degraded" xml:space="preserve">
+    <value>The audit key is unavailable, so changes to the system are disabled until it is restored. ({0})</value>
+    <comment>{0}: reason reported by the service</comment>
+  </data>
+  <data name="Dashboard_QuarantineItems_One" xml:space="preserve">
+    <value>{0} item, {1}</value>
+    <comment>{0}: count, {1}: size</comment>
+  </data>
+  <data name="Dashboard_QuarantineItems_Other" xml:space="preserve">
+    <value>{0} items, {1}</value>
+    <comment>{0}: count, {1}: size</comment>
+  </data>
+  <data name="Dashboard_AdministratorsOnly" xml:space="preserve">
+    <value>Administrators only</value>
+  </data>
+  <data name="Dashboard_ServiceUnavailable" xml:space="preserve">
+    <value>Unmark service is not available</value>
+  </data>
+  <data name="Dashboard_ServiceUnavailableDetail" xml:space="preserve">
+    <value>Unmark could not reach its background service. Make sure the "Unmark" service is installed and running; this window keeps retrying automatically. {0}</value>
+    <comment>{0}: the reason</comment>
+  </data>
+  <data name="Installs_Title.Text" xml:space="preserve">
+    <value>Installs</value>
+  </data>
+  <data name="Installs_Search.PlaceholderText" xml:space="preserve">
+    <value>Search by name or publisher</value>
+  </data>
+  <data name="Installs_Search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search installs</value>
+  </data>
+  <data name="Installs_StateFilter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Filter by state</value>
+  </data>
+  <data name="Installs_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tracked installs</value>
+  </data>
+  <data name="Installs_Empty.Text" xml:space="preserve">
+    <value>No tracked installs match.</value>
+  </data>
+  <data name="Installs_TrackNew.Content" xml:space="preserve">
+    <value>Track a new install</value>
+  </data>
+  <data name="Installs_AllStates" xml:space="preserve">
+    <value>All states</value>
+  </data>
+  <data name="Installs_None" xml:space="preserve">
+    <value>No installs</value>
+  </data>
+  <data name="Installs_SessionFallback" xml:space="preserve">
+    <value>Session {0}</value>
+  </data>
+  <data name="Installs_Counts" xml:space="preserve">
+    <value>{0} files, {1} folders, {2} registry, {3} system</value>
+  </data>
+  <data name="Installs_RowAutomation" xml:space="preserve">
+    <value>{0}, {1}, started {2}</value>
+  </data>
+  <data name="Details_DefaultTitle" xml:space="preserve">
+    <value>Install details</value>
+  </data>
+  <data name="Details_StateLabel" xml:space="preserve">
+    <value>State:</value>
+  </data>
+  <data name="Details_Started" xml:space="preserve">
+    <value>Started {0}</value>
+  </data>
+  <data name="Details_StartedFinished" xml:space="preserve">
+    <value>Started {0}, finished {1}</value>
+  </data>
+  <data name="Details_Stats" xml:space="preserve">
+    <value>{0} files, {1} folders, {2} registry keys, {3} values, {4} system objects, {5} processes ({6} excluded)</value>
+  </data>
+  <data name="Details_EtwLost" xml:space="preserve">
+    <value>Event tracing lost {0} events / {1} buffers, so this record may be incomplete.</value>
+  </data>
+  <data name="Details_TabFiles" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="Details_TabRegistry" xml:space="preserve">
+    <value>Registry</value>
+  </data>
+  <data name="Details_TabSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Details_TabProcesses" xml:space="preserve">
+    <value>Processes</value>
+  </data>
+  <data name="Details_Uninstall.Content" xml:space="preserve">
+    <value>Uninstall...</value>
+  </data>
+  <data name="Details_Uninstall.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Uninstall this install</value>
+  </data>
+  <data name="Details_Activity.Content" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Details_Activity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>View activity for this install</value>
+  </data>
+  <data name="Details_Quarantine.Content" xml:space="preserve">
+    <value>Quarantine</value>
+  </data>
+  <data name="Details_Quarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>View quarantine for this install</value>
+  </data>
+  <data name="Details_WarningBar.Title" xml:space="preserve">
+    <value>Record may be incomplete</value>
+  </data>
+  <data name="Details_ShowExcluded.Header" xml:space="preserve">
+    <value>Show excluded items</value>
+  </data>
+  <data name="Details_ShowExcluded.OnContent" xml:space="preserve">
+    <value>Included</value>
+  </data>
+  <data name="Details_ShowExcluded.OffContent" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="Details_ShowExcluded.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Include excluded artifacts</value>
+  </data>
+  <data name="Details_ExcludedHelp.Text" xml:space="preserve">
+    <value>Excluded items are noise Unmark decided not to treat as part of this install; they are dimmed. Low-confidence items are shown with a red badge.</value>
+  </data>
+  <data name="Details_Tabs.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Install contents</value>
+  </data>
+  <data name="Artifact_ConfidenceAutomation" xml:space="preserve">
+    <value>{0} confidence.</value>
+  </data>
+  <data name="Artifact_ExcludedAutomation" xml:space="preserve">
+    <value>Excluded: {0}</value>
+  </data>
+  <data name="Artifact_Pid" xml:space="preserve">
+    <value>pid {0}</value>
+  </data>
+  <data name="Artifact_Directory" xml:space="preserve">
+    <value>directory</value>
+  </data>
+  <data name="Artifact_RenamedFrom" xml:space="preserve">
+    <value>renamed from {0}</value>
+  </data>
+  <data name="Artifact_ReparsePoint" xml:space="preserve">
+    <value>reparse point</value>
+  </data>
+  <data name="Artifact_Quarantined" xml:space="preserve">
+    <value>quarantined</value>
+  </data>
+  <data name="Artifact_OriginModified" xml:space="preserve">
+    <value>original content modified (never auto-restored)</value>
+  </data>
+  <data name="Artifact_RegBefore" xml:space="preserve">
+    <value>before: {0} {1}</value>
+    <comment>{0}: value type, {1}: value</comment>
+  </data>
+  <data name="Artifact_RegAfter" xml:space="preserve">
+    <value>after: {0} {1}</value>
+    <comment>{0}: value type, {1}: value</comment>
+  </data>
+  <data name="Artifact_RegView" xml:space="preserve">
+    <value>{0}-bit view</value>
+  </data>
+  <data name="Artifact_RegDefaultValue" xml:space="preserve">
+    <value>(Default)</value>
+    <comment>Name of a registry key's unnamed value, as in Registry Editor</comment>
+  </data>
+  <data name="Artifact_Process" xml:space="preserve">
+    <value>{0}  (PID {1})</value>
+  </data>
+  <data name="Artifact_ProcessWithParent" xml:space="preserve">
+    <value>{0}  (PID {1}, parent {2})</value>
+  </data>
+  <data name="Artifact_ProcessStarted" xml:space="preserve">
+    <value>started {0}</value>
+  </data>
+  <data name="Artifact_ProcessEnded" xml:space="preserve">
+    <value>ended {0}</value>
+  </data>
+  <data name="Artifact_ProcessExitCode" xml:space="preserve">
+    <value>exit code {0}</value>
+  </data>
+  <data name="Artifact_NothingRecorded" xml:space="preserve">
+    <value>Nothing recorded</value>
+  </data>
+  <data name="Track_Title.Text" xml:space="preserve">
+    <value>Track a new install</value>
+  </data>
+  <data name="Track_Intro.Text" xml:space="preserve">
+    <value>Unmark records every file, registry and system change an installer makes so it can be removed cleanly later. Choose the installer, start tracking, finish the installation, then press Finish tracking.</value>
+  </data>
+  <data name="Track_NoticeBar.Title" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Track_EtwBar.Title" xml:space="preserve">
+    <value>Event tracing is off</value>
+  </data>
+  <data name="Track_EtwBar.Message" xml:space="preserve">
+    <value>Windows event tracing (ETW) is not active, so file and registry changes can only be found by comparing snapshots and the result may be incomplete or lack attribution.</value>
+  </data>
+  <data name="Track_InstallerFinishedBar.Title" xml:space="preserve">
+    <value>Installer finished</value>
+  </data>
+  <data name="Track_InstallerFinishedBar.Message" xml:space="preserve">
+    <value>The installer has finished. Press Finish tracking.</value>
+  </data>
+  <data name="Track_InstallerPath.Header" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="Track_InstallerPath.PlaceholderText" xml:space="preserve">
+    <value>Choose the installer (.exe or .msi)</value>
+  </data>
+  <data name="Track_InstallerPath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Installer path</value>
+  </data>
+  <data name="Track_Browse.Content" xml:space="preserve">
+    <value>Browse...</value>
+  </data>
+  <data name="Track_Browse.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Browse for installer</value>
+  </data>
+  <data name="Track_DisplayName.Header" xml:space="preserve">
+    <value>Display name</value>
+  </data>
+  <data name="Track_DisplayName.PlaceholderText" xml:space="preserve">
+    <value>How this install should be listed</value>
+  </data>
+  <data name="Track_DisplayName.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Display name</value>
+  </data>
+  <data name="Track_Publisher.Header" xml:space="preserve">
+    <value>Publisher (optional hint)</value>
+  </data>
+  <data name="Track_Publisher.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Publisher hint</value>
+  </data>
+  <data name="Track_ProductName.Header" xml:space="preserve">
+    <value>Product name (optional hint)</value>
+  </data>
+  <data name="Track_ProductName.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Product name hint</value>
+  </data>
+  <data name="Track_InstallLocation.Header" xml:space="preserve">
+    <value>Expected install location (optional hint)</value>
+  </data>
+  <data name="Track_InstallLocation.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Install location hint</value>
+  </data>
+  <data name="Track_RunAsAdmin.Content" xml:space="preserve">
+    <value>Run installer as administrator</value>
+  </data>
+  <data name="Track_RunAsAdminHelp.Text" xml:space="preserve">
+    <value>Only the installer is started elevated (Windows asks you first). Unmark itself always runs without administrator rights.</value>
+  </data>
+  <data name="Track_Start.Content" xml:space="preserve">
+    <value>Start tracking and launch installer</value>
+  </data>
+  <data name="Track_Running.Text" xml:space="preserve">
+    <value>Tracking is running</value>
+  </data>
+  <data name="Track_RunningHelp.Text" xml:space="preserve">
+    <value>Complete the installer. When it has finished (and any program it launched has been closed), press Finish tracking.</value>
+  </data>
+  <data name="Track_Finish.Content" xml:space="preserve">
+    <value>Finish tracking</value>
+  </data>
+  <data name="Track_Cancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Track_Cancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cancel tracking</value>
+  </data>
+  <data name="Track_Finishing.Text" xml:space="preserve">
+    <value>Finishing: reading changes, this can take a minute...</value>
+  </data>
+  <data name="Track_Progress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tracking progress</value>
+  </data>
+  <data name="Track_FinishingProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Finishing progress</value>
+  </data>
+  <data name="Track_DoneBar.Title" xml:space="preserve">
+    <value>Tracking finished</value>
+  </data>
+  <data name="Track_ViewDetails.Content" xml:space="preserve">
+    <value>View details</value>
+  </data>
+  <data name="Track_ViewDetails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>View install details</value>
+  </data>
+  <data name="Track_Another.Content" xml:space="preserve">
+    <value>Track another</value>
+  </data>
+  <data name="Track_Another.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Track another install</value>
+  </data>
+  <data name="Track_LogHeader.Text" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Track_Log.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tracking log</value>
+  </data>
+  <data name="Track_LogResumed" xml:space="preserve">
+    <value>Resumed tracking session {0} ({1}).</value>
+    <comment>{0}: session number, {1}: display name</comment>
+  </data>
+  <data name="Track_PhaseTracking" xml:space="preserve">
+    <value>Tracking</value>
+  </data>
+  <data name="Track_InstallerNotFound" xml:space="preserve">
+    <value>Installer not found</value>
+  </data>
+  <data name="Track_InstallerNotFoundMessage" xml:space="preserve">
+    <value>'{0}' does not exist.</value>
+  </data>
+  <data name="Track_LogAdopted" xml:space="preserve">
+    <value>tracking.begin timed out, but the service had started session {0}; continuing with it.</value>
+  </data>
+  <data name="Track_LogBaseline" xml:space="preserve">
+    <value>Baseline captured; session {0} started.</value>
+  </data>
+  <data name="Track_PhaseStartingInstaller" xml:space="preserve">
+    <value>Starting installer</value>
+  </data>
+  <data name="Track_LogLaunched" xml:space="preserve">
+    <value>Installer launched.</value>
+  </data>
+  <data name="Track_LogLaunchedPid" xml:space="preserve">
+    <value>Installer launched (PID {0}).</value>
+  </data>
+  <data name="Track_InstallerDidNotStart" xml:space="preserve">
+    <value>The installer did not start</value>
+  </data>
+  <data name="Track_UacDeclined" xml:space="preserve">
+    <value>The administrator prompt was declined. Tracking was cancelled.</value>
+  </data>
+  <data name="Track_StartFailed" xml:space="preserve">
+    <value>{0} Tracking was cancelled.</value>
+    <comment>{0}: error text</comment>
+  </data>
+  <data name="Track_LogAttached" xml:space="preserve">
+    <value>Installer process attached to tracking.</value>
+  </data>
+  <data name="Track_LogNotAttached" xml:space="preserve">
+    <value>The service did not attach the process; it will attach automatically when the installer runs.</value>
+  </data>
+  <data name="Track_AttachFailed" xml:space="preserve">
+    <value>Could not attach to the installer process ({0}). The service also attaches automatically when a process with the installer's path starts, so tracking should still work.</value>
+  </data>
+  <data name="Track_LogAttachFailed" xml:space="preserve">
+    <value>Attach failed (warning): {0}</value>
+  </data>
+  <data name="Track_NoPid" xml:space="preserve">
+    <value>The installer's process id was not available. The service attaches automatically when it starts.</value>
+  </data>
+  <data name="Track_PhaseRunInstaller" xml:space="preserve">
+    <value>Tracking. Run the installer to completion, then press Finish tracking.</value>
+  </data>
+  <data name="Track_PhaseFinishing" xml:space="preserve">
+    <value>Finishing</value>
+  </data>
+  <data name="Track_Finished" xml:space="preserve">
+    <value>Tracking finished.</value>
+  </data>
+  <data name="Track_Result" xml:space="preserve">
+    <value>Recorded {0} files, {1} folders, {2} registry entries and {3} system changes ({4} excluded as noise).</value>
+  </data>
+  <data name="Track_CancelTitle" xml:space="preserve">
+    <value>Cancel tracking?</value>
+  </data>
+  <data name="Track_CancelMessage" xml:space="preserve">
+    <value>The tracked session is discarded. Anything the installer already changed stays on your computer.</value>
+  </data>
+  <data name="Track_CancelPrimary" xml:space="preserve">
+    <value>Cancel tracking</value>
+  </data>
+  <data name="Track_InstallerFinished" xml:space="preserve">
+    <value>The installer has finished. Press Finish tracking.</value>
+  </data>
+  <data name="Track_ProcessCount_One" xml:space="preserve">
+    <value>{0} process tracked</value>
+  </data>
+  <data name="Track_ProcessCount_Other" xml:space="preserve">
+    <value>{0} processes tracked</value>
+  </data>
+  <data name="Track_EventsLost" xml:space="preserve">
+    <value>{0} events lost</value>
+  </data>
+  <data name="Uninstall_Title.Text" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Uninstall_Start.Content" xml:space="preserve">
+    <value>Start uninstall</value>
+  </data>
+  <data name="Uninstall_Back.Content" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Uninstall_Back.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Back to the install list</value>
+  </data>
+  <data name="Uninstall_ReviewHelp.Text" xml:space="preserve">
+    <value>Review what will be removed. Pre-ticked items can be unticked. Items that need confirmation are unticked: tick each one you really want removed.</value>
+  </data>
+  <data name="Uninstall_PlanList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Uninstall plan items</value>
+  </data>
+  <data name="Uninstall_PickHelp.Text" xml:space="preserve">
+    <value>Choose the tracked install to remove. Nothing changes until you review the plan.</value>
+  </data>
+  <data name="Uninstall_Candidates.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Installs that can be uninstalled</value>
+  </data>
+  <data name="Uninstall_RunOfficial.Content" xml:space="preserve">
+    <value>Run the vendor's own uninstaller first</value>
+  </data>
+  <data name="Uninstall_PreferQuiet.Content" xml:space="preserve">
+    <value>Prefer quiet (silent) uninstall</value>
+  </data>
+  <data name="Uninstall_ScanLeftovers.Content" xml:space="preserve">
+    <value>Scan for leftovers afterwards</value>
+  </data>
+  <data name="Uninstall_CreatePlan.Content" xml:space="preserve">
+    <value>Create plan</value>
+  </data>
+  <data name="Uninstall_CreatePlan.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Create uninstall plan</value>
+  </data>
+  <data name="Uninstall_Refresh.Content" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Uninstall_Refresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Refresh list</value>
+  </data>
+  <data name="Uninstall_Running.Text" xml:space="preserve">
+    <value>Uninstalling...</value>
+  </data>
+  <data name="Uninstall_Progress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Uninstall progress</value>
+  </data>
+  <data name="Uninstall_CancelRun.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Uninstall_CancelRun.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cancel the uninstall</value>
+  </data>
+  <data name="Uninstall_Result.Text" xml:space="preserve">
+    <value>Uninstall result</value>
+  </data>
+  <data name="Uninstall_RunErrorBar.Title" xml:space="preserve">
+    <value>The uninstall reported an error</value>
+  </data>
+  <data name="Uninstall_RebootBar.Title" xml:space="preserve">
+    <value>Restart required</value>
+  </data>
+  <data name="Uninstall_RebootBar.Message" xml:space="preserve">
+    <value>Some files were in use and are scheduled to be removed when Windows restarts. Restart your computer to finish the cleanup.</value>
+  </data>
+  <data name="Uninstall_ReviewLeftovers.Content" xml:space="preserve">
+    <value>Review leftovers</value>
+  </data>
+  <data name="Uninstall_ReviewLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Review leftovers</value>
+  </data>
+  <data name="Uninstall_FinishSummary.Content" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="Uninstall_FinishSummary.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Finish without removing leftovers</value>
+  </data>
+  <data name="Uninstall_ViewRunQuarantine.Content" xml:space="preserve">
+    <value>View quarantine</value>
+  </data>
+  <data name="Uninstall_ViewRunQuarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Open quarantine for this run</value>
+  </data>
+  <data name="Uninstall_LeftoversHeader.Text" xml:space="preserve">
+    <value>Possible leftovers</value>
+  </data>
+  <data name="Uninstall_RemoveLeftovers.Content" xml:space="preserve">
+    <value>Remove selected</value>
+  </data>
+  <data name="Uninstall_RemoveLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove selected leftovers</value>
+  </data>
+  <data name="Uninstall_ClearSelection.Content" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="Uninstall_FinishLeftovers.Content" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="Uninstall_FinishLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Finish without removing</value>
+  </data>
+  <data name="Uninstall_DoneBar.Title" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Uninstall_ViewQuarantine.Content" xml:space="preserve">
+    <value>View quarantine</value>
+  </data>
+  <data name="Uninstall_ViewQuarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Open quarantine</value>
+  </data>
+  <data name="Uninstall_Another.Content" xml:space="preserve">
+    <value>Uninstall another</value>
+  </data>
+  <data name="Uninstall_Another.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Uninstall another program</value>
+  </data>
+  <data name="Uninstall_InstallFallback" xml:space="preserve">
+    <value>Install #{0}</value>
+  </data>
+  <data name="Uninstall_CandidateAutomation" xml:space="preserve">
+    <value>{0}, {1}</value>
+    <comment>Screen reader name of an install in the uninstall picker. {0}: product name, {1}: publisher</comment>
+  </data>
+  <data name="Uninstall_Resuming" xml:space="preserve">
+    <value>Resuming the running uninstall...</value>
+  </data>
+  <data name="Uninstall_Starting" xml:space="preserve">
+    <value>Starting...</value>
+  </data>
+  <data name="Uninstall_CancelTitle" xml:space="preserve">
+    <value>Cancel the uninstall?</value>
+  </data>
+  <data name="Uninstall_CancelMessage" xml:space="preserve">
+    <value>The run stops after the current item. Anything already removed stays restorable from quarantine.</value>
+  </data>
+  <data name="Uninstall_CancelPrimary" xml:space="preserve">
+    <value>Cancel uninstall</value>
+  </data>
+  <data name="Uninstall_ProgressStatus" xml:space="preserve">
+    <value>Stage {0}: {1} of {2} items</value>
+    <comment>{0}: stage, {1}: done, {2}: total</comment>
+  </data>
+  <data name="Uninstall_ProgressEvent" xml:space="preserve">
+    <value>Stage {0}: {1} ({2} of {3})</value>
+    <comment>{0}: stage, {1}: activity, {2}: done, {3}: total</comment>
+  </data>
+  <data name="Uninstall_Working" xml:space="preserve">
+    <value>working</value>
+  </data>
+  <data name="Uninstall_ItemFallback" xml:space="preserve">
+    <value>Item {0}</value>
+  </data>
+  <data name="Uninstall_Summary" xml:space="preserve">
+    <value>{0}. {1} succeeded, {2} failed, {3} skipped, {4} waiting for a restart.</value>
+    <comment>{0}: run state</comment>
+  </data>
+  <data name="Uninstall_LeftoverScanReported" xml:space="preserve">
+    <value>The leftover scan reported: {0}</value>
+  </data>
+  <data name="Uninstall_Finished" xml:space="preserve">
+    <value>Uninstall finished.</value>
+  </data>
+  <data name="Plan_Restorable" xml:space="preserve">
+    <value>Restorable from quarantine</value>
+  </data>
+  <data name="Plan_NeedsConfirmation" xml:space="preserve">
+    <value>Needs your confirmation</value>
+  </data>
+  <data name="Plan_Informational" xml:space="preserve">
+    <value>Informational: will not be processed</value>
+  </data>
+  <data name="Plan_InformationalAutomation" xml:space="preserve">
+    <value>Informational, will not be processed.</value>
+  </data>
+  <data name="Plan_NeedsConfirmationAutomation" xml:space="preserve">
+    <value>Needs confirmation.</value>
+  </data>
+  <data name="Plan_Stage1" xml:space="preserve">
+    <value>Stage 1: Vendor uninstaller</value>
+  </data>
+  <data name="Plan_Stage2" xml:space="preserve">
+    <value>Stage 2: Stop services and processes</value>
+  </data>
+  <data name="Plan_Stage3" xml:space="preserve">
+    <value>Stage 3: Remove files, registry and system changes</value>
+  </data>
+  <data name="Plan_Stage4" xml:space="preserve">
+    <value>Stage 4: Locked items and restart cleanup</value>
+  </data>
+  <data name="Plan_Stage5" xml:space="preserve">
+    <value>Stage 5: Leftover scan</value>
+  </data>
+  <data name="Plan_StageN" xml:space="preserve">
+    <value>Stage {0}</value>
+  </data>
+  <data name="Plan_ItemCount_One" xml:space="preserve">
+    <value>{0} item</value>
+  </data>
+  <data name="Plan_ItemCount_Other" xml:space="preserve">
+    <value>{0} items</value>
+  </data>
+  <data name="Plan_Summary" xml:space="preserve">
+    <value>{0} of {1} items selected.</value>
+  </data>
+  <data name="Plan_SummaryConfirm_One" xml:space="preserve">
+    <value>{0} needs your explicit confirmation (unchecked until you tick it).</value>
+  </data>
+  <data name="Plan_SummaryConfirm_Other" xml:space="preserve">
+    <value>{0} need your explicit confirmation (unchecked until you tick them).</value>
+  </data>
+  <data name="Plan_SummaryInformational_One" xml:space="preserve">
+    <value>{0} informational item will not be processed.</value>
+  </data>
+  <data name="Plan_SummaryInformational_Other" xml:space="preserve">
+    <value>{0} informational items will not be processed.</value>
+  </data>
+  <data name="Plan_SummaryQuarantine" xml:space="preserve">
+    <value>About {0} will be kept in quarantine.</value>
+  </data>
+  <data name="Execute_ItemCount_One" xml:space="preserve">
+    <value>{0} item will be processed.</value>
+  </data>
+  <data name="Execute_ItemCount_Other" xml:space="preserve">
+    <value>{0} items will be processed.</value>
+  </data>
+  <data name="Execute_AllRestorable" xml:space="preserve">
+    <value>Removed files and registry entries are kept in quarantine so they can be restored.</value>
+  </data>
+  <data name="Execute_SomeRestorable" xml:space="preserve">
+    <value>{0} of them are kept in quarantine and can be restored. {1} cannot be restored from quarantine:</value>
+  </data>
+  <data name="Execute_VendorUninstaller" xml:space="preserve">
+    <value>Vendor uninstaller</value>
+  </data>
+  <data name="Execute_Title" xml:space="preserve">
+    <value>Start uninstall?</value>
+  </data>
+  <data name="Execute_Primary" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Leftover_Confidence" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0}: confidence, {1}: score</comment>
+  </data>
+  <data name="Leftover_LastWritten" xml:space="preserve">
+    <value>last written {0}</value>
+  </data>
+  <data name="Leftover_Automation" xml:space="preserve">
+    <value>{0}. {1} confidence.</value>
+  </data>
+  <data name="Leftover_NoneFound" xml:space="preserve">
+    <value>No likely leftovers were found.</value>
+  </data>
+  <data name="Leftover_NothingSelected" xml:space="preserve">
+    <value>Nothing is selected. Tick only what you are sure belongs to the removed program.</value>
+  </data>
+  <data name="Leftover_RemoveTitle" xml:space="preserve">
+    <value>Remove selected leftovers?</value>
+  </data>
+  <data name="Leftover_RemoveMessage_One" xml:space="preserve">
+    <value>{0} item will be moved to quarantine and removed. You can restore it from the Quarantine page.</value>
+  </data>
+  <data name="Leftover_RemoveMessage_Other" xml:space="preserve">
+    <value>{0} items will be moved to quarantine and removed. You can restore them from the Quarantine page.</value>
+  </data>
+  <data name="Leftover_RemovePrimary" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Leftover_FindingFallback" xml:space="preserve">
+    <value>Finding {0}</value>
+  </data>
+  <data name="Leftover_DoneText" xml:space="preserve">
+    <value>{0} of {1} leftovers removed.</value>
+  </data>
+  <data name="Leftover_SelectedCount" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="Signal_ProductCode" xml:space="preserve">
+    <value>Contains the product code or a registered CLSID</value>
+  </data>
+  <data name="Signal_NameMatchesProduct" xml:space="preserve">
+    <value>Name matches the product</value>
+  </data>
+  <data name="Signal_NameContainsProductWord" xml:space="preserve">
+    <value>Name contains a product word</value>
+  </data>
+  <data name="Signal_NameMatchesPublisher" xml:space="preserve">
+    <value>Name matches the publisher</value>
+  </data>
+  <data name="Signal_InsidePublisherFolder" xml:space="preserve">
+    <value>Inside the publisher's folder</value>
+  </data>
+  <data name="Signal_ModifiedAfterInstall" xml:space="preserve">
+    <value>Modified after the install</value>
+  </data>
+  <data name="Signal_ModifiedBeforeInstall" xml:space="preserve">
+    <value>Last modified before the install</value>
+  </data>
+  <data name="Quarantine_Title.Text" xml:space="preserve">
+    <value>Quarantine</value>
+  </data>
+  <data name="Quarantine_StateFilter.Header" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Quarantine_StateFilter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Filter by state</value>
+  </data>
+  <data name="Quarantine_RestoreSelected.Content" xml:space="preserve">
+    <value>Restore selected</value>
+  </data>
+  <data name="Quarantine_RestoreSelected.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Restore selected items</value>
+  </data>
+  <data name="Quarantine_RestoreRun.Content" xml:space="preserve">
+    <value>Restore whole run</value>
+  </data>
+  <data name="Quarantine_RestoreRun.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Restore everything removed by the run in the filter</value>
+  </data>
+  <data name="Quarantine_Overwrite.Content" xml:space="preserve">
+    <value>Overwrite existing</value>
+  </data>
+  <data name="Quarantine_Overwrite.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Overwrite existing files when restoring</value>
+  </data>
+  <data name="Quarantine_PurgeExpired.Content" xml:space="preserve">
+    <value>Purge expired...</value>
+  </data>
+  <data name="Quarantine_PurgeExpired.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Permanently delete expired items</value>
+  </data>
+  <data name="Quarantine_ResultBar.Title" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Quarantine_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Quarantined items</value>
+  </data>
+  <data name="Quarantine_EmptyFilter.Text" xml:space="preserve">
+    <value>Nothing in quarantine for these filters.</value>
+  </data>
+  <data name="Quarantine_AnyState" xml:space="preserve">
+    <value>Any state</value>
+  </data>
+  <data name="Quarantine_RowAutomation" xml:space="preserve">
+    <value>{0}. {1}, {2}, {3}, expires {4}</value>
+    <comment>{0}: item, {1}: kind, {2}: state, {3}: size, {4}: expiry</comment>
+  </data>
+  <data name="Quarantine_EnterInstall" xml:space="preserve">
+    <value>Enter an install number to list its quarantine items</value>
+  </data>
+  <data name="Quarantine_AdminOnly" xml:space="preserve">
+    <value>Only administrators can list the whole quarantine. Enter an install number in the filter and press Apply.</value>
+  </data>
+  <data name="Quarantine_TotalBytes" xml:space="preserve">
+    <value>{0} in this view's scope</value>
+  </data>
+  <data name="Quarantine_Empty" xml:space="preserve">
+    <value>Quarantine is empty</value>
+  </data>
+  <data name="Quarantine_RestoreConfirm_One" xml:space="preserve">
+    <value>Restore {0} item to its original location?</value>
+  </data>
+  <data name="Quarantine_RestoreConfirm_Other" xml:space="preserve">
+    <value>Restore {0} items to their original locations?</value>
+  </data>
+  <data name="Quarantine_RestoreOverwrite" xml:space="preserve">
+    <value>Existing files or keys at those locations will be OVERWRITTEN.</value>
+  </data>
+  <data name="Quarantine_RestoreSkipOccupied" xml:space="preserve">
+    <value>Items whose original location is occupied are skipped.</value>
+  </data>
+  <data name="Quarantine_RestoreTitle" xml:space="preserve">
+    <value>Restore from quarantine</value>
+  </data>
+  <data name="Quarantine_RestorePrimary" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Quarantine_ChooseRun" xml:space="preserve">
+    <value>Choose a run</value>
+  </data>
+  <data name="Quarantine_ChooseRunMessage" xml:space="preserve">
+    <value>Enter the run number in the "Run #" filter first to restore everything that run removed.</value>
+  </data>
+  <data name="Quarantine_RestoreRunTitle" xml:space="preserve">
+    <value>Restore a whole uninstall run</value>
+  </data>
+  <data name="Quarantine_RestoreRunMessage" xml:space="preserve">
+    <value>Everything uninstall run #{0} removed will be restored in reverse order, undoing the uninstall as far as possible.</value>
+  </data>
+  <data name="Quarantine_RestoreRunPrimary" xml:space="preserve">
+    <value>Restore run</value>
+  </data>
+  <data name="Quarantine_RestoreResult" xml:space="preserve">
+    <value>{0} restored, {1} failed, {2} skipped.</value>
+  </data>
+  <data name="Quarantine_RestoreFailedEntry" xml:space="preserve">
+    <value>Entry {0}: {1}</value>
+  </data>
+  <data name="Quarantine_PurgeTitle" xml:space="preserve">
+    <value>Permanently delete expired items?</value>
+  </data>
+  <data name="Quarantine_PurgeMessage" xml:space="preserve">
+    <value>Expired quarantine items are deleted for good and can no longer be restored.</value>
+  </data>
+  <data name="Quarantine_PurgePrimary" xml:space="preserve">
+    <value>Delete expired</value>
+  </data>
+  <data name="Quarantine_PurgeResult_One" xml:space="preserve">
+    <value>{0} item purged, {1} freed.</value>
+  </data>
+  <data name="Quarantine_PurgeResult_Other" xml:space="preserve">
+    <value>{0} items purged, {1} freed.</value>
+  </data>
+  <data name="Activity_Title.Text" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Activity_VerifyChain.Header" xml:space="preserve">
+    <value>Verify chain</value>
+  </data>
+  <data name="Activity_VerifyChain.OnContent" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Activity_VerifyChain.OffContent" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Activity_VerifyChain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Verify audit chain</value>
+  </data>
+  <data name="Activity_ChainBar.Title" xml:space="preserve">
+    <value>Audit chain</value>
+  </data>
+  <data name="Activity_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Audit log</value>
+  </data>
+  <data name="Activity_Empty.Text" xml:space="preserve">
+    <value>No activity recorded for these filters.</value>
+  </data>
+  <data name="Activity_RowAutomation" xml:space="preserve">
+    <value>{0}. {1}. {2}. {3}.</value>
+    <comment>{0}: time, {1}: action, {2}: target, {3}: outcome</comment>
+  </data>
+  <data name="Activity_EnterInstall" xml:space="preserve">
+    <value>Enter an install number to see its activity</value>
+  </data>
+  <data name="Activity_AdminOnly" xml:space="preserve">
+    <value>Only administrators can list the activity of every install. Enter an install number in the filter and press Apply.</value>
+  </data>
+  <data name="Activity_None" xml:space="preserve">
+    <value>No activity</value>
+  </data>
+  <data name="Activity_ChainValid" xml:space="preserve">
+    <value>Audit chain verified: no entries were altered or removed.</value>
+  </data>
+  <data name="Activity_ChainBroken" xml:space="preserve">
+    <value>Audit chain BROKEN: entries were altered or removed. Treat this log as untrustworthy.</value>
+  </data>
+  <data name="Activity_ChainReason" xml:space="preserve">
+    <value>Reason: {0}</value>
+  </data>
+  <data name="Activity_ChainUnknown" xml:space="preserve">
+    <value>The service did not report a chain verification result.</value>
+  </data>
+  <data name="Settings_Title.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_LanguageHeader.Text" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_Language.Header" xml:space="preserve">
+    <value>App language</value>
+  </data>
+  <data name="Settings_Language.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>App language</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="Settings_RestartBar.Title" xml:space="preserve">
+    <value>Restart to apply</value>
+  </data>
+  <data name="Settings_RestartBar.Message" xml:space="preserve">
+    <value>The new language is used after Unmark restarts.</value>
+  </data>
+  <data name="Settings_RestartNow.Content" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="Settings_UpdatesHeader.Text" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Settings_PolicyBar.Title" xml:space="preserve">
+    <value>Update checks are disabled by your administrator</value>
+  </data>
+  <data name="Settings_CurrentVersion.Text" xml:space="preserve">
+    <value>Current version</value>
+  </data>
+  <data name="Settings_LastChecked.Text" xml:space="preserve">
+    <value>Last checked</value>
+  </data>
+  <data name="Settings_AutoCheck.Header" xml:space="preserve">
+    <value>Check for updates automatically</value>
+  </data>
+  <data name="Settings_AutoCheck.OnContent" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Settings_AutoCheck.OffContent" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Settings_UpdateAndRestart.Content" xml:space="preserve">
+    <value>Update and restart</value>
+  </data>
+  <data name="Settings_RestartIntoInstalled.Content" xml:space="preserve">
+    <value>Restart into the installed version</value>
+  </data>
+  <data name="Settings_ReleaseNotes.Content" xml:space="preserve">
+    <value>Release notes</value>
+  </data>
+  <data name="Settings_Checking.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Checking for updates</value>
+  </data>
+  <data name="Settings_DownloadFromGitHub.Content" xml:space="preserve">
+    <value>Download from GitHub</value>
+  </data>
+  <data name="Settings_InstallingBar.Title" xml:space="preserve">
+    <value>Installing update…</value>
+  </data>
+  <data name="Settings_InstallingBar.Message" xml:space="preserve">
+    <value>Follow the administrator prompt. Unmark reopens when the update is installed.</value>
+  </data>
+  <data name="Settings_ConnectionHeader.Text" xml:space="preserve">
+    <value>Service connection</value>
+  </data>
+  <data name="Settings_Status.Text" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Settings_Pipe.Text" xml:space="preserve">
+    <value>Pipe</value>
+  </data>
+  <data name="Settings_Protocol.Text" xml:space="preserve">
+    <value>Protocol version</value>
+  </data>
+  <data name="Settings_ServiceVersion.Text" xml:space="preserve">
+    <value>Service version</value>
+  </data>
+  <data name="Settings_ServiceClock.Text" xml:space="preserve">
+    <value>Service clock</value>
+  </data>
+  <data name="Settings_Access.Text" xml:space="preserve">
+    <value>Your access</value>
+  </data>
+  <data name="Settings_LastError.Text" xml:space="preserve">
+    <value>Last connection error</value>
+  </data>
+  <data name="Settings_Reconnect.Content" xml:space="preserve">
+    <value>Reconnect now</value>
+  </data>
+  <data name="Settings_Reconnect.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Reconnect to the service</value>
+  </data>
+  <data name="Settings_Connecting.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Connecting</value>
+  </data>
+  <data name="Settings_AboutHeader.Text" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Settings_AccessAdmin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Settings_AccessAuthorized" xml:space="preserve">
+    <value>Authorized</value>
+  </data>
+  <data name="Settings_AccessStandard" xml:space="preserve">
+    <value>Standard user (read-only)</value>
+  </data>
+  <data name="Settings_NotConnected" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
+  <data name="About_Logo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Unmark logo</value>
+  </data>
+  <data name="About_Tagline.Text" xml:space="preserve">
+    <value>Install tracker and clean uninstaller</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>{0} on {1} ({2})</value>
+    <comment>{0}: .NET version, {1}: Windows version, {2}: processor architecture</comment>
+  </data>
+  <data name="About_Security.Text" xml:space="preserve">
+    <value>This window runs without administrator rights. Every system change is performed by the Unmark service, which verifies who is asking; Unmark verifies the service's identity before sending it anything. The theme follows your Windows setting.</value>
+  </data>
+  <data name="Update_DisabledByPolicy" xml:space="preserve">
+    <value>Update checks are disabled by your administrator.</value>
+  </data>
+  <data name="Update_Status_Checking" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="Update_Status_UpToDate" xml:space="preserve">
+    <value>Unmark is up to date.</value>
+  </data>
+  <data name="Update_Status_NoReleases" xml:space="preserve">
+    <value>Unmark is up to date (no releases have been published yet).</value>
+  </data>
+  <data name="Update_Status_Available" xml:space="preserve">
+    <value>Unmark {0} is available.</value>
+    <comment>{0}: version</comment>
+  </data>
+  <data name="Update_Status_AvailableSkipped" xml:space="preserve">
+    <value>Unmark {0} is available (you chose to skip this version).</value>
+  </data>
+  <data name="Update_Status_InstalledNewer" xml:space="preserve">
+    <value>A newer version of Unmark ({0}) is installed, but this window runs {1}. Restart into the installed version.</value>
+    <comment>{0}: installed version, {1}: version of this window</comment>
+  </data>
+  <data name="Update_Status_Failed" xml:space="preserve">
+    <value>Could not check for updates: {0}</value>
+  </data>
+  <data name="Update_NeverChecked" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="Update_NotInstalledWithSetup" xml:space="preserve">
+    <value>This copy of Unmark was not installed with unmark-setup; download the new version from GitHub.</value>
+  </data>
+  <data name="Update_Installing_Title" xml:space="preserve">
+    <value>Installing update…</value>
+  </data>
+  <data name="Update_Installing_Message" xml:space="preserve">
+    <value>Follow the administrator prompt. The Unmark service restarts during the update, and Unmark reopens when it is done.</value>
+  </data>
+  <data name="Update_Banner_Title" xml:space="preserve">
+    <value>Unmark {0} is available</value>
+    <comment>{0}: version</comment>
+  </data>
+  <data name="Update_Banner_Released" xml:space="preserve">
+    <value>Released {0}.</value>
+    <comment>{0}: date</comment>
+  </data>
+  <data name="UpdateError_Timeout" xml:space="preserve">
+    <value>GitHub did not respond in time.</value>
+  </data>
+  <data name="UpdateError_RateLimited" xml:space="preserve">
+    <value>GitHub refused the request for now (rate limit). Try again later.</value>
+  </data>
+  <data name="UpdateError_HttpStatus" xml:space="preserve">
+    <value>GitHub returned an error.</value>
+  </data>
+  <data name="UpdateError_InvalidResponse" xml:space="preserve">
+    <value>The release information could not be read.</value>
+  </data>
+  <data name="UpdateError_Network" xml:space="preserve">
+    <value>Could not connect to GitHub. Check your internet connection.</value>
+  </data>
+  <data name="ReleaseNotes_Title" xml:space="preserve">
+    <value>What's new in Unmark {0}</value>
+  </data>
+  <data name="ReleaseNotes_Empty" xml:space="preserve">
+    <value>This release has no release notes.</value>
+  </data>
+  <data name="ReleaseNotes_ViewOnGitHub" xml:space="preserve">
+    <value>View on GitHub</value>
+  </data>
+  <data name="Update_InvalidVersion" xml:space="preserve">
+    <value>Version "{0}" cannot be installed automatically. Download it from GitHub.</value>
+  </data>
+  <data name="Update_ServiceBusy" xml:space="preserve">
+    <value>Unmark is busy: finish or cancel the running tracking session or uninstall, then try again.</value>
+  </data>
+  <data name="UpdateConfirm_Title" xml:space="preserve">
+    <value>Update Unmark?</value>
+  </data>
+  <data name="UpdateConfirm_Message" xml:space="preserve">
+    <value>Unmark {0} will be downloaded, verified and installed. Windows will ask for administrator permission. The Unmark service restarts during the update, and Unmark reopens when it is done.</value>
+  </data>
+  <data name="UpdateConfirm_Primary" xml:space="preserve">
+    <value>Update and restart</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Update cancelled.</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>The updater could not be started: {0}</value>
+  </data>
+  <data name="Update_NoProcess" xml:space="preserve">
+    <value>Windows did not report the started process.</value>
+  </data>
+  <data name="Update_InstalledStartManually" xml:space="preserve">
+    <value>The update was installed, but Unmark could not reopen itself. Start Unmark from the Start menu.</value>
+  </data>
+  <data name="Update_InstalledNewer_Title" xml:space="preserve">
+    <value>A newer version of Unmark is installed</value>
+  </data>
+  <data name="Update_InstalledNewer_Message" xml:space="preserve">
+    <value>Unmark {0} is installed, but this window still runs {1}. Restart into the installed version.</value>
+    <comment>{0}: installed version, {1}: version of this window</comment>
+  </data>
+  <data name="Update_RestartIntoInstalledFailed" xml:space="preserve">
+    <value>The installed version of Unmark could not be started. Start Unmark from the Start menu.</value>
+  </data>
+  <data name="Update_InstalledWithWarnings_Title" xml:space="preserve">
+    <value>Update installed with warnings</value>
+  </data>
+  <data name="Update_InstalledWithWarnings_Message" xml:space="preserve">
+    <value>Unmark {0} was installed, but some shortcuts or registration steps failed (Start menu shortcut, Apps &amp; features entry or install record). Details are in {1}. Unmark now restarts into the new version.</value>
+    <comment>{0}: version, {1}: path of setup.log</comment>
+  </data>
+  <data name="Update_InstalledWithWarnings_Close" xml:space="preserve">
+    <value>Restart Unmark</value>
+  </data>
+  <data name="UpdateExit_Success" xml:space="preserve">
+    <value>The update was installed.</value>
+  </data>
+  <data name="UpdateExit_Usage" xml:space="preserve">
+    <value>The updater did not accept the request (usage error).</value>
+  </data>
+  <data name="UpdateExit_NotElevated" xml:space="preserve">
+    <value>The updater did not get administrator rights.</value>
+  </data>
+  <data name="UpdateExit_Network" xml:space="preserve">
+    <value>The update could not be downloaded. Check your internet connection and try again.</value>
+  </data>
+  <data name="UpdateExit_Integrity" xml:space="preserve">
+    <value>The downloaded update failed its integrity check (checksum, signature or version), so it was not installed.</value>
+  </data>
+  <data name="UpdateExit_Busy" xml:space="preserve">
+    <value>Unmark is busy with a tracking session or an uninstall, or another unmark-setup is already running. Finish or cancel the session or uninstall (or wait for the other setup to end), then try again.</value>
+  </data>
+  <data name="UpdateExit_ServiceRestored" xml:space="preserve">
+    <value>The new Unmark service failed to start, so the previous version was restored.</value>
+  </data>
+  <data name="UpdateExit_InstallFailed" xml:space="preserve">
+    <value>The update could not be installed (file error).</value>
+  </data>
+  <data name="UpdateExit_UpToDate" xml:space="preserve">
+    <value>Unmark is already up to date (or the update would be a downgrade).</value>
+  </data>
+  <data name="UpdateExit_InstalledWithWarnings" xml:space="preserve">
+    <value>The update was installed, but some registration steps (Start menu shortcut, Apps &amp; features entry or install record) failed, so Unmark could not reopen itself. Details are in {0}.</value>
+    <comment>{0}: path of setup.log</comment>
+  </data>
+  <data name="UpdateExit_Unknown" xml:space="preserve">
+    <value>The updater ended with an unexpected code ({0}).</value>
+  </data>
+  <data name="Err_NotPermitted_Title" xml:space="preserve">
+    <value>Not permitted</value>
+  </data>
+  <data name="Err_AdminRequired_Title" xml:space="preserve">
+    <value>Administrator permission required</value>
+  </data>
+  <data name="Err_AdminRequired_Message" xml:space="preserve">
+    <value>This information or action needs an administrator. Unmark's background service only accepts it from an administrator account. Close Unmark and start it again with "Run as administrator" from an administrator account, or ask an administrator to do this.</value>
+  </data>
+  <data name="Err_NotFound_Title" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="Err_NotFound_Message" xml:space="preserve">
+    <value>{0} It may have been deleted, or it belongs to another user.</value>
+    <comment>{0}: message from the service</comment>
+  </data>
+  <data name="Err_Busy_Title" xml:space="preserve">
+    <value>The service is busy</value>
+  </data>
+  <data name="Err_Busy_Message" xml:space="preserve">
+    <value>{0} Try again in a moment.</value>
+    <comment>{0}: message from the service</comment>
+  </data>
+  <data name="Err_RequiresConfirmation_Title" xml:space="preserve">
+    <value>Confirmation required</value>
+  </data>
+  <data name="Err_RequestTooLarge_Title" xml:space="preserve">
+    <value>Request too large</value>
+  </data>
+  <data name="Err_RequestTooLarge_Message" xml:space="preserve">
+    <value>The request is too large to send to the service. Select fewer items and try again.</value>
+  </data>
+  <data name="Err_ServerIdentity_Title" xml:space="preserve">
+    <value>Security warning: unexpected pipe server</value>
+  </data>
+  <data name="Err_ServerIdentity_Message" xml:space="preserve">
+    <value>Something other than the genuine Unmark service is listening on the service pipe, so Unmark refused to talk to it. Details: {0}</value>
+  </data>
+  <data name="Err_ServiceUnavailable_Title" xml:space="preserve">
+    <value>Unmark service not available</value>
+  </data>
+  <data name="Err_ServiceNotRunning" xml:space="preserve">
+    <value>The Unmark service is not running.</value>
+  </data>
+  <data name="Err_ServiceAccessDenied" xml:space="preserve">
+    <value>Access to the Unmark service was denied.</value>
+  </data>
+  <data name="Err_ServiceConnectionFailed" xml:space="preserve">
+    <value>The connection to the Unmark service failed or was lost. ({0})</value>
+    <comment>{0}: technical detail</comment>
+  </data>
+  <data name="Err_Timeout_Title" xml:space="preserve">
+    <value>The service did not respond in time</value>
+  </data>
+  <data name="Err_Timeout_Message" xml:space="preserve">
+    <value>The request did not finish in time. The service may be busy; try again.</value>
+  </data>
+  <data name="Err_Unexpected_Title" xml:space="preserve">
+    <value>Unexpected error</value>
+  </data>
+  <data name="RpcError_parse_error" xml:space="preserve">
+    <value>The service could not read the request</value>
+  </data>
+  <data name="RpcError_invalid_request" xml:space="preserve">
+    <value>The service rejected the request</value>
+  </data>
+  <data name="RpcError_method_not_found" xml:space="preserve">
+    <value>The installed Unmark service does not support this action</value>
+  </data>
+  <data name="RpcError_invalid_params" xml:space="preserve">
+    <value>The service rejected the request parameters</value>
+  </data>
+  <data name="RpcError_internal_error" xml:space="preserve">
+    <value>The service reported an internal error</value>
+  </data>
+  <data name="RpcError_server_error" xml:space="preserve">
+    <value>The service reported an error</value>
+  </data>
+  <data name="RpcError_conflict" xml:space="preserve">
+    <value>Conflict with the current state</value>
+  </data>
+  <data name="RpcError_precondition_failed" xml:space="preserve">
+    <value>Not possible right now</value>
+  </data>
+  <data name="RpcError_cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="RpcError_unsupported" xml:space="preserve">
+    <value>Not supported</value>
+  </data>
+  <data name="RpcError_integrity_violation" xml:space="preserve">
+    <value>Integrity check failed</value>
+  </data>
+  <data name="RpcError_timeout" xml:space="preserve">
+    <value>The operation timed out</value>
+  </data>
+  <data name="RpcError_unknown" xml:space="preserve">
+    <value>The service reported an error</value>
+  </data>
+  <data name="LockPrompt_Title" xml:space="preserve">
+    <value>Files are in use</value>
+  </data>
+  <data name="LockPrompt_Intro" xml:space="preserve">
+    <value>Some files could not be removed because other programs are using them. Choose how to continue.</value>
+  </data>
+  <data name="LockPrompt_ProgramsHeader" xml:space="preserve">
+    <value>Programs using these files</value>
+  </data>
+  <data name="LockPrompt_FilesHeader" xml:space="preserve">
+    <value>Locked files</value>
+  </data>
+  <data name="LockPrompt_Process" xml:space="preserve">
+    <value>{0} (PID {1})</value>
+  </data>
+  <data name="LockPrompt_Service" xml:space="preserve">
+    <value>service {0}</value>
+  </data>
+  <data name="LockPrompt_Skip" xml:space="preserve">
+    <value>Skip these files</value>
+  </data>
+  <data name="LockPrompt_CloseApps" xml:space="preserve">
+    <value>Close the apps</value>
+  </data>
+  <data name="LockPrompt_CloseAppsHelp" xml:space="preserve">
+    <value>Ask the listed programs to close, then retry.</value>
+  </data>
+  <data name="LockPrompt_RestartExplorer" xml:space="preserve">
+    <value>Restart Windows Explorer</value>
+  </data>
+  <data name="LockPrompt_RestartExplorerHelp" xml:space="preserve">
+    <value>Restarts the shell if Explorer holds the files.</value>
+  </data>
+  <data name="LockPrompt_ScheduleReboot" xml:space="preserve">
+    <value>Remove at next restart</value>
+  </data>
+  <data name="LockPrompt_ScheduleRebootHelp" xml:space="preserve">
+    <value>Delete them the next time Windows starts.</value>
+  </data>
+  <data name="LockPrompt_CancelRun" xml:space="preserve">
+    <value>Cancel the uninstall...</value>
+  </data>
+  <data name="LockPrompt_CancelRunConfirm" xml:space="preserve">
+    <value>Click again to confirm: stop the whole uninstall</value>
+  </data>
+  <data name="Enum_State_tracking" xml:space="preserve">
+    <value>Tracking</value>
+  </data>
+  <data name="Enum_State_reconciling" xml:space="preserve">
+    <value>Reconciling</value>
+  </data>
+  <data name="Enum_State_completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Enum_State_failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Enum_State_cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Enum_State_uninstalling" xml:space="preserve">
+    <value>Uninstalling</value>
+  </data>
+  <data name="Enum_State_uninstalled" xml:space="preserve">
+    <value>Uninstalled</value>
+  </data>
+  <data name="Enum_State_partially_uninstalled" xml:space="preserve">
+    <value>Partially uninstalled</value>
+  </data>
+  <data name="Enum_RunState_planned" xml:space="preserve">
+    <value>Planned</value>
+  </data>
+  <data name="Enum_RunState_running" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="Enum_RunState_awaiting_input" xml:space="preserve">
+    <value>Waiting for your input</value>
+  </data>
+  <data name="Enum_RunState_completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Enum_RunState_completed_with_warnings" xml:space="preserve">
+    <value>Completed with warnings</value>
+  </data>
+  <data name="Enum_RunState_failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Enum_RunState_cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Enum_RunState_rolled_back" xml:space="preserve">
+    <value>Rolled back</value>
+  </data>
+  <data name="Enum_Outcome_success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Enum_Outcome_failure" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Enum_Outcome_skipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="Enum_Outcome_scheduled_reboot" xml:space="preserve">
+    <value>Pending restart</value>
+  </data>
+  <data name="Enum_Outcome_pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Enum_Outcome_info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Enum_Outcome_warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Enum_Op_created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Enum_Op_modified" xml:space="preserve">
+    <value>Modified</value>
+  </data>
+  <data name="Enum_Op_deleted" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+  <data name="Enum_Op_root" xml:space="preserve">
+    <value>Root</value>
+  </data>
+  <data name="Enum_Op_process" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="Enum_Op_broker" xml:space="preserve">
+    <value>Broker</value>
+  </data>
+  <data name="Enum_Attribution_process" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="Enum_Attribution_broker" xml:space="preserve">
+    <value>Broker</value>
+  </data>
+  <data name="Enum_Attribution_correlated" xml:space="preserve">
+    <value>Correlated</value>
+  </data>
+  <data name="Enum_Attribution_unattributed" xml:space="preserve">
+    <value>Unattributed</value>
+  </data>
+  <data name="Enum_Confidence_high" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Enum_Confidence_medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Enum_Confidence_low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Enum_SystemType_service" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Enum_SystemType_scheduled_task" xml:space="preserve">
+    <value>Scheduled task</value>
+  </data>
+  <data name="Enum_SystemType_environment_variable" xml:space="preserve">
+    <value>Environment variable</value>
+  </data>
+  <data name="Enum_SystemType_firewall_rule" xml:space="preserve">
+    <value>Firewall rule</value>
+  </data>
+  <data name="Enum_SystemType_font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Enum_SystemType_root_certificate" xml:space="preserve">
+    <value>Root certificate</value>
+  </data>
+  <data name="Enum_SystemType_wmi_subscription" xml:space="preserve">
+    <value>WMI subscription</value>
+  </data>
+  <data name="Enum_SystemType_com_class" xml:space="preserve">
+    <value>COM class</value>
+  </data>
+  <data name="Enum_SystemType_prog_id" xml:space="preserve">
+    <value>ProgID</value>
+  </data>
+  <data name="Enum_SystemType_file_association" xml:space="preserve">
+    <value>File association</value>
+  </data>
+  <data name="Enum_SystemType_shell_extension" xml:space="preserve">
+    <value>Shell extension</value>
+  </data>
+  <data name="Enum_SystemType_uninstall_entry" xml:space="preserve">
+    <value>Uninstall entry</value>
+  </data>
+  <data name="Enum_SystemType_startup_entry" xml:space="preserve">
+    <value>Startup entry</value>
+  </data>
+  <data name="Enum_Action_run_uninstaller" xml:space="preserve">
+    <value>Run uninstaller</value>
+  </data>
+  <data name="Enum_Action_stop_service" xml:space="preserve">
+    <value>Stop service</value>
+  </data>
+  <data name="Enum_Action_delete_service" xml:space="preserve">
+    <value>Delete service</value>
+  </data>
+  <data name="Enum_Action_close_process" xml:space="preserve">
+    <value>Close process</value>
+  </data>
+  <data name="Enum_Action_restart_explorer" xml:space="preserve">
+    <value>Restart Explorer</value>
+  </data>
+  <data name="Enum_Action_delete_file" xml:space="preserve">
+    <value>Delete file</value>
+  </data>
+  <data name="Enum_Action_delete_directory" xml:space="preserve">
+    <value>Delete folder</value>
+  </data>
+  <data name="Enum_Action_remove_reparse_point" xml:space="preserve">
+    <value>Remove reparse point</value>
+  </data>
+  <data name="Enum_Action_rename_back" xml:space="preserve">
+    <value>Rename back</value>
+  </data>
+  <data name="Enum_Action_delete_registry_key" xml:space="preserve">
+    <value>Delete registry key</value>
+  </data>
+  <data name="Enum_Action_delete_registry_value" xml:space="preserve">
+    <value>Delete registry value</value>
+  </data>
+  <data name="Enum_Action_restore_registry_value" xml:space="preserve">
+    <value>Restore registry value</value>
+  </data>
+  <data name="Enum_Action_remove_path_tokens" xml:space="preserve">
+    <value>Remove PATH entries</value>
+  </data>
+  <data name="Enum_Action_delete_task" xml:space="preserve">
+    <value>Delete scheduled task</value>
+  </data>
+  <data name="Enum_Action_delete_firewall_rule" xml:space="preserve">
+    <value>Delete firewall rule</value>
+  </data>
+  <data name="Enum_Action_remove_font" xml:space="preserve">
+    <value>Remove font</value>
+  </data>
+  <data name="Enum_Action_remove_certificate" xml:space="preserve">
+    <value>Remove certificate</value>
+  </data>
+  <data name="Enum_Action_remove_wmi_subscription" xml:space="preserve">
+    <value>Remove WMI subscription</value>
+  </data>
+  <data name="Enum_Action_schedule_reboot_delete" xml:space="preserve">
+    <value>Delete at next restart</value>
+  </data>
+  <data name="Enum_Action_delete_leftover" xml:space="preserve">
+    <value>Delete leftover</value>
+  </data>
+  <data name="Enum_Action_skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Enum_Flag_modified_since_install" xml:space="preserve">
+    <value>Modified since install</value>
+  </data>
+  <data name="Enum_Flag_shared_component" xml:space="preserve">
+    <value>Shared component</value>
+  </data>
+  <data name="Enum_Flag_reparse_point" xml:space="preserve">
+    <value>Reparse point</value>
+  </data>
+  <data name="Enum_Flag_locked" xml:space="preserve">
+    <value>In use</value>
+  </data>
+  <data name="Enum_Flag_too_large_to_quarantine" xml:space="preserve">
+    <value>Too large to quarantine</value>
+  </data>
+  <data name="Enum_Flag_pre_existing" xml:space="preserve">
+    <value>Existed before install</value>
+  </data>
+  <data name="Enum_Flag_missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="Enum_Flag_user_data" xml:space="preserve">
+    <value>User data</value>
+  </data>
+  <data name="Enum_Flag_low_confidence" xml:space="preserve">
+    <value>Low confidence</value>
+  </data>
+  <data name="Enum_Flag_noise" xml:space="preserve">
+    <value>Noise</value>
+  </data>
+  <data name="Enum_QKind_file" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Enum_QKind_directory" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Enum_QKind_registry_tree" xml:space="preserve">
+    <value>Registry key</value>
+  </data>
+  <data name="Enum_QKind_registry_value" xml:space="preserve">
+    <value>Registry value</value>
+  </data>
+  <data name="Enum_QKind_system_object" xml:space="preserve">
+    <value>System object</value>
+  </data>
+  <data name="Enum_QState_stored" xml:space="preserve">
+    <value>Stored</value>
+  </data>
+  <data name="Enum_QState_restored" xml:space="preserve">
+    <value>Restored</value>
+  </data>
+  <data name="Enum_QState_purged" xml:space="preserve">
+    <value>Purged</value>
+  </data>
+  <data name="Enum_QState_corrupt" xml:space="preserve">
+    <value>Corrupt</value>
+  </data>
+  <data name="Enum_LeftoverKind_file" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Enum_LeftoverKind_directory" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Enum_LeftoverKind_registry_key" xml:space="preserve">
+    <value>Registry key</value>
+  </data>
+  <data name="Enum_Phase_baseline" xml:space="preserve">
+    <value>Capturing baseline</value>
+  </data>
+  <data name="Enum_Phase_tracing" xml:space="preserve">
+    <value>Tracing</value>
+  </data>
+  <data name="Enum_Phase_settling" xml:space="preserve">
+    <value>Settling</value>
+  </data>
+  <data name="Enum_Phase_usn" xml:space="preserve">
+    <value>Reading file changes</value>
+  </data>
+  <data name="Enum_Phase_registry" xml:space="preserve">
+    <value>Comparing registry</value>
+  </data>
+  <data name="Enum_Phase_system" xml:space="preserve">
+    <value>Comparing system state</value>
+  </data>
+  <data name="Enum_Phase_reconcile" xml:space="preserve">
+    <value>Reconciling</value>
+  </data>
+  <data name="Enum_Phase_persist" xml:space="preserve">
+    <value>Saving</value>
+  </data>
+  <data name="Enum_Phase_done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Enum_AppType_unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Enum_AppType_main_window" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Enum_AppType_other_window" xml:space="preserve">
+    <value>Window</value>
+  </data>
+  <data name="Enum_AppType_service" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Enum_AppType_explorer" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="Enum_AppType_console" xml:space="preserve">
+    <value>Console</value>
+  </data>
+  <data name="Enum_AppType_critical" xml:space="preserve">
+    <value>Critical system process</value>
+  </data>
+  <data name="Enum_RegKind_key" xml:space="preserve">
+    <value>key</value>
+  </data>
+  <data name="Enum_RegKind_value" xml:space="preserve">
+    <value>value</value>
+  </data>
+  <data name="Enum_Connection_Disconnected" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="Enum_Connection_Connecting" xml:space="preserve">
+    <value>Connecting</value>
+  </data>
+  <data name="Enum_Connection_Connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="Enum_Connection_Disposed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <!-- Fixed English phrases the service sends as free text, shown translated (Core\ServerText.cs). -->
+  <data name="ServerText_Join" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="Srv_WindowsInstallerUninstall" xml:space="preserve">
+    <value>Windows Installer uninstall</value>
+  </data>
+  <data name="Srv_RegisteredUninstallCommand" xml:space="preserve">
+    <value>registered uninstall command</value>
+  </data>
+  <data name="Srv_NoUninstallCommand" xml:space="preserve">
+    <value>the product registered no uninstall command</value>
+  </data>
+  <data name="Srv_StopServiceFirst" xml:space="preserve">
+    <value>stop the service before removal</value>
+  </data>
+  <data name="Srv_ServiceByInstall" xml:space="preserve">
+    <value>service registered by the install</value>
+  </data>
+  <data name="Srv_TaskByInstall" xml:space="preserve">
+    <value>scheduled task registered by the install</value>
+  </data>
+  <data name="Srv_FirewallRuleByInstall" xml:space="preserve">
+    <value>firewall rule added by the install</value>
+  </data>
+  <data name="Srv_CertificateByInstall" xml:space="preserve">
+    <value>certificate added to a trust store by the install</value>
+  </data>
+  <data name="Srv_WmiSubscriptionByInstall" xml:space="preserve">
+    <value>WMI permanent event subscription added by the install</value>
+  </data>
+  <data name="Srv_UnloadFontFirst" xml:space="preserve">
+    <value>unload the font before its file is removed</value>
+  </data>
+  <data name="Srv_ShellExtensionInstalled" xml:space="preserve">
+    <value>a shell extension was installed; Explorer is restarted only if it holds the files</value>
+  </data>
+  <data name="Srv_RegistryKeyByInstall" xml:space="preserve">
+    <value>registry key created by the install</value>
+  </data>
+  <data name="Srv_RegistryValueByInstall" xml:space="preserve">
+    <value>registry value created by the install</value>
+  </data>
+  <data name="Srv_RestorePreviousValue" xml:space="preserve">
+    <value>restore the exact value that existed before the install</value>
+  </data>
+  <data name="Srv_InstallDeletedValue" xml:space="preserve">
+    <value>the install deleted this value; restoring re-creates it</value>
+  </data>
+  <data name="Srv_PreExistingModified" xml:space="preserve">
+    <value>pre-existing file modified by the install; its original content is unknown</value>
+  </data>
+  <data name="Srv_PreExistingDeleted" xml:space="preserve">
+    <value>pre-existing file deleted by the install</value>
+  </data>
+  <data name="Srv_ProtectedSystemFolder" xml:space="preserve">
+    <value>protected system folder</value>
+  </data>
+  <data name="Srv_LinkByInstall" xml:space="preserve">
+    <value>link created by the install (its target is never touched)</value>
+  </data>
+  <data name="Srv_DirectoryByInstall" xml:space="preserve">
+    <value>directory created by the install (removed only when empty)</value>
+  </data>
+  <data name="Srv_SharedRuntimeComponent" xml:space="preserve">
+    <value>shared runtime component; never removed</value>
+  </data>
+  <data name="Srv_AlreadyRemoved" xml:space="preserve">
+    <value>already removed</value>
+  </data>
+  <data name="Srv_ContentMovedHere" xml:space="preserve">
+    <value>pre-existing content was moved here by the install</value>
+  </data>
+  <data name="Srv_FileByInstall" xml:space="preserve">
+    <value>file created by the install</value>
+  </data>
+  <data name="Srv_PreExistingServiceModified" xml:space="preserve">
+    <value>pre-existing service was modified by the installer; left as is</value>
+  </data>
+  <data name="Srv_PreExistingServiceDeleted" xml:space="preserve">
+    <value>pre-existing service was deleted by the installer; left as is</value>
+  </data>
+  <data name="Srv_PreExistingTaskModified" xml:space="preserve">
+    <value>pre-existing scheduled_task was modified by the installer; left as is</value>
+  </data>
+  <data name="Srv_PreExistingTaskDeleted" xml:space="preserve">
+    <value>pre-existing scheduled_task was deleted by the installer; left as is</value>
+  </data>
+  <data name="Srv_PreExistingFirewallRuleModified" xml:space="preserve">
+    <value>pre-existing firewall_rule was modified by the installer; left as is</value>
+  </data>
+  <data name="Srv_PreExistingFirewallRuleDeleted" xml:space="preserve">
+    <value>pre-existing firewall_rule was deleted by the installer; left as is</value>
+  </data>
+  <data name="Srv_MatchesProductNameOnly" xml:space="preserve">
+    <value>matches the product name only</value>
+  </data>
+  <data name="Srv_ChangedNoTracing" xml:space="preserve">
+    <value>changed during the install window (no process tracing)</value>
+  </data>
+  <data name="Srv_ChangedTraceLostEvents" xml:space="preserve">
+    <value>changed during the install window (trace lost events)</value>
+  </data>
+  <data name="Srv_ChangedUntraced" xml:space="preserve">
+    <value>changed during the install window by an untraced mechanism</value>
+  </data>
+  <data name="Srv_BrokerNotCorrelated" xml:space="preserve">
+    <value>written by a system broker, not correlated with the product</value>
+  </data>
+  <data name="Srv_Deleted" xml:space="preserve">
+    <value>deleted</value>
+  </data>
+  <data name="Srv_LinkRemoved" xml:space="preserve">
+    <value>link removed (target untouched)</value>
+  </data>
+  <data name="Srv_Removed" xml:space="preserve">
+    <value>removed</value>
+  </data>
+  <data name="Srv_AlreadyOriginalValue" xml:space="preserve">
+    <value>already at its original value</value>
+  </data>
+  <data name="Srv_RestoredOriginalValue" xml:space="preserve">
+    <value>restored the original value</value>
+  </data>
+  <data name="Srv_VariableGone" xml:space="preserve">
+    <value>variable no longer exists</value>
+  </data>
+  <data name="Srv_InstallerEntriesGone" xml:space="preserve">
+    <value>installer entries already removed</value>
+  </data>
+  <data name="Srv_Stopped" xml:space="preserve">
+    <value>stopped</value>
+  </data>
+  <data name="Srv_RemovedFromStore" xml:space="preserve">
+    <value>removed from the store</value>
+  </data>
+  <data name="Srv_FontUnloaded" xml:space="preserve">
+    <value>font unloaded</value>
+  </data>
+  <data name="Srv_NotNeeded" xml:space="preserve">
+    <value>not needed</value>
+  </data>
+  <data name="Srv_ExplorerRestarted" xml:space="preserve">
+    <value>Explorer restarted</value>
+  </data>
+  <data name="Srv_OfficialUninstallerCompleted" xml:space="preserve">
+    <value>official uninstaller completed</value>
+  </data>
+  <data name="Srv_InUseScheduled" xml:space="preserve">
+    <value>in use; scheduled for deletion at reboot</value>
+  </data>
+  <data name="Srv_RemovedAtRebootAfterContents" xml:space="preserve">
+    <value>removed at reboot after its contents</value>
+  </data>
+  <data name="Srv_LockedSkippedByUser" xml:space="preserve">
+    <value>locked by a running application (skipped by the user)</value>
+  </data>
+  <data name="Srv_NoLongerLink" xml:space="preserve">
+    <value>no longer a link; not deleted</value>
+  </data>
+  <data name="Srv_LinkChangedSincePlan" xml:space="preserve">
+    <value>the link was changed since the plan was made; not deleted</value>
+  </data>
+  <data name="Srv_ReplacedByLinkSincePlan" xml:space="preserve">
+    <value>replaced by a link since the plan was made; not deleted</value>
+  </data>
+  <data name="Srv_ReplacedByDirectorySincePlan" xml:space="preserve">
+    <value>replaced by a directory since the plan was made; not deleted</value>
+  </data>
+  <data name="Srv_ModifiedConfirmDelete" xml:space="preserve">
+    <value>modified since the install; confirm to delete</value>
+  </data>
+  <data name="Srv_ChangedAfterReview" xml:space="preserve">
+    <value>changed again after the plan was reviewed; not deleted</value>
+  </data>
+  <data name="Srv_ModifiedSincePlan" xml:space="preserve">
+    <value>modified since the plan was made; not deleted (plan again to review it)</value>
+  </data>
+  <data name="Srv_CannotCompareConfirmDelete" xml:space="preserve">
+    <value>cannot be compared with its post-install state; confirm to delete</value>
+  </data>
+  <data name="Srv_TooLargeConfirmDelete" xml:space="preserve">
+    <value>too large to archive; confirm to delete it without a backup</value>
+  </data>
+  <data name="Srv_MovedContentGone" xml:space="preserve">
+    <value>the moved content no longer exists</value>
+  </data>
+  <data name="Srv_NotTheReviewedFile" xml:space="preserve">
+    <value>no longer the file the plan reviewed; not moved</value>
+  </data>
+  <data name="Srv_ReplacedNotMoved" xml:space="preserve">
+    <value>replaced since the plan was made; not moved</value>
+  </data>
+  <data name="Srv_UnverifiableNotMoved" xml:space="preserve">
+    <value>cannot be verified against the plan; not moved</value>
+  </data>
+  <data name="Srv_OriginalLocationOccupied" xml:space="preserve">
+    <value>the original location is occupied again</value>
+  </data>
+  <data name="Srv_ContainsOtherFilesKept" xml:space="preserve">
+    <value>contains files that were not created by the install; kept</value>
+  </data>
+  <data name="Srv_ChangedConfirmDelete" xml:space="preserve">
+    <value>changed since the install; confirm to delete</value>
+  </data>
+  <data name="Srv_ChangedConfirmRestore" xml:space="preserve">
+    <value>changed since the install; confirm to restore</value>
+  </data>
+  <data name="Srv_DeletedConfirmRecreate" xml:space="preserve">
+    <value>deleted since the install; confirm to re-create the original value</value>
+  </data>
+  <data name="Srv_VariableNotString" xml:space="preserve">
+    <value>variable is no longer a string</value>
+  </data>
+  <data name="Srv_UnsupportedAction" xml:space="preserve">
+    <value>unsupported action</value>
+  </data>
+  <data name="Srv_InUseNotScheduledCancelled" xml:space="preserve">
+    <value>in use; not scheduled for deletion at reboot because the run was cancelled</value>
+  </data>
+  <data name="Srv_OfficialUninstallerSkipped" xml:space="preserve">
+    <value>official uninstaller skipped by request</value>
+  </data>
+  <data name="Srv_InUseByWriterKept" xml:space="preserve">
+    <value>in use by a writing process; it cannot be archived consistently, so it is kept</value>
+  </data>
+  <data name="Srv_LinkInUse" xml:space="preserve">
+    <value>the link is in use; links are not scheduled for deletion at reboot</value>
+  </data>
+  <data name="Srv_InUseByOther" xml:space="preserve">
+    <value>in use by another process</value>
+  </data>
+  <data name="Srv_MalformedRenameItem" xml:space="preserve">
+    <value>malformed rename item</value>
+  </data>
+  <data name="Srv_NoBeforeState" xml:space="preserve">
+    <value>no Before-State recorded</value>
+  </data>
+  <data name="Srv_Cancelled" xml:space="preserve">
+    <value>cancelled</value>
+  </data>
+  <data name="Srv_RefusedKindChanged" xml:space="preserve">
+    <value>refused: the object is no longer the kind the scan reported</value>
+  </data>
+  <data name="Srv_NotBelowLeftoverLocation" xml:space="preserve">
+    <value>not an absolute path below a leftover location</value>
+  </data>
+  <data name="Srv_OutsideLeftoverLocations" xml:space="preserve">
+    <value>outside the leftover locations</value>
+  </data>
+  <data name="Srv_ProtectedOrSharedLocation" xml:space="preserve">
+    <value>a protected or shared location</value>
+  </data>
+  <data name="Srv_FolderSharedByMany" xml:space="preserve">
+    <value>a folder shared by many products</value>
+  </data>
+  <data name="Srv_ExcludedByNoiseRules" xml:space="preserve">
+    <value>excluded by the noise rules</value>
+  </data>
+  <data name="Srv_OutsideLeftoverRegistry" xml:space="preserve">
+    <value>outside the leftover registry locations</value>
+  </data>
+  <data name="Srv_ProtectedRegistryKey" xml:space="preserve">
+    <value>a protected registry key</value>
+  </data>
+  <data name="Srv_SharedRegistryKey" xml:space="preserve">
+    <value>a shared registry key</value>
+  </data>
+  <data name="Srv_NoInteractiveUser" xml:space="preserve">
+    <value>no interactive user is logged on</value>
+  </data>
+  <data name="Srv_InstallingUserNotLoggedOn" xml:space="preserve">
+    <value>the installing user is not logged on, and this uninstaller must not run as SYSTEM (it is per-user or interactive, or it runs or loads files a standard user can modify); it was not started</value>
+  </data>
+  <data name="Srv_Restored" xml:space="preserve">
+    <value>restored</value>
+  </data>
+  <data name="Srv_PendingDeletionCancelled" xml:space="preserve">
+    <value>its pending deletion at reboot was cancelled; it was never removed</value>
+  </data>
+  <data name="Srv_NoSuchQuarantineEntry" xml:space="preserve">
+    <value>no such quarantine entry</value>
+  </data>
+  <data name="Srv_EntryRestored" xml:space="preserve">
+    <value>entry is restored</value>
+  </data>
+  <data name="Srv_EntryPurged" xml:space="preserve">
+    <value>entry is purged</value>
+  </data>
+  <data name="Srv_EntryCorrupt" xml:space="preserve">
+    <value>entry is corrupt</value>
+  </data>
+  <data name="Srv_NotRolledBackUninstaller" xml:space="preserve">
+    <value>the run is not marked rolled back: the official uninstaller ran and its changes are not in the vault</value>
+  </data>
+  <data name="Srv_NotRolledBackUnarchived" xml:space="preserve">
+    <value>the run is not marked rolled back: some of its changes were made without an archive (a confirmed deletion of a file too large to archive, a file moved back) and cannot be restored</value>
+  </data>
+  <data name="Srv_NotRolledBackPendingDeletions" xml:space="preserve">
+    <value>the run is not marked rolled back: its pending reboot deletions could not be cancelled</value>
+  </data>
+  <data name="Srv_NotRolledBackIncomplete" xml:space="preserve">
+    <value>the run is not marked rolled back: not every archived entry was restored</value>
+  </data>
+  <data name="Srv_RefuseReplaceWithReparsePoint" xml:space="preserve">
+    <value>refusing to replace an existing object with a reparse point</value>
+  </data>
+  <data name="Srv_ServiceStoppedDuringRun" xml:space="preserve">
+    <value>the service stopped while the run was executing</value>
+  </data>
+  <data name="Srv_RunAlreadyExecuted" xml:space="preserve">
+    <value>the uninstall run was already executed</value>
+  </data>
+  <data name="Srv_NoProductIdentity" xml:space="preserve">
+    <value>the session has no product identity to match leftovers against</value>
+  </data>
+  <data name="Srv_ServiceStoppedDuringUninstall" xml:space="preserve">
+    <value>the service stopped while the uninstall was running</value>
+  </data>
+  <data name="Srv_ServiceStoppedWhileTracking" xml:space="preserve">
+    <value>the service stopped while tracking</value>
+  </data>
+  <data name="Srv_AuditKeyNotRegular" xml:space="preserve">
+    <value>audit key file is not a regular key file</value>
+  </data>
+  <data name="Srv_AuditKeyCorrupt" xml:space="preserve">
+    <value>audit key file is corrupt</value>
+  </data>
+  <data name="Srv_AuditKeyBadSize" xml:space="preserve">
+    <value>audit key has an unexpected size</value>
+  </data>
+  <data name="Srv_AuditKeyMissing" xml:space="preserve">
+    <value>the audit key file is missing although the audit log has rows</value>
+  </data>
+  <data name="Srv_RunningOfficialUninstaller" xml:space="preserve">
+    <value>running the official uninstaller</value>
+  </data>
+  <data name="Srv_ScanningLeftovers" xml:space="preserve">
+    <value>scanning for runtime leftovers</value>
+  </data>
+  <data name="Srv_BaselineCaptured" xml:space="preserve">
+    <value>baseline captured; tracking</value>
+  </data>
+  <data name="Srv_InstallerRunning" xml:space="preserve">
+    <value>installer running</value>
+  </data>
+  <data name="Srv_WaitingForTrackingEnd" xml:space="preserve">
+    <value>waiting for tracking.end</value>
+  </data>
+  <data name="Srv_WaitingForDelayedWrites" xml:space="preserve">
+    <value>waiting for delayed writes</value>
+  </data>
+  <data name="Srv_ReadingChangeJournal" xml:space="preserve">
+    <value>reading the change journal</value>
+  </data>
+  <data name="Srv_DiffingRegistry" xml:space="preserve">
+    <value>diffing the registry</value>
+  </data>
+  <data name="Srv_DiffingSystem" xml:space="preserve">
+    <value>diffing services, tasks, firewall rules, certificates and WMI subscriptions</value>
+  </data>
+  <data name="Srv_AttributingChanges" xml:space="preserve">
+    <value>attributing changes</value>
+  </data>
+  <data name="Srv_SavingManifest" xml:space="preserve">
+    <value>saving the install manifest</value>
+  </data>
+  <data name="Srv_ManifestSaved" xml:space="preserve">
+    <value>manifest saved</value>
+  </data>
+  <data name="Srv_AuditHeadMismatch" xml:space="preserve">
+    <value>audit head does not match the external anchor</value>
+  </data>
+  <data name="Srv_AuditLinkBroken" xml:space="preserve">
+    <value>previous-hash link broken (row removed or reordered)</value>
+  </data>
+  <data name="Srv_AuditRowModified" xml:space="preserve">
+    <value>row content does not match its hash (row modified)</value>
+  </data>
+  <data name="Srv_AuditTruncated" xml:space="preserve">
+    <value>audit log was truncated: the anchored head row is missing</value>
+  </data>
+  <data name="Srv_SuffixAfterRewritten" xml:space="preserve">
+    <value>{0} after being rewritten</value>
+  </data>
+  <data name="Srv_SuffixNoPostInstallState" xml:space="preserve">
+    <value>{0} (no post-install state to compare with)</value>
+  </data>
+  <data name="Srv_SuffixNotInspected" xml:space="preserve">
+    <value>{0} (could not be inspected: {1})</value>
+  </data>
+  <data name="Srv_NoOfficialUninstaller" xml:space="preserve">
+    <value>no official uninstaller: {0}</value>
+  </data>
+  <data name="Srv_UninstallCommandNotAbsolute" xml:space="preserve">
+    <value>uninstall command is not an absolute path: {0}</value>
+  </data>
+  <data name="Srv_UninstallerNotFound" xml:space="preserve">
+    <value>uninstaller not found: {0}</value>
+  </data>
+  <data name="Srv_RemoveAddedEntries" xml:space="preserve">
+    <value>remove only the entries the install added to {0}</value>
+  </data>
+  <data name="Srv_ReferencedByOtherProducts" xml:space="preserve">
+    <value>referenced by other products (SharedDLLs count {0})</value>
+  </data>
+  <data name="Srv_WrittenByUnrelatedProcess" xml:space="preserve">
+    <value>written by an unrelated process: {0}</value>
+  </data>
+  <data name="Srv_WrittenByInstallerAndOther" xml:space="preserve">
+    <value>written by the installer and by {0}</value>
+  </data>
+  <data name="Srv_MovedBackTo" xml:space="preserve">
+    <value>moved back to {0}</value>
+  </data>
+  <data name="Srv_DeletedObjectsFolderRemains" xml:space="preserve">
+    <value>deleted {0} objects; the folder itself remains: {1}</value>
+  </data>
+  <data name="Srv_DeletedObjectsKeptSome" xml:space="preserve">
+    <value>deleted {0} objects; kept {1} that changed, appeared after archiving or could not be deleted</value>
+  </data>
+  <data name="Srv_DeletedObjects" xml:space="preserve">
+    <value>deleted {0} objects</value>
+  </data>
+  <data name="Srv_RemovedEntries" xml:space="preserve">
+    <value>removed {0}</value>
+  </data>
+  <data name="Srv_InUseLeftInPlace" xml:space="preserve">
+    <value>in use; cannot be scheduled safely for deletion at restart; left in place ({0})</value>
+  </data>
+  <data name="Srv_InUseNotScheduled" xml:space="preserve">
+    <value>in use and could not be scheduled for deletion at reboot: {0}</value>
+  </data>
+  <data name="Srv_CouldNotArchiveNothingDeleted" xml:space="preserve">
+    <value>could not archive (nothing deleted): {0}</value>
+  </data>
+  <data name="Srv_CouldNotArchiveBeforeDeletion" xml:space="preserve">
+    <value>could not archive before deletion: {0}</value>
+  </data>
+  <data name="Srv_CouldNotArchive" xml:space="preserve">
+    <value>could not archive: {0}</value>
+  </data>
+  <data name="Srv_CouldNotReadKey" xml:space="preserve">
+    <value>could not read the key for archiving: {0}</value>
+  </data>
+  <data name="Srv_CouldNotExportService" xml:space="preserve">
+    <value>could not export the service: {0}</value>
+  </data>
+  <data name="Srv_CouldNotExport" xml:space="preserve">
+    <value>could not export: {0}</value>
+  </data>
+  <data name="Srv_Refused" xml:space="preserve">
+    <value>refused: {0}</value>
+  </data>
+  <data name="Srv_CannotOpen" xml:space="preserve">
+    <value>cannot open: {0}</value>
+  </data>
+  <data name="Srv_CannotReadLink" xml:space="preserve">
+    <value>cannot read the link: {0}</value>
+  </data>
+  <data name="Srv_CannotInspectOriginal" xml:space="preserve">
+    <value>cannot inspect the original location: {0}</value>
+  </data>
+  <data name="Srv_CannotInspect" xml:space="preserve">
+    <value>cannot inspect: {0}</value>
+  </data>
+  <data name="Srv_OriginalFolderUnsafe" xml:space="preserve">
+    <value>the original folder cannot be used safely: {0}</value>
+  </data>
+  <data name="Srv_UnexpectedError" xml:space="preserve">
+    <value>unexpected error: {0}</value>
+  </data>
+  <data name="Srv_OfficialUninstallerFailed" xml:space="preserve">
+    <value>official uninstaller failed with exit code {0}</value>
+  </data>
+  <data name="Srv_UninstallerTimedOut" xml:space="preserve">
+    <value>uninstaller did not finish within {0} s</value>
+  </data>
+  <data name="Srv_PendingDeletionsNotCancelled" xml:space="preserve">
+    <value>pending reboot deletions could not be cancelled: {0}</value>
+  </data>
+  <data name="Srv_RestoreTargetExists" xml:space="preserve">
+    <value>restore target exists: {0}</value>
+  </data>
+  <data name="Srv_ValueChangedAfterUninstall" xml:space="preserve">
+    <value>the value changed after the uninstall; restore with overwrite to replace it: {0}</value>
+  </data>
+  <data name="Srv_LinkOccupiesDirectory" xml:space="preserve">
+    <value>a link occupies the directory&apos;s place: {0}</value>
+  </data>
+  <data name="Srv_DirectoryOccupiesFile" xml:space="preserve">
+    <value>a directory occupies the file&apos;s place: {0}</value>
+  </data>
+  <data name="Srv_Stopping" xml:space="preserve">
+    <value>stopping {0}</value>
+  </data>
+  <data name="Srv_AuditKeyUnavailable" xml:space="preserve">
+    <value>the audit log key cannot be loaded ({0}); state-changing operations are disabled until it is repaired</value>
+  </data>
+</root>

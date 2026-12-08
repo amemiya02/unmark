@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Unmark.App.Views.SessionDetailsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Unmark.App.Views"
+    xmlns:helpers="using:Unmark.App.Helpers">
+
+    <Grid Padding="24,16,24,16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="2">
+                <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" TextTrimming="CharacterEllipsis" />
+                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                    <Run Text="{x:Bind ViewModel.Publisher, Mode=OneWay}" /><Run Text="  " /><Run Text="{x:Bind ViewModel.Version, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Text="{x:Bind ViewModel.InstallLocation, Mode=OneWay}" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                    <Run Text="{x:Bind ViewModel.StateLabel}" /><Run Text=" " /><Run Text="{x:Bind ViewModel.StateText, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="  |  " /><Run Text="{x:Bind ViewModel.TimesText, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Text="{x:Bind ViewModel.StatsText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                <TextBlock Text="{x:Bind ViewModel.InstallerText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis"
+                           Foreground="{ThemeResource TextFillColorTertiaryBrush}" Visibility="{x:Bind helpers:Format.VisText(ViewModel.InstallerText), Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="8">
+                <Button x:Uid="Details_Uninstall" Click="Uninstall_Click" IsEnabled="{x:Bind ViewModel.CanUninstall, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}"
+                        HorizontalAlignment="Stretch" />
+                <Button x:Uid="Details_Activity" Click="Activity_Click" HorizontalAlignment="Stretch" />
+                <Button x:Uid="Details_Quarantine" Click="Quarantine_Click" HorizontalAlignment="Stretch" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Spacing="8">
+            <InfoBar IsOpen="{x:Bind ViewModel.HasError, Mode=OneWay}" Severity="{x:Bind ViewModel.ErrorSeverity, Mode=OneWay}"
+                     Title="{x:Bind ViewModel.ErrorTitle, Mode=OneWay}" Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" IsClosable="False" />
+            <InfoBar x:Uid="Details_WarningBar" IsOpen="{x:Bind helpers:Format.HasText(ViewModel.WarningText), Mode=OneWay}" Severity="Warning"
+                     Message="{x:Bind ViewModel.WarningText, Mode=OneWay}" IsClosable="False" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12">
+            <ToggleSwitch x:Uid="Details_ShowExcluded" IsOn="{x:Bind ViewModel.IncludeExcluded, Mode=TwoWay}" />
+            <TextBlock x:Uid="Details_ExcludedHelp"
+                       Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" MaxWidth="560" VerticalAlignment="Bottom" />
+        </StackPanel>
+
+        <Pivot x:Uid="Details_Tabs" Grid.Row="3" x:Name="Tabs" SelectedIndex="{x:Bind ViewModel.SelectedTab, Mode=TwoWay}">
+            <PivotItem Header="{x:Bind ViewModel.Files.Header}"><local:ArtifactListView x:Name="FilesView" /></PivotItem>
+            <PivotItem Header="{x:Bind ViewModel.Registry.Header}"><local:ArtifactListView x:Name="RegistryView" /></PivotItem>
+            <PivotItem Header="{x:Bind ViewModel.System.Header}"><local:ArtifactListView x:Name="SystemView" /></PivotItem>
+            <PivotItem Header="{x:Bind ViewModel.Processes.Header}"><local:ArtifactListView x:Name="ProcessView" /></PivotItem>
+        </Pivot>
+    </Grid>
+</Page>

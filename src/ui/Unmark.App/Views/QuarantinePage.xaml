@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Unmark.App.Views.QuarantinePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Unmark.App.ViewModels"
+    xmlns:helpers="using:Unmark.App.Helpers">
+
+    <Grid Padding="24,16,24,16" RowSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+            <RowDefinition Height="*" /><RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Uid="Quarantine_Title" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+            <ComboBox x:Uid="Quarantine_StateFilter" Width="150" ItemsSource="{x:Bind vm:QuarantineViewModel.StateFilters}" SelectedIndex="{x:Bind ViewModel.StateIndex, Mode=TwoWay}" />
+            <NumberBox x:Uid="Common_InstallFilter" Width="130" Minimum="1" SpinButtonPlacementMode="Hidden" Value="{x:Bind ViewModel.SessionFilter, Mode=TwoWay}" />
+            <NumberBox x:Uid="Common_RunFilter" Width="130" Minimum="1" SpinButtonPlacementMode="Hidden" Value="{x:Bind ViewModel.RunFilter, Mode=TwoWay}" />
+            <Button x:Uid="Common_Apply" Command="{x:Bind ViewModel.ReloadCommand}" VerticalAlignment="Bottom" />
+            <TextBlock Text="{x:Bind ViewModel.TotalBytesText, Mode=OneWay}" VerticalAlignment="Bottom" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+            <Button x:Uid="Quarantine_RestoreSelected" Command="{x:Bind ViewModel.RestoreSelectedCommand}" IsEnabled="{x:Bind helpers:Format.Positive(ViewModel.SelectedCount), Mode=OneWay}" />
+            <Button x:Uid="Quarantine_RestoreRun" Command="{x:Bind ViewModel.RestoreRunCommand}" />
+            <CheckBox x:Uid="Quarantine_Overwrite" IsChecked="{x:Bind ViewModel.OverwriteExisting, Mode=TwoWay}" />
+            <Button x:Uid="Quarantine_PurgeExpired" Command="{x:Bind ViewModel.PurgeExpiredCommand}" />
+            <ProgressRing x:Uid="Common_Working" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="20" Height="20" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Spacing="6">
+            <InfoBar IsOpen="{x:Bind ViewModel.HasError, Mode=OneWay}" Severity="{x:Bind ViewModel.ErrorSeverity, Mode=OneWay}"
+                     Title="{x:Bind ViewModel.ErrorTitle, Mode=OneWay}" Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" IsClosable="False" />
+            <InfoBar x:Uid="Quarantine_ResultBar" IsOpen="{x:Bind ViewModel.HasResult, Mode=TwoWay}" Severity="Informational" Message="{x:Bind ViewModel.ResultText, Mode=OneWay}" />
+        </StackPanel>
+
+        <Grid Grid.Row="4">
+            <ListView x:Uid="Quarantine_List" ItemsSource="{x:Bind ViewModel.Items}" SelectionMode="None" TabFocusNavigation="Local">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:QuarantineRow">
+                        <!-- Stretched: the star column is then the same width in every row, so the fixed columns line up. -->
+                        <CheckBox IsChecked="{x:Bind IsSelected, Mode=TwoWay}" AutomationProperties.Name="{x:Bind Automation}"
+                                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                            <Grid ColumnSpacing="12" MinWidth="900">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" /><ColumnDefinition Width="120" /><ColumnDefinition Width="90" /><ColumnDefinition Width="90" /><ColumnDefinition Width="150" /><ColumnDefinition Width="150" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{x:Bind Identifier}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{x:Bind Origin}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{x:Bind KindText}" />
+                                <TextBlock Grid.Column="2" Text="{x:Bind StateText}" />
+                                <TextBlock Grid.Column="3" Text="{x:Bind SizeText}" />
+                                <TextBlock Grid.Column="4" Text="{x:Bind Created}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Grid.Column="5" Text="{x:Bind Expires}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </Grid>
+                        </CheckBox>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <TextBlock x:Uid="Quarantine_EmptyFilter" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="{x:Bind helpers:Format.Vis(ViewModel.IsEmpty), Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </Grid>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="8">
+            <Button x:Uid="Common_PrevPage" Command="{x:Bind ViewModel.PrevCommand}" IsEnabled="{x:Bind ViewModel.CanPrev, Mode=OneWay}" />
+            <Button x:Uid="Common_NextPage" Command="{x:Bind ViewModel.NextCommand}" IsEnabled="{x:Bind ViewModel.CanNext, Mode=OneWay}" />
+            <TextBlock Text="{x:Bind ViewModel.PageText, Mode=OneWay}" VerticalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</Page>

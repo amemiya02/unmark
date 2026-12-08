@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <Platforms>AnyCPU;x64;ARM64</Platforms>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Unmark.App.Tests</RootNamespace>
+    <!-- The app's WinUI-free core (Unmark.App\Core) is compiled in here, dev-harness parts included. -->
+    <DefineConstants>$(DefineConstants);UNMARK_DEV_HARNESS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Unmark.Client\Unmark.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Unmark.App\Core must stay free of WinUI types: it is linked into this test project (no WinUI dependency here). -->
+    <Compile Include="..\Unmark.App\Core\**\*.cs" LinkBase="AppCore" />
+    <!-- Lets the resource tests find Strings\*.resw, *.xaml and *.cs of the app. -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>AppSourceDir</_Parameter1>
+      <_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\Unmark.App'))</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,2122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:unmark:ipc:rpc:v1",
+  "title": "Unmark service protocol v1",
+  "description": "JSON-RPC 2.0 over the named pipe \\\\.\\pipe\\unmark-service-v1. Every frame is a uint32 little-endian byte length followed by that many bytes of UTF-8 JSON (max 8 MiB). Batches of up to 64 entries are accepted. Timestamps are ISO-8601 UTC strings with 7 fractional digits. Binary registry payloads are base64. 'privileged' methods require an authorized administrator identity and a client whose image passes Authenticode verification against the service's signer.",
+  "x-protocol-version": 1,
+  "x-pipe-name": "\\\\.\\pipe\\unmark-service-v1",
+  "x-max-frame-bytes": 8388608,
+  "x-max-batch": 64,
+  "x-error-codes": {
+    "-32700": "parse_error",
+    "-32600": "invalid_request",
+    "-32601": "method_not_found",
+    "-32602": "invalid_params",
+    "-32603": "internal_error",
+    "-32000": "server_error",
+    "-32001": "unauthorized",
+    "-32002": "not_found",
+    "-32003": "conflict",
+    "-32004": "precondition_failed",
+    "-32005": "cancelled",
+    "-32006": "requires_confirmation",
+    "-32007": "unsupported",
+    "-32008": "busy",
+    "-32009": "integrity_violation",
+    "-32010": "timeout"
+  },
+  "$defs": {
+    "Timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{7}Z$"
+    },
+    "NullableTimestamp": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "Id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "Offset": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "Limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 200
+    },
+    "OpType": {
+      "enum": [
+        "created",
+        "modified",
+        "deleted"
+      ]
+    },
+    "SessionState": {
+      "enum": [
+        "tracking",
+        "reconciling",
+        "completed",
+        "failed",
+        "cancelled",
+        "uninstalling",
+        "uninstalled",
+        "partially_uninstalled"
+      ]
+    },
+    "Attribution": {
+      "enum": [
+        "process",
+        "broker",
+        "correlated",
+        "unattributed"
+      ]
+    },
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "SystemArtifactType": {
+      "enum": [
+        "service",
+        "scheduled_task",
+        "environment_variable",
+        "firewall_rule",
+        "font",
+        "root_certificate",
+        "wmi_subscription",
+        "com_class",
+        "prog_id",
+        "file_association",
+        "shell_extension",
+        "uninstall_entry",
+        "startup_entry"
+      ]
+    },
+    "RunState": {
+      "enum": [
+        "planned",
+        "running",
+        "awaiting_input",
+        "completed",
+        "completed_with_warnings",
+        "failed",
+        "cancelled",
+        "rolled_back"
+      ]
+    },
+    "ErrorData": {
+      "type": "object",
+      "properties": {
+        "errc": {
+          "type": "string",
+          "description": "Engine error category (Errc)."
+        },
+        "hresult": {
+          "type": "string",
+          "pattern": "^0x[0-9A-F]{8}$"
+        }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "required": [
+        "attribution",
+        "confidence",
+        "excluded"
+      ],
+      "properties": {
+        "attribution": {
+          "$ref": "#/$defs/Attribution"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "pid": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "excluded": {
+          "type": "boolean"
+        },
+        "exclusionReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "firstSeen": {
+          "$ref": "#/$defs/NullableTimestamp"
+        },
+        "lastSeen": {
+          "$ref": "#/$defs/NullableTimestamp"
+        }
+      }
+    },
+    "ArtifactCounts": {
+      "type": "object",
+      "required": [
+        "files",
+        "directories",
+        "registryKeys",
+        "registryValues",
+        "system",
+        "excluded",
+        "processes"
+      ],
+      "properties": {
+        "files": {
+          "type": "integer"
+        },
+        "directories": {
+          "type": "integer"
+        },
+        "registryKeys": {
+          "type": "integer"
+        },
+        "registryValues": {
+          "type": "integer"
+        },
+        "system": {
+          "type": "integer"
+        },
+        "excluded": {
+          "type": "integer"
+        },
+        "processes": {
+          "type": "integer"
+        }
+      }
+    },
+    "SessionSummary": {
+      "type": "object",
+      "required": [
+        "sessionId",
+        "uuid",
+        "displayName",
+        "state",
+        "startedAt"
+      ],
+      "properties": {
+        "sessionId": {
+          "$ref": "#/$defs/Id"
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "productName": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "productVersion": {
+          "type": "string"
+        },
+        "installLocation": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/SessionState"
+        },
+        "startedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "endedAt": {
+          "$ref": "#/$defs/NullableTimestamp"
+        },
+        "counts": {
+          "$ref": "#/$defs/ArtifactCounts"
+        }
+      }
+    },
+    "ProcessInfo": {
+      "type": "object",
+      "required": [
+        "pid",
+        "imagePath",
+        "startedAt",
+        "isRoot",
+        "isBroker"
+      ],
+      "properties": {
+        "pid": {
+          "type": "integer"
+        },
+        "parentPid": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "imagePath": {
+          "type": "string"
+        },
+        "commandLine": {
+          "type": "string"
+        },
+        "startedAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "endedAt": {
+          "$ref": "#/$defs/NullableTimestamp"
+        },
+        "exitCode": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "isRoot": {
+          "type": "boolean"
+        },
+        "isBroker": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SessionDetail": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/SessionSummary"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "processes",
+        "stats"
+      ],
+      "properties": {
+        "msiProductCode": {
+          "type": "string"
+        },
+        "uninstallString": {
+          "type": "string"
+        },
+        "quietUninstallString": {
+          "type": "string"
+        },
+        "uninstallKeyPath": {
+          "type": "string"
+        },
+        "installerPath": {
+          "type": "string"
+        },
+        "installerSha256": {
+          "type": "string"
+        },
+        "userSid": {
+          "type": "string"
+        },
+        "etwEventsLost": {
+          "type": "integer"
+        },
+        "etwBuffersLost": {
+          "type": "integer"
+        },
+        "errorMessage": {
+          "type": "string"
+        },
+        "stats": {
+          "type": "object"
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProcessInfo"
+          }
+        }
+      }
+    },
+    "FileArtifact": {
+      "type": "object",
+      "required": [
+        "id",
+        "path",
+        "op",
+        "isDirectory",
+        "isReparsePoint",
+        "quarantined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "path": {
+          "type": "string"
+        },
+        "stream": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Alternate data stream name; null for the default stream."
+        },
+        "op": {
+          "$ref": "#/$defs/OpType"
+        },
+        "isDirectory": {
+          "type": "boolean"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mtime": {
+          "$ref": "#/$defs/NullableTimestamp"
+        },
+        "attributes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "isReparsePoint": {
+          "type": "boolean"
+        },
+        "reparseTag": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reparseTarget": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hardLinkCount": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "renamedFrom": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "renamedOriginModified": {
+          "type": "boolean",
+          "description": "The pre-existing content moved here had been rewritten first; never auto-restore by moving it back."
+        },
+        "quarantined": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      }
+    },
+    "RegistryValue": {
+      "type": "object",
+      "required": [
+        "type",
+        "typeId",
+        "size",
+        "data",
+        "display"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "examples": [
+            "REG_SZ",
+            "REG_DWORD"
+          ]
+        },
+        "typeId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "size": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "string",
+          "contentEncoding": "base64"
+        },
+        "display": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "number": {
+          "type": "integer"
+        }
+      }
+    },
+    "RegistryArtifact": {
+      "type": "object",
+      "required": [
+        "id",
+        "hive",
+        "subkey",
+        "path",
+        "kind",
+        "view",
+        "op",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "hive": {
+          "enum": [
+            "HKLM",
+            "HKU"
+          ]
+        },
+        "subkey": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "key",
+            "value"
+          ]
+        },
+        "valueName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "view": {
+          "enum": [
+            32,
+            64
+          ]
+        },
+        "op": {
+          "$ref": "#/$defs/OpType"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RegistryValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RegistryValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      }
+    },
+    "SystemArtifact": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "identifier",
+        "op",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "type": {
+          "$ref": "#/$defs/SystemArtifactType"
+        },
+        "identifier": {
+          "type": "string"
+        },
+        "op": {
+          "$ref": "#/$defs/OpType"
+        },
+        "before": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "after": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      }
+    },
+    "PlanItem": {
+      "type": "object",
+      "required": [
+        "itemId",
+        "stage",
+        "action",
+        "target",
+        "requiresConfirmation",
+        "defaultSelected",
+        "flags"
+      ],
+      "properties": {
+        "itemId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "category": {
+          "enum": [
+            "uninstaller",
+            "service",
+            "process",
+            "file",
+            "directory",
+            "registry",
+            "environment",
+            "system",
+            "leftover"
+          ]
+        },
+        "action": {
+          "enum": [
+            "run_uninstaller",
+            "stop_service",
+            "delete_service",
+            "close_process",
+            "restart_explorer",
+            "delete_file",
+            "delete_directory",
+            "remove_reparse_point",
+            "rename_back",
+            "delete_registry_key",
+            "delete_registry_value",
+            "restore_registry_value",
+            "remove_path_tokens",
+            "delete_task",
+            "delete_firewall_rule",
+            "remove_font",
+            "remove_certificate",
+            "remove_wmi_subscription",
+            "schedule_reboot_delete",
+            "delete_leftover",
+            "skip"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "artifactId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "modified_since_install",
+              "shared_component",
+              "reparse_point",
+              "locked",
+              "too_large_to_quarantine",
+              "pre_existing",
+              "missing",
+              "user_data",
+              "low_confidence",
+              "noise"
+            ]
+          }
+        },
+        "requiresConfirmation": {
+          "type": "boolean"
+        },
+        "defaultSelected": {
+          "type": "boolean"
+        },
+        "quarantine": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      }
+    },
+    "UninstallPlan": {
+      "type": "object",
+      "required": [
+        "runId",
+        "sessionId",
+        "items",
+        "summary"
+      ],
+      "properties": {
+        "runId": {
+          "$ref": "#/$defs/Id"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/Id"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanItem"
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "integer"
+            },
+            "requiresConfirmation": {
+              "type": "integer"
+            },
+            "byStage": {
+              "type": "object"
+            },
+            "estimatedQuarantineBytes": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "ItemResult": {
+      "type": "object",
+      "required": [
+        "itemId",
+        "outcome"
+      ],
+      "properties": {
+        "itemId": {
+          "type": "integer"
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "failure",
+            "skipped",
+            "scheduled_reboot",
+            "pending"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "quarantineEntryId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "LockingProcess": {
+      "type": "object",
+      "required": [
+        "pid",
+        "name"
+      ],
+      "properties": {
+        "pid": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "appType": {
+          "enum": [
+            "unknown",
+            "main_window",
+            "other_window",
+            "service",
+            "explorer",
+            "console",
+            "critical"
+          ]
+        },
+        "serviceName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "restartable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Prompt": {
+      "type": "object",
+      "required": [
+        "promptId",
+        "kind"
+      ],
+      "properties": {
+        "promptId": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "locked_files"
+          ]
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LockingProcess"
+          }
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "close_apps",
+              "restart_explorer",
+              "skip",
+              "schedule_reboot",
+              "cancel"
+            ]
+          }
+        }
+      }
+    },
+    "RunStatus": {
+      "type": "object",
+      "required": [
+        "runId",
+        "sessionId",
+        "state",
+        "currentStage",
+        "progress",
+        "rebootRequired",
+        "results"
+      ],
+      "properties": {
+        "runId": {
+          "$ref": "#/$defs/Id"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/Id"
+        },
+        "state": {
+          "$ref": "#/$defs/RunState"
+        },
+        "currentStage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "progress": {
+          "type": "object",
+          "required": [
+            "done",
+            "total"
+          ],
+          "properties": {
+            "done": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            }
+          }
+        },
+        "rebootRequired": {
+          "type": "boolean"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemResult"
+          }
+        },
+        "pendingPrompt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Prompt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "type": "string",
+          "description": "why the run failed"
+        },
+        "leftovers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeftoverFinding"
+          },
+          "description": "stage 5 findings of a finished run; select them by findingId in leftovers.remove"
+        },
+        "leftoversError": {
+          "type": "string"
+        }
+      }
+    },
+    "LeftoverFinding": {
+      "type": "object",
+      "required": [
+        "findingId",
+        "path",
+        "kind",
+        "confidence",
+        "score",
+        "signals"
+      ],
+      "properties": {
+        "findingId": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "file",
+            "directory",
+            "registry_key"
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sizeBytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "lastWrite": {
+          "$ref": "#/$defs/NullableTimestamp"
+        }
+      }
+    },
+    "QuarantineEntry": {
+      "type": "object",
+      "required": [
+        "entryId",
+        "uuid",
+        "kind",
+        "originalIdentifier",
+        "sizeBytes",
+        "createdAt",
+        "expiresAt",
+        "state"
+      ],
+      "properties": {
+        "entryId": {
+          "$ref": "#/$defs/Id"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "runId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "file",
+            "directory",
+            "registry_tree",
+            "registry_value",
+            "system_object"
+          ]
+        },
+        "originalIdentifier": {
+          "type": "string"
+        },
+        "sizeBytes": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "state": {
+          "enum": [
+            "stored",
+            "restored",
+            "purged",
+            "corrupt"
+          ]
+        }
+      }
+    },
+    "AuditEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "ts",
+        "action",
+        "outcome",
+        "rowHash"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "ts": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "sessionId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "runId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "stage": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "actorSid": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "failure",
+            "skipped",
+            "info",
+            "warning"
+          ]
+        },
+        "detail": {},
+        "rowHash": {
+          "type": "string"
+        }
+      }
+    },
+    "PagedItems": {
+      "type": "object",
+      "required": [
+        "items",
+        "total"
+      ],
+      "properties": {
+        "items": {
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      }
+    },
+    "Empty": {
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  "methods": {
+    "system.ping": {
+      "privileged": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "clientVersion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "required": [
+          "protocolVersion",
+          "serviceVersion",
+          "serverTime"
+        ],
+        "properties": {
+          "protocolVersion": {
+            "const": 1
+          },
+          "serviceVersion": {
+            "type": "string"
+          },
+          "serverTime": {
+            "$ref": "#/$defs/Timestamp"
+          },
+          "clientAuthorized": {
+            "type": "boolean"
+          },
+          "clientIsAdmin": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "system.status": {
+      "privileged": false,
+      "params": {
+        "$ref": "#/$defs/Empty"
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "uptimeSeconds": {
+            "type": "integer"
+          },
+          "activeSessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SessionSummary"
+            }
+          },
+          "activeRuns": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "database": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "type": "integer"
+              },
+              "auditChainValid": {
+                "type": "boolean"
+              }
+            }
+          },
+          "vault": {
+            "type": "object",
+            "description": "null values for callers that are not administrators",
+            "properties": {
+              "entries": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "etwAvailable": {
+            "type": "boolean"
+          },
+          "degraded": {
+            "type": "string",
+            "description": "present when state-changing operations are disabled (audit key unavailable)"
+          }
+        }
+      }
+    },
+    "events.subscribe": {
+      "privileged": false,
+      "description": "Enables server notifications (event.*) on this connection.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "topics": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "tracking",
+                "uninstall"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "subscribed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tracking.begin": {
+      "privileged": true,
+      "description": "Captures the pre-install baseline (USN cursors, registry and system snapshots) and starts ETW tracing.",
+      "params": {
+        "type": "object",
+        "required": [
+          "displayName"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "installerPath": {
+            "type": "string"
+          },
+          "expectedProductName": {
+            "type": "string"
+          },
+          "expectedPublisher": {
+            "type": "string"
+          },
+          "installLocationHint": {
+            "type": "string"
+          },
+          "captureEtw": {
+            "type": "boolean",
+            "default": true
+          },
+          "volumes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Volume roots (\"C:\\\\\"); default: all fixed NTFS volumes."
+          }
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": [
+          "sessionId",
+          "uuid",
+          "startedAt"
+        ],
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          },
+          "uuid": {
+            "type": "string"
+          },
+          "startedAt": {
+            "$ref": "#/$defs/Timestamp"
+          },
+          "baseline": {
+            "type": "object",
+            "properties": {
+              "etw": {
+                "type": "boolean"
+              },
+              "usn": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "tracking.attachProcess": {
+      "privileged": true,
+      "description": "Adds a root process (typically the launched installer, created suspended) to the session's tracked process tree.",
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId",
+          "pid"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          },
+          "pid": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "attached": {
+            "type": "boolean"
+          },
+          "imagePath": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tracking.end": {
+      "privileged": true,
+      "description": "Stops tracing, reads the USN delta, diffs snapshots, reconciles and persists the manifest.",
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          },
+          "settleMilliseconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60000,
+            "default": 2000
+          }
+        }
+      },
+      "result": {
+        "$ref": "#/$defs/SessionDetail"
+      }
+    },
+    "tracking.cancel": {
+      "privileged": true,
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "sessions.list": {
+      "privileged": false,
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/SessionState"
+          },
+          "search": {
+            "type": "string"
+          },
+          "offset": {
+            "$ref": "#/$defs/Offset"
+          },
+          "limit": {
+            "$ref": "#/$defs/Limit"
+          }
+        }
+      },
+      "result": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/PagedItems"
+          }
+        ],
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/SessionSummary"
+            }
+          }
+        }
+      }
+    },
+    "sessions.get": {
+      "privileged": false,
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      },
+      "result": {
+        "$ref": "#/$defs/SessionDetail"
+      }
+    },
+    "sessions.artifacts": {
+      "privileged": false,
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId",
+          "category"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          },
+          "category": {
+            "enum": [
+              "file",
+              "registry",
+              "system",
+              "process"
+            ]
+          },
+          "includeExcluded": {
+            "type": "boolean",
+            "default": false
+          },
+          "offset": {
+            "$ref": "#/$defs/Offset"
+          },
+          "limit": {
+            "$ref": "#/$defs/Limit"
+          }
+        }
+      },
+      "result": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/PagedItems"
+          }
+        ],
+        "properties": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/FileArtifact"
+                },
+                {
+                  "$ref": "#/$defs/RegistryArtifact"
+                },
+                {
+                  "$ref": "#/$defs/SystemArtifact"
+                },
+                {
+                  "$ref": "#/$defs/ProcessInfo"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sessions.delete": {
+      "privileged": true,
+      "description": "Forgets a session record. Quarantine entries and the audit trail are retained.",
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "uninstall.plan": {
+      "privileged": true,
+      "description": "Builds the 5-stage plan without changing the machine. Items flagged requiresConfirmation are never executed unless confirmed.",
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "runOfficialUninstaller": {
+                "type": "boolean",
+                "default": true
+              },
+              "preferQuietUninstall": {
+                "type": "boolean",
+                "default": true
+              },
+              "quarantineMaxFileBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "includeLeftoverScan": {
+                "type": "boolean",
+                "default": true
+              },
+              "retentionDays": {
+                "type": "integer",
+                "minimum": 14,
+                "maximum": 30,
+                "default": 21
+              }
+            }
+          }
+        }
+      },
+      "result": {
+        "$ref": "#/$defs/UninstallPlan"
+      }
+    },
+    "uninstall.execute": {
+      "privileged": true,
+      "params": {
+        "type": "object",
+        "required": [
+          "runId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/Id"
+          },
+          "confirmedItemIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "declinedItemIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "lockingApps": {
+                "enum": [
+                  "prompt",
+                  "close",
+                  "never"
+                ],
+                "default": "prompt"
+              },
+              "allowRebootCleanup": {
+                "type": "boolean",
+                "default": true
+              },
+              "skipOfficialUninstaller": {
+                "type": "boolean",
+                "default": false
+              },
+              "uninstallerTimeoutSeconds": {
+                "type": "integer",
+                "minimum": 10,
+                "maximum": 7200,
+                "default": 1800
+              }
+            }
+          }
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": [
+          "runId",
+          "state"
+        ],
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/Id"
+          },
+          "state": {
+            "$ref": "#/$defs/RunState"
+          }
+        }
+      }
+    },
+    "uninstall.status": {
+      "privileged": false,
+      "params": {
+        "type": "object",
+        "required": [
+          "runId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      },
+      "result": {
+        "$ref": "#/$defs/RunStatus"
+      }
+    },
+    "uninstall.respond": {
+      "privileged": true,
+      "params": {
+        "type": "object",
+        "required": [
+          "runId",
+          "promptId",
+          "decision"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/Id"
+          },
+          "promptId": {
+            "type": "integer"
+          },
+          "decision": {
+            "enum": [
+              "close_apps",
+              "restart_explorer",
+              "skip",
+              "schedule_reboot",
+              "cancel"
+            ]
+          }
+        }
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "uninstall.cancel": {
+      "privileged": true,
+      "description": "Cancels a running pipeline at the next item boundary. Completed actions remain restorable from quarantine.",
+      "params": {
+        "type": "object",
+        "required": [
+          "runId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "leftovers.scan": {
+      "privileged": true,
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": [
+          "findings"
+        ],
+        "properties": {
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LeftoverFinding"
+            }
+          }
+        }
+      }
+    },
+    "leftovers.remove": {
+      "privileged": true,
+      "description": "Quarantines and removes explicitly reviewed findings from the latest scan.",
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId",
+          "findingIds"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          },
+          "findingIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ItemResult"
+            }
+          }
+        }
+      }
+    },
+    "quarantine.list": {
+      "privileged": false,
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          },
+          "runId": {
+            "$ref": "#/$defs/Id"
+          },
+          "state": {
+            "enum": [
+              "stored",
+              "restored",
+              "purged",
+              "corrupt"
+            ]
+          },
+          "offset": {
+            "$ref": "#/$defs/Offset"
+          },
+          "limit": {
+            "$ref": "#/$defs/Limit"
+          }
+        }
+      },
+      "result": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/PagedItems"
+          }
+        ],
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/QuarantineEntry"
+            }
+          },
+          "totalBytes": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "quarantine.restore": {
+      "privileged": true,
+      "description": "1-click restore: pass runId to restore everything an uninstall run removed (reverse order), or explicit entryIds.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/Id"
+          },
+          "entryIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "overwriteExisting": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "entryId",
+                "outcome"
+              ],
+              "properties": {
+                "entryId": {
+                  "type": "integer"
+                },
+                "outcome": {
+                  "enum": [
+                    "success",
+                    "failure",
+                    "skipped"
+                  ]
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quarantine.purge": {
+      "privileged": true,
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expiredOnly": {
+            "type": "boolean",
+            "default": true
+          },
+          "entryIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": [
+          "purged",
+          "bytesFreed"
+        ],
+        "properties": {
+          "purged": {
+            "type": "integer"
+          },
+          "bytesFreed": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "audit.query": {
+      "privileged": false,
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          },
+          "runId": {
+            "$ref": "#/$defs/Id"
+          },
+          "verifyChain": {
+            "type": "boolean",
+            "default": false
+          },
+          "offset": {
+            "$ref": "#/$defs/Offset"
+          },
+          "limit": {
+            "$ref": "#/$defs/Limit"
+          }
+        }
+      },
+      "result": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/PagedItems"
+          }
+        ],
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/AuditEntry"
+            }
+          },
+          "chainValid": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "chainError": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "locks.query": {
+      "privileged": false,
+      "description": "Restart Manager lookup of processes holding the given files open.",
+      "params": {
+        "type": "object",
+        "required": [
+          "paths"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 1024
+          }
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": [
+          "processes"
+        ],
+        "properties": {
+          "processes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LockingProcess"
+            }
+          },
+          "rebootRequired": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "notifications": {
+    "event.trackingProgress": {
+      "params": {
+        "type": "object",
+        "required": [
+          "sessionId",
+          "phase"
+        ],
+        "properties": {
+          "sessionId": {
+            "$ref": "#/$defs/Id"
+          },
+          "phase": {
+            "enum": [
+              "baseline",
+              "tracing",
+              "settling",
+              "usn",
+              "registry",
+              "system",
+              "reconcile",
+              "persist",
+              "done"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "percent": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "processCount": {
+            "type": "integer"
+          },
+          "eventsLost": {
+            "type": "integer"
+          },
+          "trackedAlive": {
+            "type": "boolean",
+            "description": "any process of the tracked tree still running (ETW only)"
+          },
+          "etw": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "event.uninstallProgress": {
+      "params": {
+        "type": "object",
+        "required": [
+          "runId",
+          "stage",
+          "done",
+          "total"
+        ],
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/Id"
+          },
+          "stage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "itemId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "done": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "event.prompt": {
+      "params": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/Prompt"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "runId"
+        ],
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      }
+    },
+    "event.runCompleted": {
+      "params": {
+        "type": "object",
+        "required": [
+          "runId",
+          "state",
+          "rebootRequired"
+        ],
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/Id"
+          },
+          "state": {
+            "$ref": "#/$defs/RunState"
+          },
+          "rebootRequired": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

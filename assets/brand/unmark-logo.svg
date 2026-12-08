@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Unmark">
+  <title>Unmark</title>
+  <defs>
+    <linearGradient id="um-bg" x1="24" y1="20" x2="232" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7B61FF"/>
+      <stop offset="0.52" stop-color="#4C6FFF"/>
+      <stop offset="1" stop-color="#14B8C8"/>
+    </linearGradient>
+    <linearGradient id="um-gloss" x1="0" y1="12" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="um-rim" x1="0" y1="12" x2="0" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="um-shadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1A1060" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="60" fill="url(#um-bg)"/>
+  <rect x="12" y="12" width="232" height="232" rx="60" fill="url(#um-gloss)"/>
+  <rect x="13.5" y="13.5" width="229" height="229" rx="58.5" fill="none" stroke="url(#um-rim)" stroke-width="3"/>
+  <g filter="url(#um-shadow)">
+    <path d="M84 66 V142 A44 44 0 0 0 172 142 V128" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="172" cy="88" r="12" fill="#FFFFFF" fill-opacity="0.82"/>
+    <circle cx="172" cy="60" r="8" fill="#FFFFFF" fill-opacity="0.55"/>
+  </g>
+</svg>

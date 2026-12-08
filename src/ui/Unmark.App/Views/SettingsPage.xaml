@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Unmark.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:Unmark.App.Helpers">
+
+    <ScrollViewer>
+        <StackPanel Padding="24,16,24,24" Spacing="14" MaxWidth="800" HorizontalAlignment="Left">
+            <TextBlock x:Uid="Settings_Title" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
+
+            <!-- Language -->
+            <TextBlock x:Uid="Settings_LanguageHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
+            <ComboBox x:Uid="Settings_Language" Width="260" ItemsSource="{x:Bind ViewModel.LanguageNames}"
+                      SelectedIndex="{x:Bind ViewModel.LanguageIndex, Mode=TwoWay}" />
+            <InfoBar x:Uid="Settings_RestartBar" IsOpen="{x:Bind ViewModel.NeedsRestart, Mode=OneWay}" Severity="Informational" IsClosable="False">
+                <InfoBar.ActionButton>
+                    <Button x:Uid="Settings_RestartNow" Command="{x:Bind ViewModel.RestartAppCommand}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+
+            <!-- Updates -->
+            <TextBlock x:Uid="Settings_UpdatesHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" Margin="0,12,0,0" />
+            <InfoBar x:Uid="Settings_PolicyBar" IsOpen="{x:Bind ViewModel.Updates.IsPolicyDisabled}" Severity="Informational" IsClosable="False" />
+            <Grid ColumnSpacing="16" RowSpacing="6">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="180" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                <TextBlock x:Uid="Settings_CurrentVersion" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.Updates.CurrentVersionText}" IsTextSelectionEnabled="True" />
+                <TextBlock Grid.Row="1" x:Uid="Settings_LastChecked" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.Updates.LastCheckedText, Mode=OneWay}" />
+            </Grid>
+            <ToggleSwitch x:Uid="Settings_AutoCheck" IsOn="{x:Bind ViewModel.Updates.AutoCheck, Mode=TwoWay}"
+                          IsEnabled="{x:Bind helpers:Format.Not(ViewModel.Updates.IsPolicyDisabled)}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Uid="Settings_CheckNow" Command="{x:Bind ViewModel.Updates.CheckNowCommand}" IsEnabled="{x:Bind ViewModel.Updates.CanCheck, Mode=OneWay}" />
+                <Button x:Uid="Settings_UpdateAndRestart" Command="{x:Bind ViewModel.Updates.UpdateAndRestartCommand}" Style="{StaticResource AccentButtonStyle}"
+                        Visibility="{x:Bind helpers:Format.Vis(ViewModel.Updates.ShowInstallButton), Mode=OneWay}" />
+                <Button x:Uid="Settings_RestartIntoInstalled" Command="{x:Bind ViewModel.Updates.RestartIntoInstalledCommand}" Style="{StaticResource AccentButtonStyle}"
+                        Visibility="{x:Bind helpers:Format.Vis(ViewModel.Updates.ShowRestartIntoInstalled), Mode=OneWay}" />
+                <Button x:Uid="Settings_ReleaseNotes" Command="{x:Bind ViewModel.Updates.ShowReleaseNotesCommand}"
+                        Visibility="{x:Bind helpers:Format.Vis(ViewModel.Updates.IsAvailable), Mode=OneWay}" />
+                <ProgressRing x:Uid="Settings_Checking" IsActive="{x:Bind ViewModel.Updates.IsChecking, Mode=OneWay}" Width="20" Height="20" />
+            </StackPanel>
+            <TextBlock Text="{x:Bind ViewModel.Updates.StatusText, Mode=OneWay}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                       Visibility="{x:Bind helpers:Format.VisText(ViewModel.Updates.StatusText), Mode=OneWay}" />
+            <StackPanel Spacing="2" Visibility="{x:Bind helpers:Format.Vis(ViewModel.Updates.ShowDownloadLink), Mode=OneWay}">
+                <TextBlock Text="{x:Bind ViewModel.Updates.NotInstalledText, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <HyperlinkButton x:Uid="Settings_DownloadFromGitHub" Command="{x:Bind ViewModel.Updates.OpenReleasePageCommand}" Padding="0" />
+            </StackPanel>
+            <InfoBar IsOpen="{x:Bind ViewModel.Updates.HasResult, Mode=TwoWay}" Severity="{x:Bind ViewModel.Updates.ResultSeverity, Mode=OneWay}"
+                     Message="{x:Bind ViewModel.Updates.ResultText, Mode=OneWay}" />
+            <InfoBar x:Uid="Settings_InstallingBar" IsOpen="{x:Bind ViewModel.Updates.IsInstalling, Mode=OneWay}" Severity="Informational" IsClosable="False">
+                <InfoBar.Content>
+                    <ProgressBar x:Uid="UpdateBar_Progress" IsIndeterminate="True" Margin="0,0,0,8" />
+                </InfoBar.Content>
+            </InfoBar>
+
+            <!-- Service connection -->
+            <TextBlock x:Uid="Settings_ConnectionHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" Margin="0,12,0,0" />
+            <Grid ColumnSpacing="16" RowSpacing="6">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="180" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBlock x:Uid="Settings_Status" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.ConnectionText, Mode=OneWay}" />
+                <TextBlock Grid.Row="1" x:Uid="Settings_Pipe" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.PipePath, Mode=OneWay}" IsTextSelectionEnabled="True" />
+                <TextBlock Grid.Row="2" x:Uid="Settings_Protocol" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.ProtocolText, Mode=OneWay}" />
+                <TextBlock Grid.Row="3" x:Uid="Settings_ServiceVersion" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.ServiceVersionText, Mode=OneWay}" />
+                <TextBlock Grid.Row="4" x:Uid="Settings_ServiceClock" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Bind ViewModel.ServerTimeText, Mode=OneWay}" />
+                <TextBlock Grid.Row="5" x:Uid="Settings_Access" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Bind ViewModel.AccessText, Mode=OneWay}" />
+                <TextBlock Grid.Row="6" x:Uid="Settings_LastError" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Visibility="{x:Bind helpers:Format.VisText(ViewModel.LastErrorText), Mode=OneWay}" />
+                <TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Bind ViewModel.LastErrorText, Mode=OneWay}" TextWrapping="Wrap"
+                           Visibility="{x:Bind helpers:Format.VisText(ViewModel.LastErrorText), Mode=OneWay}" />
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Uid="Settings_Reconnect" Command="{x:Bind ViewModel.ReconnectCommand}" />
+                <ProgressRing x:Uid="Settings_Connecting" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="20" Height="20" />
+            </StackPanel>
+
+            <!-- About -->
+            <TextBlock x:Uid="Settings_AboutHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" Margin="0,12,0,0" />
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <Image Source="ms-appx:///Assets/Unmark-64.png" Width="64" Height="64" VerticalAlignment="Center" x:Uid="About_Logo" />
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="Unmark" Style="{StaticResource SubtitleTextBlockStyle}">
+                        <TextBlock.Foreground>
+                            <!-- Brand gradient, used only here. -->
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#7B61FF" Offset="0" />
+                                <GradientStop Color="#4C6FFF" Offset="0.5" />
+                                <GradientStop Color="#14B8C8" Offset="1" />
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                    </TextBlock>
+                    <TextBlock x:Uid="About_Tagline" />
+                    <TextBlock Text="{x:Bind ViewModel.AppVersionText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
+                </StackPanel>
+            </StackPanel>
+            <TextBlock Text="{x:Bind ViewModel.RuntimeText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+            <TextBlock x:Uid="About_Security" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

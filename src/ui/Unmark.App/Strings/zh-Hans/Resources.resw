@@ -1,0 +1,2429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_Dashboard.Content" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="Nav_Dashboard.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>服务状态和快捷操作</value>
+  </data>
+  <data name="Nav_Dashboard.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="Nav_Installs.Content" xml:space="preserve">
+    <value>安装记录</value>
+  </data>
+  <data name="Nav_Installs.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>已跟踪的安装</value>
+  </data>
+  <data name="Nav_Installs.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>安装记录</value>
+  </data>
+  <data name="Nav_Track.Content" xml:space="preserve">
+    <value>跟踪新安装</value>
+  </data>
+  <data name="Nav_Track.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>记录安装程序所做的更改</value>
+  </data>
+  <data name="Nav_Track.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>跟踪新安装</value>
+  </data>
+  <data name="Nav_Uninstall.Content" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="Nav_Uninstall.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>彻底卸载向导</value>
+  </data>
+  <data name="Nav_Uninstall.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="Nav_Quarantine.Content" xml:space="preserve">
+    <value>隔离区</value>
+  </data>
+  <data name="Nav_Quarantine.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>还原或彻底删除已移除的项</value>
+  </data>
+  <data name="Nav_Quarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>隔离区</value>
+  </data>
+  <data name="Nav_Activity.Content" xml:space="preserve">
+    <value>活动记录</value>
+  </data>
+  <data name="Nav_Activity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>审计日志</value>
+  </data>
+  <data name="Nav_Activity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>活动记录</value>
+  </data>
+  <data name="ServiceBar.Title" xml:space="preserve">
+    <value>Unmark 服务不可用</value>
+  </data>
+  <data name="ServiceBar.Message" xml:space="preserve">
+    <value>Unmark 无法连接到其后台服务。它会自动重试；服务运行后，各页面即可恢复正常。</value>
+  </data>
+  <data name="UpdateBar_Install.Content" xml:space="preserve">
+    <value>更新并重启</value>
+  </data>
+  <data name="UpdateBar_RestartIntoInstalled.Content" xml:space="preserve">
+    <value>重启到已安装的版本</value>
+  </data>
+  <data name="UpdateBar_Download.Content" xml:space="preserve">
+    <value>从 GitHub 下载</value>
+  </data>
+  <data name="UpdateBar_ReleaseNotes.Content" xml:space="preserve">
+    <value>更新说明</value>
+  </data>
+  <data name="UpdateBar_Skip.Content" xml:space="preserve">
+    <value>跳过此版本</value>
+  </data>
+  <data name="UpdateBar_Progress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>正在安装更新</value>
+  </data>
+  <data name="Common_Apply.Content" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="Common_Apply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>应用筛选并刷新</value>
+  </data>
+  <data name="Common_Apply.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>刷新 (F5)</value>
+  </data>
+  <data name="Common_RefreshList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>刷新列表</value>
+  </data>
+  <data name="Common_RefreshList.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>刷新 (F5)</value>
+  </data>
+  <data name="Common_InstallFilter.Header" xml:space="preserve">
+    <value>安装编号</value>
+  </data>
+  <data name="Common_InstallFilter.PlaceholderText" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="Common_InstallFilter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>按安装编号筛选</value>
+  </data>
+  <data name="Common_RunFilter.Header" xml:space="preserve">
+    <value>任务编号</value>
+  </data>
+  <data name="Common_RunFilter.PlaceholderText" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="Common_RunFilter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>按卸载任务编号筛选</value>
+  </data>
+  <data name="Common_Loading.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>正在加载</value>
+  </data>
+  <data name="Common_Working.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>正在处理</value>
+  </data>
+  <data name="Common_PrevPage.Content" xml:space="preserve">
+    <value>上一页</value>
+  </data>
+  <data name="Common_PrevPage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>上一页</value>
+  </data>
+  <data name="Common_NextPage.Content" xml:space="preserve">
+    <value>下一页</value>
+  </data>
+  <data name="Common_NextPage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>下一页</value>
+  </data>
+  <data name="Common_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>，</value>
+  </data>
+  <data name="Common_PageRange" xml:space="preserve">
+    <value>第 {0}-{1} 项，共 {2} 项</value>
+  </data>
+  <data name="Common_AndMore" xml:space="preserve">
+    <value>……另外还有 {0} 项</value>
+  </data>
+  <data name="Common_ChooseInstallFirst" xml:space="preserve">
+    <value>请先选择一个安装</value>
+  </data>
+  <data name="Scope_Install" xml:space="preserve">
+    <value>安装 #{0}</value>
+  </data>
+  <data name="Scope_Run" xml:space="preserve">
+    <value>卸载任务 #{0}</value>
+  </data>
+  <data name="Scope_Stage" xml:space="preserve">
+    <value>阶段 {0}</value>
+  </data>
+  <data name="Dialog_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Dialog_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Size_Bytes" xml:space="preserve">
+    <value>{0} 字节</value>
+  </data>
+  <data name="Size_Units" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Duration_Days" xml:space="preserve">
+    <value>{0} 天 {1} 小时 {2} 分钟</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} 小时 {1} 分钟 {2} 秒</value>
+  </data>
+  <data name="Dashboard_Title.Text" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="Dashboard_DegradedBar.Title" xml:space="preserve">
+    <value>已禁止更改系统</value>
+  </data>
+  <data name="Dashboard_Refreshing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>正在刷新</value>
+  </data>
+  <data name="Dashboard_Refresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>刷新状态</value>
+  </data>
+  <data name="Dashboard_Refresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>刷新 (F5)</value>
+  </data>
+  <data name="Dashboard_RefreshText.Text" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Dashboard_TrackedInstalls.Text" xml:space="preserve">
+    <value>已跟踪的安装</value>
+  </data>
+  <data name="Dashboard_InQuarantine.Text" xml:space="preserve">
+    <value>隔离区中</value>
+  </data>
+  <data name="Dashboard_ActiveRuns.Text" xml:space="preserve">
+    <value>进行中的卸载任务</value>
+  </data>
+  <data name="Dashboard_Uptime.Text" xml:space="preserve">
+    <value>服务运行时间</value>
+  </data>
+  <data name="Dashboard_ActiveSessions.Text" xml:space="preserve">
+    <value>进行中的跟踪会话</value>
+  </data>
+  <data name="Dashboard_QuickActions.Text" xml:space="preserve">
+    <value>快捷操作</value>
+  </data>
+  <data name="Dashboard_TrackNew.Content" xml:space="preserve">
+    <value>跟踪新安装</value>
+  </data>
+  <data name="Dashboard_TrackNew.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>跟踪新安装</value>
+  </data>
+  <data name="Dashboard_ViewInstalls.Content" xml:space="preserve">
+    <value>查看安装记录</value>
+  </data>
+  <data name="Dashboard_ViewInstalls.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>查看安装记录</value>
+  </data>
+  <data name="Dashboard_UninstallProgram.Content" xml:space="preserve">
+    <value>卸载程序</value>
+  </data>
+  <data name="Dashboard_UninstallProgram.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>卸载程序</value>
+  </data>
+  <data name="Dashboard_OpenQuarantine.Content" xml:space="preserve">
+    <value>隔离区</value>
+  </data>
+  <data name="Dashboard_OpenQuarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>打开隔离区</value>
+  </data>
+  <data name="Dashboard_OpenActivity.Content" xml:space="preserve">
+    <value>活动记录</value>
+  </data>
+  <data name="Dashboard_OpenActivity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>打开活动记录</value>
+  </data>
+  <data name="Dashboard_Checking" xml:space="preserve">
+    <value>正在检查 Unmark 服务…</value>
+  </data>
+  <data name="Dashboard_NotConnectedYet" xml:space="preserve">
+    <value>尚未连接。</value>
+  </data>
+  <data name="Dashboard_ServiceRunning" xml:space="preserve">
+    <value>Unmark 服务正在运行</value>
+  </data>
+  <data name="Dashboard_ConnectedTo" xml:space="preserve">
+    <value>已连接到 {0}</value>
+  </data>
+  <data name="Dashboard_ServiceVersion" xml:space="preserve">
+    <value>服务版本 {0}（协议 {1}）</value>
+  </data>
+  <data name="Dashboard_AccessAdmin" xml:space="preserve">
+    <value>你拥有管理员权限</value>
+  </data>
+  <data name="Dashboard_AccessAuthorized" xml:space="preserve">
+    <value>已授权用户</value>
+  </data>
+  <data name="Dashboard_AccessReadOnly" xml:space="preserve">
+    <value>只读访问（更改系统需要管理员）</value>
+  </data>
+  <data name="Dashboard_DatabaseValid" xml:space="preserve">
+    <value>数据库架构 v{0}，审计链有效</value>
+  </data>
+  <data name="Dashboard_DatabaseBroken" xml:space="preserve">
+    <value>数据库架构 v{0}，审计链已损坏</value>
+  </data>
+  <data name="Dashboard_EtwAvailable" xml:space="preserve">
+    <value>事件跟踪可用</value>
+  </data>
+  <data name="Dashboard_EtwUnavailable" xml:space="preserve">
+    <value>事件跟踪不可用</value>
+  </data>
+  <data name="Dashboard_Degraded" xml:space="preserve">
+    <value>审计密钥不可用，在其恢复之前禁止更改系统。（{0}）</value>
+  </data>
+  <data name="Dashboard_QuarantineItems_One" xml:space="preserve">
+    <value>{0} 项，{1}</value>
+  </data>
+  <data name="Dashboard_QuarantineItems_Other" xml:space="preserve">
+    <value>{0} 项，{1}</value>
+  </data>
+  <data name="Dashboard_AdministratorsOnly" xml:space="preserve">
+    <value>仅限管理员</value>
+  </data>
+  <data name="Dashboard_ServiceUnavailable" xml:space="preserve">
+    <value>Unmark 服务不可用</value>
+  </data>
+  <data name="Dashboard_ServiceUnavailableDetail" xml:space="preserve">
+    <value>Unmark 无法连接到其后台服务。请确认“Unmark”服务已安装并正在运行；此窗口会自动重试。{0}</value>
+  </data>
+  <data name="Installs_Title.Text" xml:space="preserve">
+    <value>安装记录</value>
+  </data>
+  <data name="Installs_Search.PlaceholderText" xml:space="preserve">
+    <value>按名称或发布者搜索</value>
+  </data>
+  <data name="Installs_Search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索安装记录</value>
+  </data>
+  <data name="Installs_StateFilter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>按状态筛选</value>
+  </data>
+  <data name="Installs_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>已跟踪的安装</value>
+  </data>
+  <data name="Installs_Empty.Text" xml:space="preserve">
+    <value>没有匹配的已跟踪安装。</value>
+  </data>
+  <data name="Installs_TrackNew.Content" xml:space="preserve">
+    <value>跟踪新安装</value>
+  </data>
+  <data name="Installs_AllStates" xml:space="preserve">
+    <value>所有状态</value>
+  </data>
+  <data name="Installs_None" xml:space="preserve">
+    <value>没有安装记录</value>
+  </data>
+  <data name="Installs_SessionFallback" xml:space="preserve">
+    <value>会话 {0}</value>
+  </data>
+  <data name="Installs_Counts" xml:space="preserve">
+    <value>文件 {0} 个，文件夹 {1} 个，注册表 {2} 项，系统 {3} 项</value>
+  </data>
+  <data name="Installs_RowAutomation" xml:space="preserve">
+    <value>{0}，{1}，开始于 {2}</value>
+  </data>
+  <data name="Details_DefaultTitle" xml:space="preserve">
+    <value>安装详细信息</value>
+  </data>
+  <data name="Details_StateLabel" xml:space="preserve">
+    <value>状态：</value>
+  </data>
+  <data name="Details_Started" xml:space="preserve">
+    <value>开始于 {0}</value>
+  </data>
+  <data name="Details_StartedFinished" xml:space="preserve">
+    <value>开始于 {0}，完成于 {1}</value>
+  </data>
+  <data name="Details_Stats" xml:space="preserve">
+    <value>文件 {0} 个，文件夹 {1} 个，注册表项 {2} 个，注册表值 {3} 个，系统对象 {4} 个，进程 {5} 个（已排除 {6} 个）</value>
+  </data>
+  <data name="Details_EtwLost" xml:space="preserve">
+    <value>事件跟踪丢失了 {0} 个事件 / {1} 个缓冲区，因此此记录可能不完整。</value>
+  </data>
+  <data name="Details_TabFiles" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Details_TabRegistry" xml:space="preserve">
+    <value>注册表</value>
+  </data>
+  <data name="Details_TabSystem" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="Details_TabProcesses" xml:space="preserve">
+    <value>进程</value>
+  </data>
+  <data name="Details_Uninstall.Content" xml:space="preserve">
+    <value>卸载…</value>
+  </data>
+  <data name="Details_Uninstall.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>卸载此安装</value>
+  </data>
+  <data name="Details_Activity.Content" xml:space="preserve">
+    <value>活动记录</value>
+  </data>
+  <data name="Details_Activity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>查看此安装的活动记录</value>
+  </data>
+  <data name="Details_Quarantine.Content" xml:space="preserve">
+    <value>隔离区</value>
+  </data>
+  <data name="Details_Quarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>查看此安装的隔离项</value>
+  </data>
+  <data name="Details_WarningBar.Title" xml:space="preserve">
+    <value>记录可能不完整</value>
+  </data>
+  <data name="Details_ShowExcluded.Header" xml:space="preserve">
+    <value>显示已排除的项</value>
+  </data>
+  <data name="Details_ShowExcluded.OnContent" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Details_ShowExcluded.OffContent" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="Details_ShowExcluded.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>包括已排除的安装痕迹</value>
+  </data>
+  <data name="Details_ExcludedHelp.Text" xml:space="preserve">
+    <value>已排除的项是 Unmark 判定不属于此安装的干扰项，以浅色显示。低置信度的项带有红色标记。</value>
+  </data>
+  <data name="Details_Tabs.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>安装痕迹</value>
+  </data>
+  <data name="Artifact_ConfidenceAutomation" xml:space="preserve">
+    <value>置信度：{0}。</value>
+  </data>
+  <data name="Artifact_ExcludedAutomation" xml:space="preserve">
+    <value>已排除：{0}</value>
+  </data>
+  <data name="Artifact_Pid" xml:space="preserve">
+    <value>PID {0}</value>
+  </data>
+  <data name="Artifact_Directory" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Artifact_RenamedFrom" xml:space="preserve">
+    <value>由 {0} 重命名而来</value>
+  </data>
+  <data name="Artifact_ReparsePoint" xml:space="preserve">
+    <value>重分析点</value>
+  </data>
+  <data name="Artifact_Quarantined" xml:space="preserve">
+    <value>已隔离</value>
+  </data>
+  <data name="Artifact_OriginModified" xml:space="preserve">
+    <value>原始内容已修改（不会自动还原）</value>
+  </data>
+  <data name="Artifact_RegBefore" xml:space="preserve">
+    <value>之前：{0} {1}</value>
+  </data>
+  <data name="Artifact_RegAfter" xml:space="preserve">
+    <value>之后：{0} {1}</value>
+  </data>
+  <data name="Artifact_RegView" xml:space="preserve">
+    <value>{0} 位视图</value>
+  </data>
+  <data name="Artifact_RegDefaultValue" xml:space="preserve">
+    <value>(默认)</value>
+  </data>
+  <data name="Artifact_Process" xml:space="preserve">
+    <value>{0}  (PID {1})</value>
+  </data>
+  <data name="Artifact_ProcessWithParent" xml:space="preserve">
+    <value>{0}  (PID {1}，父进程 {2})</value>
+  </data>
+  <data name="Artifact_ProcessStarted" xml:space="preserve">
+    <value>开始于 {0}</value>
+  </data>
+  <data name="Artifact_ProcessEnded" xml:space="preserve">
+    <value>结束于 {0}</value>
+  </data>
+  <data name="Artifact_ProcessExitCode" xml:space="preserve">
+    <value>退出代码 {0}</value>
+  </data>
+  <data name="Artifact_NothingRecorded" xml:space="preserve">
+    <value>没有记录</value>
+  </data>
+  <data name="Track_Title.Text" xml:space="preserve">
+    <value>跟踪新安装</value>
+  </data>
+  <data name="Track_Intro.Text" xml:space="preserve">
+    <value>Unmark 会记录安装程序对文件、注册表和系统所做的每项更改，以便日后将其彻底删除。选择安装程序，开始跟踪，完成安装，然后按“完成跟踪”。</value>
+  </data>
+  <data name="Track_NoticeBar.Title" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Track_EtwBar.Title" xml:space="preserve">
+    <value>事件跟踪已关闭</value>
+  </data>
+  <data name="Track_EtwBar.Message" xml:space="preserve">
+    <value>Windows 事件跟踪 (ETW) 未启用，只能通过比较快照来发现文件和注册表更改，结果可能不完整或缺少来源归属。</value>
+  </data>
+  <data name="Track_InstallerFinishedBar.Title" xml:space="preserve">
+    <value>安装程序已结束</value>
+  </data>
+  <data name="Track_InstallerFinishedBar.Message" xml:space="preserve">
+    <value>安装程序已结束。请按“完成跟踪”。</value>
+  </data>
+  <data name="Track_InstallerPath.Header" xml:space="preserve">
+    <value>安装程序</value>
+  </data>
+  <data name="Track_InstallerPath.PlaceholderText" xml:space="preserve">
+    <value>选择安装程序（.exe 或 .msi）</value>
+  </data>
+  <data name="Track_InstallerPath.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>安装程序路径</value>
+  </data>
+  <data name="Track_Browse.Content" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="Track_Browse.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>浏览安装程序</value>
+  </data>
+  <data name="Track_DisplayName.Header" xml:space="preserve">
+    <value>显示名称</value>
+  </data>
+  <data name="Track_DisplayName.PlaceholderText" xml:space="preserve">
+    <value>此安装在列表中显示的名称</value>
+  </data>
+  <data name="Track_DisplayName.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>显示名称</value>
+  </data>
+  <data name="Track_Publisher.Header" xml:space="preserve">
+    <value>发布者（可选提示）</value>
+  </data>
+  <data name="Track_Publisher.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>发布者提示</value>
+  </data>
+  <data name="Track_ProductName.Header" xml:space="preserve">
+    <value>产品名称（可选提示）</value>
+  </data>
+  <data name="Track_ProductName.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>产品名称提示</value>
+  </data>
+  <data name="Track_InstallLocation.Header" xml:space="preserve">
+    <value>预期安装位置（可选提示）</value>
+  </data>
+  <data name="Track_InstallLocation.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>安装位置提示</value>
+  </data>
+  <data name="Track_RunAsAdmin.Content" xml:space="preserve">
+    <value>以管理员身份运行安装程序</value>
+  </data>
+  <data name="Track_RunAsAdminHelp.Text" xml:space="preserve">
+    <value>只有安装程序会以管理员权限启动（Windows 会先征求你的同意）。Unmark 本身始终不以管理员权限运行。</value>
+  </data>
+  <data name="Track_Start.Content" xml:space="preserve">
+    <value>开始跟踪并启动安装程序</value>
+  </data>
+  <data name="Track_Running.Text" xml:space="preserve">
+    <value>正在跟踪</value>
+  </data>
+  <data name="Track_RunningHelp.Text" xml:space="preserve">
+    <value>请完成安装。安装程序结束后（并关闭由它启动的所有程序），按“完成跟踪”。</value>
+  </data>
+  <data name="Track_Finish.Content" xml:space="preserve">
+    <value>完成跟踪</value>
+  </data>
+  <data name="Track_Cancel.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Track_Cancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>取消跟踪</value>
+  </data>
+  <data name="Track_Finishing.Text" xml:space="preserve">
+    <value>正在完成：正在读取更改，这可能需要一分钟…</value>
+  </data>
+  <data name="Track_Progress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>跟踪进度</value>
+  </data>
+  <data name="Track_FinishingProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>完成进度</value>
+  </data>
+  <data name="Track_DoneBar.Title" xml:space="preserve">
+    <value>跟踪已完成</value>
+  </data>
+  <data name="Track_ViewDetails.Content" xml:space="preserve">
+    <value>查看详细信息</value>
+  </data>
+  <data name="Track_ViewDetails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>查看安装详细信息</value>
+  </data>
+  <data name="Track_Another.Content" xml:space="preserve">
+    <value>跟踪其他安装</value>
+  </data>
+  <data name="Track_Another.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>跟踪其他安装</value>
+  </data>
+  <data name="Track_LogHeader.Text" xml:space="preserve">
+    <value>日志</value>
+  </data>
+  <data name="Track_Log.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>跟踪日志</value>
+  </data>
+  <data name="Track_LogResumed" xml:space="preserve">
+    <value>已恢复跟踪会话 {0}（{1}）。</value>
+  </data>
+  <data name="Track_PhaseTracking" xml:space="preserve">
+    <value>正在跟踪</value>
+  </data>
+  <data name="Track_InstallerNotFound" xml:space="preserve">
+    <value>找不到安装程序</value>
+  </data>
+  <data name="Track_InstallerNotFoundMessage" xml:space="preserve">
+    <value>“{0}”不存在。</value>
+  </data>
+  <data name="Track_LogAdopted" xml:space="preserve">
+    <value>tracking.begin 超时，但服务已启动会话 {0}；将继续使用该会话。</value>
+  </data>
+  <data name="Track_LogBaseline" xml:space="preserve">
+    <value>已捕获基线；会话 {0} 已开始。</value>
+  </data>
+  <data name="Track_PhaseStartingInstaller" xml:space="preserve">
+    <value>正在启动安装程序</value>
+  </data>
+  <data name="Track_LogLaunched" xml:space="preserve">
+    <value>安装程序已启动。</value>
+  </data>
+  <data name="Track_LogLaunchedPid" xml:space="preserve">
+    <value>安装程序已启动 (PID {0})。</value>
+  </data>
+  <data name="Track_InstallerDidNotStart" xml:space="preserve">
+    <value>安装程序未启动</value>
+  </data>
+  <data name="Track_UacDeclined" xml:space="preserve">
+    <value>管理员权限请求被拒绝。已取消跟踪。</value>
+  </data>
+  <data name="Track_StartFailed" xml:space="preserve">
+    <value>{0} 已取消跟踪。</value>
+  </data>
+  <data name="Track_LogAttached" xml:space="preserve">
+    <value>安装程序进程已加入跟踪。</value>
+  </data>
+  <data name="Track_LogNotAttached" xml:space="preserve">
+    <value>服务未附加该进程；安装程序运行时将自动附加。</value>
+  </data>
+  <data name="Track_AttachFailed" xml:space="preserve">
+    <value>无法附加到安装程序进程（{0}）。当具有该安装程序路径的进程启动时，服务也会自动附加，因此跟踪应仍可正常进行。</value>
+  </data>
+  <data name="Track_LogAttachFailed" xml:space="preserve">
+    <value>附加失败（警告）：{0}</value>
+  </data>
+  <data name="Track_NoPid" xml:space="preserve">
+    <value>无法获取安装程序的进程 ID。安装程序启动时，服务会自动附加。</value>
+  </data>
+  <data name="Track_PhaseRunInstaller" xml:space="preserve">
+    <value>正在跟踪。请运行安装程序直至完成，然后按“完成跟踪”。</value>
+  </data>
+  <data name="Track_PhaseFinishing" xml:space="preserve">
+    <value>正在完成</value>
+  </data>
+  <data name="Track_Finished" xml:space="preserve">
+    <value>跟踪已完成。</value>
+  </data>
+  <data name="Track_Result" xml:space="preserve">
+    <value>已记录 {0} 个文件、{1} 个文件夹、{2} 个注册表条目和 {3} 项系统更改（{4} 项作为干扰项排除）。</value>
+  </data>
+  <data name="Track_CancelTitle" xml:space="preserve">
+    <value>取消跟踪？</value>
+  </data>
+  <data name="Track_CancelMessage" xml:space="preserve">
+    <value>将放弃此跟踪会话。安装程序已做的更改仍会保留在你的电脑上。</value>
+  </data>
+  <data name="Track_CancelPrimary" xml:space="preserve">
+    <value>取消跟踪</value>
+  </data>
+  <data name="Track_InstallerFinished" xml:space="preserve">
+    <value>安装程序已结束。请按“完成跟踪”。</value>
+  </data>
+  <data name="Track_ProcessCount_One" xml:space="preserve">
+    <value>已跟踪 {0} 个进程</value>
+  </data>
+  <data name="Track_ProcessCount_Other" xml:space="preserve">
+    <value>已跟踪 {0} 个进程</value>
+  </data>
+  <data name="Track_EventsLost" xml:space="preserve">
+    <value>丢失 {0} 个事件</value>
+  </data>
+  <data name="Uninstall_Title.Text" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="Uninstall_Start.Content" xml:space="preserve">
+    <value>开始卸载</value>
+  </data>
+  <data name="Uninstall_Back.Content" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Uninstall_Back.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>返回安装列表</value>
+  </data>
+  <data name="Uninstall_ReviewHelp.Text" xml:space="preserve">
+    <value>请检查将要删除的内容。预先勾选的项可以取消勾选。需要确认的项默认未勾选：请逐一勾选你确实要删除的项。</value>
+  </data>
+  <data name="Uninstall_PlanList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>卸载计划项</value>
+  </data>
+  <data name="Uninstall_PickHelp.Text" xml:space="preserve">
+    <value>选择要删除的已跟踪安装。在你检查卸载计划之前，不会进行任何更改。</value>
+  </data>
+  <data name="Uninstall_Candidates.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>可卸载的安装</value>
+  </data>
+  <data name="Uninstall_RunOfficial.Content" xml:space="preserve">
+    <value>先运行官方卸载程序</value>
+  </data>
+  <data name="Uninstall_PreferQuiet.Content" xml:space="preserve">
+    <value>优先静默卸载</value>
+  </data>
+  <data name="Uninstall_ScanLeftovers.Content" xml:space="preserve">
+    <value>完成后扫描残留项</value>
+  </data>
+  <data name="Uninstall_CreatePlan.Content" xml:space="preserve">
+    <value>创建卸载计划</value>
+  </data>
+  <data name="Uninstall_CreatePlan.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>创建卸载计划</value>
+  </data>
+  <data name="Uninstall_Refresh.Content" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Uninstall_Refresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>刷新列表</value>
+  </data>
+  <data name="Uninstall_Running.Text" xml:space="preserve">
+    <value>正在卸载…</value>
+  </data>
+  <data name="Uninstall_Progress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>卸载进度</value>
+  </data>
+  <data name="Uninstall_CancelRun.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Uninstall_CancelRun.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>取消卸载</value>
+  </data>
+  <data name="Uninstall_Result.Text" xml:space="preserve">
+    <value>卸载结果</value>
+  </data>
+  <data name="Uninstall_RunErrorBar.Title" xml:space="preserve">
+    <value>卸载报告了错误</value>
+  </data>
+  <data name="Uninstall_RebootBar.Title" xml:space="preserve">
+    <value>需要重启电脑</value>
+  </data>
+  <data name="Uninstall_RebootBar.Message" xml:space="preserve">
+    <value>部分文件被占用，已计划在 Windows 重启时删除。请重启电脑以完成清理。</value>
+  </data>
+  <data name="Uninstall_ReviewLeftovers.Content" xml:space="preserve">
+    <value>检查残留项</value>
+  </data>
+  <data name="Uninstall_ReviewLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>检查残留项</value>
+  </data>
+  <data name="Uninstall_FinishSummary.Content" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Uninstall_FinishSummary.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>完成，不删除残留项</value>
+  </data>
+  <data name="Uninstall_ViewRunQuarantine.Content" xml:space="preserve">
+    <value>查看隔离区</value>
+  </data>
+  <data name="Uninstall_ViewRunQuarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>打开此卸载任务的隔离项</value>
+  </data>
+  <data name="Uninstall_LeftoversHeader.Text" xml:space="preserve">
+    <value>可能的残留项</value>
+  </data>
+  <data name="Uninstall_RemoveLeftovers.Content" xml:space="preserve">
+    <value>删除所选项</value>
+  </data>
+  <data name="Uninstall_RemoveLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>删除所选残留项</value>
+  </data>
+  <data name="Uninstall_ClearSelection.Content" xml:space="preserve">
+    <value>清除选择</value>
+  </data>
+  <data name="Uninstall_FinishLeftovers.Content" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Uninstall_FinishLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>完成，不删除</value>
+  </data>
+  <data name="Uninstall_DoneBar.Title" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Uninstall_ViewQuarantine.Content" xml:space="preserve">
+    <value>查看隔离区</value>
+  </data>
+  <data name="Uninstall_ViewQuarantine.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>打开隔离区</value>
+  </data>
+  <data name="Uninstall_Another.Content" xml:space="preserve">
+    <value>卸载其他程序</value>
+  </data>
+  <data name="Uninstall_Another.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>卸载其他程序</value>
+  </data>
+  <data name="Uninstall_InstallFallback" xml:space="preserve">
+    <value>安装 #{0}</value>
+  </data>
+  <data name="Uninstall_CandidateAutomation" xml:space="preserve">
+    <value>{0}，{1}</value>
+  </data>
+  <data name="Uninstall_Resuming" xml:space="preserve">
+    <value>正在恢复进行中的卸载…</value>
+  </data>
+  <data name="Uninstall_Starting" xml:space="preserve">
+    <value>正在启动…</value>
+  </data>
+  <data name="Uninstall_CancelTitle" xml:space="preserve">
+    <value>取消卸载？</value>
+  </data>
+  <data name="Uninstall_CancelMessage" xml:space="preserve">
+    <value>卸载将在当前项完成后停止。已删除的内容仍可从隔离区还原。</value>
+  </data>
+  <data name="Uninstall_CancelPrimary" xml:space="preserve">
+    <value>取消卸载</value>
+  </data>
+  <data name="Uninstall_ProgressStatus" xml:space="preserve">
+    <value>阶段 {0}：第 {1}/{2} 项</value>
+  </data>
+  <data name="Uninstall_ProgressEvent" xml:space="preserve">
+    <value>阶段 {0}：{1}（{2}/{3}）</value>
+  </data>
+  <data name="Uninstall_Working" xml:space="preserve">
+    <value>正在处理</value>
+  </data>
+  <data name="Uninstall_ItemFallback" xml:space="preserve">
+    <value>项 {0}</value>
+  </data>
+  <data name="Uninstall_Summary" xml:space="preserve">
+    <value>{0}。成功 {1} 项，失败 {2} 项，跳过 {3} 项，{4} 项等待重启电脑。</value>
+  </data>
+  <data name="Uninstall_LeftoverScanReported" xml:space="preserve">
+    <value>残留项扫描报告：{0}</value>
+  </data>
+  <data name="Uninstall_Finished" xml:space="preserve">
+    <value>卸载已完成。</value>
+  </data>
+  <data name="Plan_Restorable" xml:space="preserve">
+    <value>可从隔离区还原</value>
+  </data>
+  <data name="Plan_NeedsConfirmation" xml:space="preserve">
+    <value>需要你确认</value>
+  </data>
+  <data name="Plan_Informational" xml:space="preserve">
+    <value>仅供参考：不会处理</value>
+  </data>
+  <data name="Plan_InformationalAutomation" xml:space="preserve">
+    <value>仅供参考，不会处理。</value>
+  </data>
+  <data name="Plan_NeedsConfirmationAutomation" xml:space="preserve">
+    <value>需要确认。</value>
+  </data>
+  <data name="Plan_Stage1" xml:space="preserve">
+    <value>阶段 1：官方卸载程序</value>
+  </data>
+  <data name="Plan_Stage2" xml:space="preserve">
+    <value>阶段 2：停止服务和进程</value>
+  </data>
+  <data name="Plan_Stage3" xml:space="preserve">
+    <value>阶段 3：删除文件、注册表和系统更改</value>
+  </data>
+  <data name="Plan_Stage4" xml:space="preserve">
+    <value>阶段 4：被占用的项和重启后清理</value>
+  </data>
+  <data name="Plan_Stage5" xml:space="preserve">
+    <value>阶段 5：残留项扫描</value>
+  </data>
+  <data name="Plan_StageN" xml:space="preserve">
+    <value>阶段 {0}</value>
+  </data>
+  <data name="Plan_ItemCount_One" xml:space="preserve">
+    <value>{0} 项</value>
+  </data>
+  <data name="Plan_ItemCount_Other" xml:space="preserve">
+    <value>{0} 项</value>
+  </data>
+  <data name="Plan_Summary" xml:space="preserve">
+    <value>已选择 {1} 项中的 {0} 项。</value>
+  </data>
+  <data name="Plan_SummaryConfirm_One" xml:space="preserve">
+    <value>{0} 项需要你明确确认（勾选后才会处理）。</value>
+  </data>
+  <data name="Plan_SummaryConfirm_Other" xml:space="preserve">
+    <value>{0} 项需要你明确确认（勾选后才会处理）。</value>
+  </data>
+  <data name="Plan_SummaryInformational_One" xml:space="preserve">
+    <value>{0} 个仅供参考的项不会被处理。</value>
+  </data>
+  <data name="Plan_SummaryInformational_Other" xml:space="preserve">
+    <value>{0} 个仅供参考的项不会被处理。</value>
+  </data>
+  <data name="Plan_SummaryQuarantine" xml:space="preserve">
+    <value>约 {0} 将保存在隔离区中。</value>
+  </data>
+  <data name="Execute_ItemCount_One" xml:space="preserve">
+    <value>将处理 {0} 项。</value>
+  </data>
+  <data name="Execute_ItemCount_Other" xml:space="preserve">
+    <value>将处理 {0} 项。</value>
+  </data>
+  <data name="Execute_AllRestorable" xml:space="preserve">
+    <value>删除的文件和注册表条目会保存在隔离区中，以便还原。</value>
+  </data>
+  <data name="Execute_SomeRestorable" xml:space="preserve">
+    <value>其中 {0} 项会保存在隔离区中，可以还原。{1} 项无法从隔离区还原：</value>
+  </data>
+  <data name="Execute_VendorUninstaller" xml:space="preserve">
+    <value>官方卸载程序</value>
+  </data>
+  <data name="Execute_Title" xml:space="preserve">
+    <value>开始卸载？</value>
+  </data>
+  <data name="Execute_Primary" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="Leftover_Confidence" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Leftover_LastWritten" xml:space="preserve">
+    <value>最后写入于 {0}</value>
+  </data>
+  <data name="Leftover_Automation" xml:space="preserve">
+    <value>{0}。置信度：{1}。</value>
+  </data>
+  <data name="Leftover_NoneFound" xml:space="preserve">
+    <value>未发现可能的残留项。</value>
+  </data>
+  <data name="Leftover_NothingSelected" xml:space="preserve">
+    <value>默认不选择任何项。请只勾选你确定属于已删除程序的项。</value>
+  </data>
+  <data name="Leftover_RemoveTitle" xml:space="preserve">
+    <value>删除所选残留项？</value>
+  </data>
+  <data name="Leftover_RemoveMessage_One" xml:space="preserve">
+    <value>{0} 项将移至隔离区并删除。你可以在“隔离区”页面还原。</value>
+  </data>
+  <data name="Leftover_RemoveMessage_Other" xml:space="preserve">
+    <value>{0} 项将移至隔离区并删除。你可以在“隔离区”页面还原。</value>
+  </data>
+  <data name="Leftover_RemovePrimary" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Leftover_FindingFallback" xml:space="preserve">
+    <value>发现项 {0}</value>
+  </data>
+  <data name="Leftover_DoneText" xml:space="preserve">
+    <value>已删除 {1} 个残留项中的 {0} 个。</value>
+  </data>
+  <data name="Leftover_SelectedCount" xml:space="preserve">
+    <value>已选择 {0} 项</value>
+  </data>
+  <data name="Signal_ProductCode" xml:space="preserve">
+    <value>包含产品代码或已注册的 CLSID</value>
+  </data>
+  <data name="Signal_NameMatchesProduct" xml:space="preserve">
+    <value>名称与产品匹配</value>
+  </data>
+  <data name="Signal_NameContainsProductWord" xml:space="preserve">
+    <value>名称包含产品名中的词</value>
+  </data>
+  <data name="Signal_NameMatchesPublisher" xml:space="preserve">
+    <value>名称与发布者匹配</value>
+  </data>
+  <data name="Signal_InsidePublisherFolder" xml:space="preserve">
+    <value>位于发布者的文件夹中</value>
+  </data>
+  <data name="Signal_ModifiedAfterInstall" xml:space="preserve">
+    <value>安装后被修改过</value>
+  </data>
+  <data name="Signal_ModifiedBeforeInstall" xml:space="preserve">
+    <value>最后修改时间早于安装</value>
+  </data>
+  <data name="Quarantine_Title.Text" xml:space="preserve">
+    <value>隔离区</value>
+  </data>
+  <data name="Quarantine_StateFilter.Header" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Quarantine_StateFilter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>按状态筛选</value>
+  </data>
+  <data name="Quarantine_RestoreSelected.Content" xml:space="preserve">
+    <value>还原所选项</value>
+  </data>
+  <data name="Quarantine_RestoreSelected.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>还原所选项</value>
+  </data>
+  <data name="Quarantine_RestoreRun.Content" xml:space="preserve">
+    <value>还原整个卸载任务</value>
+  </data>
+  <data name="Quarantine_RestoreRun.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>还原当前筛选的卸载任务删除的全部内容</value>
+  </data>
+  <data name="Quarantine_Overwrite.Content" xml:space="preserve">
+    <value>覆盖现有项</value>
+  </data>
+  <data name="Quarantine_Overwrite.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>还原时覆盖现有文件</value>
+  </data>
+  <data name="Quarantine_PurgeExpired.Content" xml:space="preserve">
+    <value>彻底删除过期项…</value>
+  </data>
+  <data name="Quarantine_PurgeExpired.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>彻底删除过期项</value>
+  </data>
+  <data name="Quarantine_ResultBar.Title" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="Quarantine_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>已隔离的项</value>
+  </data>
+  <data name="Quarantine_EmptyFilter.Text" xml:space="preserve">
+    <value>隔离区中没有符合这些筛选条件的项。</value>
+  </data>
+  <data name="Quarantine_AnyState" xml:space="preserve">
+    <value>任意状态</value>
+  </data>
+  <data name="Quarantine_RowAutomation" xml:space="preserve">
+    <value>{0}。{1}，{2}，{3}，过期时间 {4}</value>
+  </data>
+  <data name="Quarantine_EnterInstall" xml:space="preserve">
+    <value>输入安装编号以列出其隔离项</value>
+  </data>
+  <data name="Quarantine_AdminOnly" xml:space="preserve">
+    <value>只有管理员才能列出整个隔离区。请在筛选器中输入安装编号，然后按“应用”。</value>
+  </data>
+  <data name="Quarantine_TotalBytes" xml:space="preserve">
+    <value>当前筛选范围内共 {0}</value>
+  </data>
+  <data name="Quarantine_Empty" xml:space="preserve">
+    <value>隔离区为空</value>
+  </data>
+  <data name="Quarantine_RestoreConfirm_One" xml:space="preserve">
+    <value>将 {0} 项还原到原始位置？</value>
+  </data>
+  <data name="Quarantine_RestoreConfirm_Other" xml:space="preserve">
+    <value>将 {0} 项还原到原始位置？</value>
+  </data>
+  <data name="Quarantine_RestoreOverwrite" xml:space="preserve">
+    <value>这些位置上的现有文件或注册表项将被覆盖！</value>
+  </data>
+  <data name="Quarantine_RestoreSkipOccupied" xml:space="preserve">
+    <value>原始位置已被占用的项将被跳过。</value>
+  </data>
+  <data name="Quarantine_RestoreTitle" xml:space="preserve">
+    <value>从隔离区还原</value>
+  </data>
+  <data name="Quarantine_RestorePrimary" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="Quarantine_ChooseRun" xml:space="preserve">
+    <value>选择卸载任务</value>
+  </data>
+  <data name="Quarantine_ChooseRunMessage" xml:space="preserve">
+    <value>请先在“任务编号”筛选器中输入卸载任务编号，以还原该任务删除的所有内容。</value>
+  </data>
+  <data name="Quarantine_RestoreRunTitle" xml:space="preserve">
+    <value>还原整个卸载任务</value>
+  </data>
+  <data name="Quarantine_RestoreRunMessage" xml:space="preserve">
+    <value>将按相反顺序还原卸载任务 #{0} 删除的所有内容，尽可能撤销此次卸载。</value>
+  </data>
+  <data name="Quarantine_RestoreRunPrimary" xml:space="preserve">
+    <value>还原卸载任务</value>
+  </data>
+  <data name="Quarantine_RestoreResult" xml:space="preserve">
+    <value>已还原 {0} 项，失败 {1} 项，跳过 {2} 项。</value>
+  </data>
+  <data name="Quarantine_RestoreFailedEntry" xml:space="preserve">
+    <value>条目 {0}：{1}</value>
+  </data>
+  <data name="Quarantine_PurgeTitle" xml:space="preserve">
+    <value>彻底删除过期项？</value>
+  </data>
+  <data name="Quarantine_PurgeMessage" xml:space="preserve">
+    <value>过期的隔离项将被永久删除，且无法再还原。</value>
+  </data>
+  <data name="Quarantine_PurgePrimary" xml:space="preserve">
+    <value>彻底删除过期项</value>
+  </data>
+  <data name="Quarantine_PurgeResult_One" xml:space="preserve">
+    <value>已彻底删除 {0} 项，释放了 {1}。</value>
+  </data>
+  <data name="Quarantine_PurgeResult_Other" xml:space="preserve">
+    <value>已彻底删除 {0} 项，释放了 {1}。</value>
+  </data>
+  <data name="Activity_Title.Text" xml:space="preserve">
+    <value>活动记录</value>
+  </data>
+  <data name="Activity_VerifyChain.Header" xml:space="preserve">
+    <value>验证审计链</value>
+  </data>
+  <data name="Activity_VerifyChain.OnContent" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="Activity_VerifyChain.OffContent" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="Activity_VerifyChain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>验证审计链</value>
+  </data>
+  <data name="Activity_ChainBar.Title" xml:space="preserve">
+    <value>审计链</value>
+  </data>
+  <data name="Activity_List.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>审计日志</value>
+  </data>
+  <data name="Activity_Empty.Text" xml:space="preserve">
+    <value>没有符合这些筛选条件的活动记录。</value>
+  </data>
+  <data name="Activity_RowAutomation" xml:space="preserve">
+    <value>{0}。{1}。{2}。{3}。</value>
+  </data>
+  <data name="Activity_EnterInstall" xml:space="preserve">
+    <value>输入安装编号以查看其活动记录</value>
+  </data>
+  <data name="Activity_AdminOnly" xml:space="preserve">
+    <value>只有管理员才能列出所有安装的活动记录。请在筛选器中输入安装编号，然后按“应用”。</value>
+  </data>
+  <data name="Activity_None" xml:space="preserve">
+    <value>没有活动记录</value>
+  </data>
+  <data name="Activity_ChainValid" xml:space="preserve">
+    <value>审计链已验证：没有条目被篡改或删除。</value>
+  </data>
+  <data name="Activity_ChainBroken" xml:space="preserve">
+    <value>审计链已损坏：有条目被篡改或删除。此日志不可信。</value>
+  </data>
+  <data name="Activity_ChainReason" xml:space="preserve">
+    <value>原因：{0}</value>
+  </data>
+  <data name="Activity_ChainUnknown" xml:space="preserve">
+    <value>服务未报告审计链验证结果。</value>
+  </data>
+  <data name="Settings_Title.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Settings_LanguageHeader.Text" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings_Language.Header" xml:space="preserve">
+    <value>应用语言</value>
+  </data>
+  <data name="Settings_Language.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>应用语言</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>系统默认</value>
+  </data>
+  <data name="Settings_RestartBar.Title" xml:space="preserve">
+    <value>重新启动后生效</value>
+  </data>
+  <data name="Settings_RestartBar.Message" xml:space="preserve">
+    <value>重新启动 Unmark 后将使用新语言。</value>
+  </data>
+  <data name="Settings_RestartNow.Content" xml:space="preserve">
+    <value>立即重新启动</value>
+  </data>
+  <data name="Settings_UpdatesHeader.Text" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Settings_PolicyBar.Title" xml:space="preserve">
+    <value>管理员已禁用更新检查</value>
+  </data>
+  <data name="Settings_CurrentVersion.Text" xml:space="preserve">
+    <value>当前版本</value>
+  </data>
+  <data name="Settings_LastChecked.Text" xml:space="preserve">
+    <value>上次检查时间</value>
+  </data>
+  <data name="Settings_AutoCheck.Header" xml:space="preserve">
+    <value>自动检查更新</value>
+  </data>
+  <data name="Settings_AutoCheck.OnContent" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="Settings_AutoCheck.OffContent" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="Settings_UpdateAndRestart.Content" xml:space="preserve">
+    <value>更新并重启</value>
+  </data>
+  <data name="Settings_RestartIntoInstalled.Content" xml:space="preserve">
+    <value>重启到已安装的版本</value>
+  </data>
+  <data name="Settings_ReleaseNotes.Content" xml:space="preserve">
+    <value>更新说明</value>
+  </data>
+  <data name="Settings_Checking.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>正在检查更新</value>
+  </data>
+  <data name="Settings_DownloadFromGitHub.Content" xml:space="preserve">
+    <value>从 GitHub 下载</value>
+  </data>
+  <data name="Settings_InstallingBar.Title" xml:space="preserve">
+    <value>正在安装更新…</value>
+  </data>
+  <data name="Settings_InstallingBar.Message" xml:space="preserve">
+    <value>请按管理员权限提示操作。更新安装完成后，Unmark 将重新打开。</value>
+  </data>
+  <data name="Settings_ConnectionHeader.Text" xml:space="preserve">
+    <value>服务连接</value>
+  </data>
+  <data name="Settings_Status.Text" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Settings_Pipe.Text" xml:space="preserve">
+    <value>管道</value>
+  </data>
+  <data name="Settings_Protocol.Text" xml:space="preserve">
+    <value>协议版本</value>
+  </data>
+  <data name="Settings_ServiceVersion.Text" xml:space="preserve">
+    <value>服务版本</value>
+  </data>
+  <data name="Settings_ServiceClock.Text" xml:space="preserve">
+    <value>服务时钟</value>
+  </data>
+  <data name="Settings_Access.Text" xml:space="preserve">
+    <value>你的访问权限</value>
+  </data>
+  <data name="Settings_LastError.Text" xml:space="preserve">
+    <value>上次连接错误</value>
+  </data>
+  <data name="Settings_Reconnect.Content" xml:space="preserve">
+    <value>立即重新连接</value>
+  </data>
+  <data name="Settings_Reconnect.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>重新连接到服务</value>
+  </data>
+  <data name="Settings_Connecting.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>正在连接</value>
+  </data>
+  <data name="Settings_AboutHeader.Text" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Settings_AccessAdmin" xml:space="preserve">
+    <value>管理员</value>
+  </data>
+  <data name="Settings_AccessAuthorized" xml:space="preserve">
+    <value>已授权</value>
+  </data>
+  <data name="Settings_AccessStandard" xml:space="preserve">
+    <value>标准用户（只读）</value>
+  </data>
+  <data name="Settings_NotConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="About_Logo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Unmark 徽标</value>
+  </data>
+  <data name="About_Tagline.Text" xml:space="preserve">
+    <value>安装跟踪与彻底卸载工具</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>{0}，运行于 {1} ({2})</value>
+  </data>
+  <data name="About_Security.Text" xml:space="preserve">
+    <value>此窗口不以管理员权限运行。所有系统更改都由 Unmark 服务执行，该服务会验证请求者的身份；Unmark 在向服务发送任何内容之前，也会验证服务的身份。主题跟随 Windows 设置。</value>
+  </data>
+  <data name="Update_DisabledByPolicy" xml:space="preserve">
+    <value>管理员已禁用更新检查。</value>
+  </data>
+  <data name="Update_Status_Checking" xml:space="preserve">
+    <value>正在检查更新…</value>
+  </data>
+  <data name="Update_Status_UpToDate" xml:space="preserve">
+    <value>Unmark 已是最新版本。</value>
+  </data>
+  <data name="Update_Status_NoReleases" xml:space="preserve">
+    <value>Unmark 已是最新版本（尚未发布任何版本）。</value>
+  </data>
+  <data name="Update_Status_Available" xml:space="preserve">
+    <value>Unmark {0} 现已发布。</value>
+  </data>
+  <data name="Update_Status_AvailableSkipped" xml:space="preserve">
+    <value>Unmark {0} 现已发布（你已选择跳过此版本）。</value>
+  </data>
+  <data name="Update_Status_InstalledNewer" xml:space="preserve">
+    <value>已安装较新版本的 Unmark（{0}），但此窗口运行的是 {1}。请重启到已安装的版本。</value>
+  </data>
+  <data name="Update_Status_Failed" xml:space="preserve">
+    <value>无法检查更新：{0}</value>
+  </data>
+  <data name="Update_NeverChecked" xml:space="preserve">
+    <value>从未检查</value>
+  </data>
+  <data name="Update_NotInstalledWithSetup" xml:space="preserve">
+    <value>此 Unmark 副本不是通过 unmark-setup 安装的；请从 GitHub 下载新版本。</value>
+  </data>
+  <data name="Update_Installing_Title" xml:space="preserve">
+    <value>正在安装更新…</value>
+  </data>
+  <data name="Update_Installing_Message" xml:space="preserve">
+    <value>请按管理员权限提示操作。更新期间 Unmark 服务将重新启动，完成后 Unmark 将重新打开。</value>
+  </data>
+  <data name="Update_Banner_Title" xml:space="preserve">
+    <value>Unmark {0} 现已发布</value>
+  </data>
+  <data name="Update_Banner_Released" xml:space="preserve">
+    <value>发布于 {0}。</value>
+  </data>
+  <data name="UpdateError_Timeout" xml:space="preserve">
+    <value>GitHub 未及时响应。</value>
+  </data>
+  <data name="UpdateError_RateLimited" xml:space="preserve">
+    <value>GitHub 暂时拒绝了请求（速率限制）。请稍后重试。</value>
+  </data>
+  <data name="UpdateError_HttpStatus" xml:space="preserve">
+    <value>GitHub 返回了错误。</value>
+  </data>
+  <data name="UpdateError_InvalidResponse" xml:space="preserve">
+    <value>无法读取版本发布信息。</value>
+  </data>
+  <data name="UpdateError_Network" xml:space="preserve">
+    <value>无法连接到 GitHub。请检查网络连接。</value>
+  </data>
+  <data name="ReleaseNotes_Title" xml:space="preserve">
+    <value>Unmark {0} 更新说明</value>
+  </data>
+  <data name="ReleaseNotes_Empty" xml:space="preserve">
+    <value>此版本没有更新说明。</value>
+  </data>
+  <data name="ReleaseNotes_ViewOnGitHub" xml:space="preserve">
+    <value>在 GitHub 上查看</value>
+  </data>
+  <data name="Update_InvalidVersion" xml:space="preserve">
+    <value>无法自动安装版本“{0}”。请从 GitHub 下载。</value>
+  </data>
+  <data name="Update_ServiceBusy" xml:space="preserve">
+    <value>Unmark 正忙：请先完成或取消正在进行的跟踪会话或卸载，然后重试。</value>
+  </data>
+  <data name="UpdateConfirm_Title" xml:space="preserve">
+    <value>更新 Unmark？</value>
+  </data>
+  <data name="UpdateConfirm_Message" xml:space="preserve">
+    <value>将下载、验证并安装 Unmark {0}。Windows 会请求管理员权限。更新期间 Unmark 服务将重新启动，完成后 Unmark 将重新打开。</value>
+  </data>
+  <data name="UpdateConfirm_Primary" xml:space="preserve">
+    <value>更新并重启</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>已取消更新。</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>无法启动更新程序：{0}</value>
+  </data>
+  <data name="Update_NoProcess" xml:space="preserve">
+    <value>Windows 未返回已启动的进程。</value>
+  </data>
+  <data name="Update_InstalledStartManually" xml:space="preserve">
+    <value>更新已安装，但 Unmark 无法自动重新打开。请从“开始”菜单启动 Unmark。</value>
+  </data>
+  <data name="Update_InstalledNewer_Title" xml:space="preserve">
+    <value>已安装较新版本的 Unmark</value>
+  </data>
+  <data name="Update_InstalledNewer_Message" xml:space="preserve">
+    <value>已安装 Unmark {0}，但此窗口仍在运行 {1}。请重启到已安装的版本。</value>
+  </data>
+  <data name="Update_RestartIntoInstalledFailed" xml:space="preserve">
+    <value>无法启动已安装的 Unmark 版本。请从“开始”菜单启动 Unmark。</value>
+  </data>
+  <data name="Update_InstalledWithWarnings_Title" xml:space="preserve">
+    <value>更新已安装，但有警告</value>
+  </data>
+  <data name="Update_InstalledWithWarnings_Message" xml:space="preserve">
+    <value>Unmark {0} 已安装，但部分快捷方式或注册步骤（“开始”菜单快捷方式、“应用和功能”条目或安装记录）失败。详细信息见 {1}。Unmark 现在将重启到新版本。</value>
+  </data>
+  <data name="Update_InstalledWithWarnings_Close" xml:space="preserve">
+    <value>重启 Unmark</value>
+  </data>
+  <data name="UpdateExit_Success" xml:space="preserve">
+    <value>更新已安装。</value>
+  </data>
+  <data name="UpdateExit_Usage" xml:space="preserve">
+    <value>更新程序未接受该请求（用法错误）。</value>
+  </data>
+  <data name="UpdateExit_NotElevated" xml:space="preserve">
+    <value>更新程序未获得管理员权限。</value>
+  </data>
+  <data name="UpdateExit_Network" xml:space="preserve">
+    <value>无法下载更新。请检查网络连接，然后重试。</value>
+  </data>
+  <data name="UpdateExit_Integrity" xml:space="preserve">
+    <value>下载的更新未通过完整性检查（校验和、签名或版本），因此未安装。</value>
+  </data>
+  <data name="UpdateExit_Busy" xml:space="preserve">
+    <value>Unmark 正在进行跟踪会话或卸载，或者另一个 unmark-setup 正在运行。请先完成或取消该会话或卸载（或等待另一个安装程序结束），然后重试。</value>
+  </data>
+  <data name="UpdateExit_ServiceRestored" xml:space="preserve">
+    <value>新的 Unmark 服务未能启动，已还原为之前的版本。</value>
+  </data>
+  <data name="UpdateExit_InstallFailed" xml:space="preserve">
+    <value>无法安装更新（文件错误）。</value>
+  </data>
+  <data name="UpdateExit_UpToDate" xml:space="preserve">
+    <value>Unmark 已是最新版本（或此更新属于降级）。</value>
+  </data>
+  <data name="UpdateExit_InstalledWithWarnings" xml:space="preserve">
+    <value>更新已安装，但部分注册步骤（“开始”菜单快捷方式、“应用和功能”条目或安装记录）失败，因此 Unmark 无法自动重新打开。详细信息见 {0}。</value>
+  </data>
+  <data name="UpdateExit_Unknown" xml:space="preserve">
+    <value>更新程序意外退出（退出代码 {0}）。</value>
+  </data>
+  <data name="Err_NotPermitted_Title" xml:space="preserve">
+    <value>不允许</value>
+  </data>
+  <data name="Err_AdminRequired_Title" xml:space="preserve">
+    <value>需要管理员权限</value>
+  </data>
+  <data name="Err_AdminRequired_Message" xml:space="preserve">
+    <value>此信息或操作需要管理员权限。Unmark 的后台服务只接受管理员帐户发出的此类请求。请关闭 Unmark，然后在管理员帐户中使用“以管理员身份运行”重新启动它，或请管理员执行此操作。</value>
+  </data>
+  <data name="Err_NotFound_Title" xml:space="preserve">
+    <value>未找到</value>
+  </data>
+  <data name="Err_NotFound_Message" xml:space="preserve">
+    <value>{0} 它可能已被删除，或属于其他用户。</value>
+  </data>
+  <data name="Err_Busy_Title" xml:space="preserve">
+    <value>服务正忙</value>
+  </data>
+  <data name="Err_Busy_Message" xml:space="preserve">
+    <value>{0} 请稍后重试。</value>
+  </data>
+  <data name="Err_RequiresConfirmation_Title" xml:space="preserve">
+    <value>需要确认</value>
+  </data>
+  <data name="Err_RequestTooLarge_Title" xml:space="preserve">
+    <value>请求过大</value>
+  </data>
+  <data name="Err_RequestTooLarge_Message" xml:space="preserve">
+    <value>请求过大，无法发送到服务。请减少所选项，然后重试。</value>
+  </data>
+  <data name="Err_ServerIdentity_Title" xml:space="preserve">
+    <value>安全警告：意外的管道服务器</value>
+  </data>
+  <data name="Err_ServerIdentity_Message" xml:space="preserve">
+    <value>服务管道上监听的不是真正的 Unmark 服务，因此 Unmark 拒绝与其通信。详细信息：{0}</value>
+  </data>
+  <data name="Err_ServiceUnavailable_Title" xml:space="preserve">
+    <value>Unmark 服务不可用</value>
+  </data>
+  <data name="Err_ServiceNotRunning" xml:space="preserve">
+    <value>Unmark 服务未运行。</value>
+  </data>
+  <data name="Err_ServiceAccessDenied" xml:space="preserve">
+    <value>访问 Unmark 服务被拒绝。</value>
+  </data>
+  <data name="Err_ServiceConnectionFailed" xml:space="preserve">
+    <value>与 Unmark 服务的连接失败或已断开。（{0}）</value>
+  </data>
+  <data name="Err_Timeout_Title" xml:space="preserve">
+    <value>服务未及时响应</value>
+  </data>
+  <data name="Err_Timeout_Message" xml:space="preserve">
+    <value>请求未能及时完成。服务可能正忙，请重试。</value>
+  </data>
+  <data name="Err_Unexpected_Title" xml:space="preserve">
+    <value>意外错误</value>
+  </data>
+  <data name="RpcError_parse_error" xml:space="preserve">
+    <value>服务无法读取请求</value>
+  </data>
+  <data name="RpcError_invalid_request" xml:space="preserve">
+    <value>服务拒绝了请求</value>
+  </data>
+  <data name="RpcError_method_not_found" xml:space="preserve">
+    <value>已安装的 Unmark 服务不支持此操作</value>
+  </data>
+  <data name="RpcError_invalid_params" xml:space="preserve">
+    <value>服务拒绝了请求参数</value>
+  </data>
+  <data name="RpcError_internal_error" xml:space="preserve">
+    <value>服务报告了内部错误</value>
+  </data>
+  <data name="RpcError_server_error" xml:space="preserve">
+    <value>服务报告了错误</value>
+  </data>
+  <data name="RpcError_conflict" xml:space="preserve">
+    <value>与当前状态冲突</value>
+  </data>
+  <data name="RpcError_precondition_failed" xml:space="preserve">
+    <value>当前无法执行此操作</value>
+  </data>
+  <data name="RpcError_cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="RpcError_unsupported" xml:space="preserve">
+    <value>不受支持</value>
+  </data>
+  <data name="RpcError_integrity_violation" xml:space="preserve">
+    <value>完整性检查失败</value>
+  </data>
+  <data name="RpcError_timeout" xml:space="preserve">
+    <value>操作超时</value>
+  </data>
+  <data name="RpcError_unknown" xml:space="preserve">
+    <value>服务报告了错误</value>
+  </data>
+  <data name="LockPrompt_Title" xml:space="preserve">
+    <value>文件被占用</value>
+  </data>
+  <data name="LockPrompt_Intro" xml:space="preserve">
+    <value>部分文件被其他程序占用，无法删除。请选择如何继续。</value>
+  </data>
+  <data name="LockPrompt_ProgramsHeader" xml:space="preserve">
+    <value>占用这些文件的程序</value>
+  </data>
+  <data name="LockPrompt_FilesHeader" xml:space="preserve">
+    <value>被占用的文件</value>
+  </data>
+  <data name="LockPrompt_Process" xml:space="preserve">
+    <value>{0} (PID {1})</value>
+  </data>
+  <data name="LockPrompt_Service" xml:space="preserve">
+    <value>服务 {0}</value>
+  </data>
+  <data name="LockPrompt_Skip" xml:space="preserve">
+    <value>跳过这些文件</value>
+  </data>
+  <data name="LockPrompt_CloseApps" xml:space="preserve">
+    <value>关闭这些应用</value>
+  </data>
+  <data name="LockPrompt_CloseAppsHelp" xml:space="preserve">
+    <value>请求列出的程序关闭，然后重试。</value>
+  </data>
+  <data name="LockPrompt_RestartExplorer" xml:space="preserve">
+    <value>重新启动 Windows 资源管理器</value>
+  </data>
+  <data name="LockPrompt_RestartExplorerHelp" xml:space="preserve">
+    <value>如果文件被资源管理器占用，则重新启动它。</value>
+  </data>
+  <data name="LockPrompt_ScheduleReboot" xml:space="preserve">
+    <value>下次重启电脑时删除</value>
+  </data>
+  <data name="LockPrompt_ScheduleRebootHelp" xml:space="preserve">
+    <value>在 Windows 下次启动时删除这些文件。</value>
+  </data>
+  <data name="LockPrompt_CancelRun" xml:space="preserve">
+    <value>取消卸载…</value>
+  </data>
+  <data name="LockPrompt_CancelRunConfirm" xml:space="preserve">
+    <value>再次单击以确认：停止整个卸载</value>
+  </data>
+  <data name="Enum_State_tracking" xml:space="preserve">
+    <value>跟踪中</value>
+  </data>
+  <data name="Enum_State_reconciling" xml:space="preserve">
+    <value>正在核对</value>
+  </data>
+  <data name="Enum_State_completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Enum_State_failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Enum_State_cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Enum_State_uninstalling" xml:space="preserve">
+    <value>正在卸载</value>
+  </data>
+  <data name="Enum_State_uninstalled" xml:space="preserve">
+    <value>已卸载</value>
+  </data>
+  <data name="Enum_State_partially_uninstalled" xml:space="preserve">
+    <value>部分卸载</value>
+  </data>
+  <data name="Enum_RunState_planned" xml:space="preserve">
+    <value>已计划</value>
+  </data>
+  <data name="Enum_RunState_running" xml:space="preserve">
+    <value>正在运行</value>
+  </data>
+  <data name="Enum_RunState_awaiting_input" xml:space="preserve">
+    <value>等待你的输入</value>
+  </data>
+  <data name="Enum_RunState_completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Enum_RunState_completed_with_warnings" xml:space="preserve">
+    <value>已完成（有警告）</value>
+  </data>
+  <data name="Enum_RunState_failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Enum_RunState_cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Enum_RunState_rolled_back" xml:space="preserve">
+    <value>已回滚</value>
+  </data>
+  <data name="Enum_Outcome_success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Enum_Outcome_failure" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Enum_Outcome_skipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="Enum_Outcome_scheduled_reboot" xml:space="preserve">
+    <value>等待重启电脑</value>
+  </data>
+  <data name="Enum_Outcome_pending" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="Enum_Outcome_info" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="Enum_Outcome_warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Enum_Op_created" xml:space="preserve">
+    <value>已创建</value>
+  </data>
+  <data name="Enum_Op_modified" xml:space="preserve">
+    <value>已修改</value>
+  </data>
+  <data name="Enum_Op_deleted" xml:space="preserve">
+    <value>已删除</value>
+  </data>
+  <data name="Enum_Op_root" xml:space="preserve">
+    <value>根进程</value>
+  </data>
+  <data name="Enum_Op_process" xml:space="preserve">
+    <value>进程</value>
+  </data>
+  <data name="Enum_Op_broker" xml:space="preserve">
+    <value>代理进程</value>
+  </data>
+  <data name="Enum_Attribution_process" xml:space="preserve">
+    <value>进程</value>
+  </data>
+  <data name="Enum_Attribution_broker" xml:space="preserve">
+    <value>代理进程</value>
+  </data>
+  <data name="Enum_Attribution_correlated" xml:space="preserve">
+    <value>关联推断</value>
+  </data>
+  <data name="Enum_Attribution_unattributed" xml:space="preserve">
+    <value>未归属</value>
+  </data>
+  <data name="Enum_Confidence_high" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="Enum_Confidence_medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Enum_Confidence_low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="Enum_SystemType_service" xml:space="preserve">
+    <value>服务</value>
+  </data>
+  <data name="Enum_SystemType_scheduled_task" xml:space="preserve">
+    <value>计划任务</value>
+  </data>
+  <data name="Enum_SystemType_environment_variable" xml:space="preserve">
+    <value>环境变量</value>
+  </data>
+  <data name="Enum_SystemType_firewall_rule" xml:space="preserve">
+    <value>防火墙规则</value>
+  </data>
+  <data name="Enum_SystemType_font" xml:space="preserve">
+    <value>字体</value>
+  </data>
+  <data name="Enum_SystemType_root_certificate" xml:space="preserve">
+    <value>根证书</value>
+  </data>
+  <data name="Enum_SystemType_wmi_subscription" xml:space="preserve">
+    <value>WMI 订阅</value>
+  </data>
+  <data name="Enum_SystemType_com_class" xml:space="preserve">
+    <value>COM 类</value>
+  </data>
+  <data name="Enum_SystemType_prog_id" xml:space="preserve">
+    <value>ProgID</value>
+  </data>
+  <data name="Enum_SystemType_file_association" xml:space="preserve">
+    <value>文件关联</value>
+  </data>
+  <data name="Enum_SystemType_shell_extension" xml:space="preserve">
+    <value>Shell 扩展</value>
+  </data>
+  <data name="Enum_SystemType_uninstall_entry" xml:space="preserve">
+    <value>卸载条目</value>
+  </data>
+  <data name="Enum_SystemType_startup_entry" xml:space="preserve">
+    <value>启动项</value>
+  </data>
+  <data name="Enum_Action_run_uninstaller" xml:space="preserve">
+    <value>运行卸载程序</value>
+  </data>
+  <data name="Enum_Action_stop_service" xml:space="preserve">
+    <value>停止服务</value>
+  </data>
+  <data name="Enum_Action_delete_service" xml:space="preserve">
+    <value>删除服务</value>
+  </data>
+  <data name="Enum_Action_close_process" xml:space="preserve">
+    <value>关闭进程</value>
+  </data>
+  <data name="Enum_Action_restart_explorer" xml:space="preserve">
+    <value>重新启动资源管理器</value>
+  </data>
+  <data name="Enum_Action_delete_file" xml:space="preserve">
+    <value>删除文件</value>
+  </data>
+  <data name="Enum_Action_delete_directory" xml:space="preserve">
+    <value>删除文件夹</value>
+  </data>
+  <data name="Enum_Action_remove_reparse_point" xml:space="preserve">
+    <value>删除重分析点</value>
+  </data>
+  <data name="Enum_Action_rename_back" xml:space="preserve">
+    <value>恢复原名称</value>
+  </data>
+  <data name="Enum_Action_delete_registry_key" xml:space="preserve">
+    <value>删除注册表项</value>
+  </data>
+  <data name="Enum_Action_delete_registry_value" xml:space="preserve">
+    <value>删除注册表值</value>
+  </data>
+  <data name="Enum_Action_restore_registry_value" xml:space="preserve">
+    <value>还原注册表值</value>
+  </data>
+  <data name="Enum_Action_remove_path_tokens" xml:space="preserve">
+    <value>删除 PATH 条目</value>
+  </data>
+  <data name="Enum_Action_delete_task" xml:space="preserve">
+    <value>删除计划任务</value>
+  </data>
+  <data name="Enum_Action_delete_firewall_rule" xml:space="preserve">
+    <value>删除防火墙规则</value>
+  </data>
+  <data name="Enum_Action_remove_font" xml:space="preserve">
+    <value>删除字体</value>
+  </data>
+  <data name="Enum_Action_remove_certificate" xml:space="preserve">
+    <value>删除证书</value>
+  </data>
+  <data name="Enum_Action_remove_wmi_subscription" xml:space="preserve">
+    <value>删除 WMI 订阅</value>
+  </data>
+  <data name="Enum_Action_schedule_reboot_delete" xml:space="preserve">
+    <value>下次重启电脑时删除</value>
+  </data>
+  <data name="Enum_Action_delete_leftover" xml:space="preserve">
+    <value>删除残留项</value>
+  </data>
+  <data name="Enum_Action_skip" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="Enum_Flag_modified_since_install" xml:space="preserve">
+    <value>安装后已修改</value>
+  </data>
+  <data name="Enum_Flag_shared_component" xml:space="preserve">
+    <value>共享组件</value>
+  </data>
+  <data name="Enum_Flag_reparse_point" xml:space="preserve">
+    <value>重分析点</value>
+  </data>
+  <data name="Enum_Flag_locked" xml:space="preserve">
+    <value>被占用</value>
+  </data>
+  <data name="Enum_Flag_too_large_to_quarantine" xml:space="preserve">
+    <value>过大，无法隔离</value>
+  </data>
+  <data name="Enum_Flag_pre_existing" xml:space="preserve">
+    <value>安装前已存在</value>
+  </data>
+  <data name="Enum_Flag_missing" xml:space="preserve">
+    <value>已缺失</value>
+  </data>
+  <data name="Enum_Flag_user_data" xml:space="preserve">
+    <value>用户数据</value>
+  </data>
+  <data name="Enum_Flag_low_confidence" xml:space="preserve">
+    <value>低置信度</value>
+  </data>
+  <data name="Enum_Flag_noise" xml:space="preserve">
+    <value>干扰项</value>
+  </data>
+  <data name="Enum_QKind_file" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Enum_QKind_directory" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Enum_QKind_registry_tree" xml:space="preserve">
+    <value>注册表项</value>
+  </data>
+  <data name="Enum_QKind_registry_value" xml:space="preserve">
+    <value>注册表值</value>
+  </data>
+  <data name="Enum_QKind_system_object" xml:space="preserve">
+    <value>系统对象</value>
+  </data>
+  <data name="Enum_QState_stored" xml:space="preserve">
+    <value>已存储</value>
+  </data>
+  <data name="Enum_QState_restored" xml:space="preserve">
+    <value>已还原</value>
+  </data>
+  <data name="Enum_QState_purged" xml:space="preserve">
+    <value>已彻底删除</value>
+  </data>
+  <data name="Enum_QState_corrupt" xml:space="preserve">
+    <value>已损坏</value>
+  </data>
+  <data name="Enum_LeftoverKind_file" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Enum_LeftoverKind_directory" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Enum_LeftoverKind_registry_key" xml:space="preserve">
+    <value>注册表项</value>
+  </data>
+  <data name="Enum_Phase_baseline" xml:space="preserve">
+    <value>正在捕获基线</value>
+  </data>
+  <data name="Enum_Phase_tracing" xml:space="preserve">
+    <value>正在跟踪</value>
+  </data>
+  <data name="Enum_Phase_settling" xml:space="preserve">
+    <value>正在等待稳定</value>
+  </data>
+  <data name="Enum_Phase_usn" xml:space="preserve">
+    <value>正在读取文件更改</value>
+  </data>
+  <data name="Enum_Phase_registry" xml:space="preserve">
+    <value>正在比较注册表</value>
+  </data>
+  <data name="Enum_Phase_system" xml:space="preserve">
+    <value>正在比较系统状态</value>
+  </data>
+  <data name="Enum_Phase_reconcile" xml:space="preserve">
+    <value>正在核对</value>
+  </data>
+  <data name="Enum_Phase_persist" xml:space="preserve">
+    <value>正在保存</value>
+  </data>
+  <data name="Enum_Phase_done" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Enum_AppType_unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Enum_AppType_main_window" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="Enum_AppType_other_window" xml:space="preserve">
+    <value>窗口</value>
+  </data>
+  <data name="Enum_AppType_service" xml:space="preserve">
+    <value>服务</value>
+  </data>
+  <data name="Enum_AppType_explorer" xml:space="preserve">
+    <value>资源管理器</value>
+  </data>
+  <data name="Enum_AppType_console" xml:space="preserve">
+    <value>控制台</value>
+  </data>
+  <data name="Enum_AppType_critical" xml:space="preserve">
+    <value>关键系统进程</value>
+  </data>
+  <data name="Enum_RegKind_key" xml:space="preserve">
+    <value>项</value>
+  </data>
+  <data name="Enum_RegKind_value" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="Enum_Connection_Disconnected" xml:space="preserve">
+    <value>已断开</value>
+  </data>
+  <data name="Enum_Connection_Connecting" xml:space="preserve">
+    <value>正在连接</value>
+  </data>
+  <data name="Enum_Connection_Connected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="Enum_Connection_Disposed" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <!-- Fixed English phrases the service sends as free text, shown translated (Core\ServerText.cs). -->
+  <data name="ServerText_Join" xml:space="preserve">
+    <value>{0}；{1}</value>
+  </data>
+  <data name="Srv_WindowsInstallerUninstall" xml:space="preserve">
+    <value>Windows Installer 卸载</value>
+  </data>
+  <data name="Srv_RegisteredUninstallCommand" xml:space="preserve">
+    <value>已注册的卸载命令</value>
+  </data>
+  <data name="Srv_NoUninstallCommand" xml:space="preserve">
+    <value>该产品未注册卸载命令</value>
+  </data>
+  <data name="Srv_StopServiceFirst" xml:space="preserve">
+    <value>删除前先停止该服务</value>
+  </data>
+  <data name="Srv_ServiceByInstall" xml:space="preserve">
+    <value>由安装注册的服务</value>
+  </data>
+  <data name="Srv_TaskByInstall" xml:space="preserve">
+    <value>由安装注册的计划任务</value>
+  </data>
+  <data name="Srv_FirewallRuleByInstall" xml:space="preserve">
+    <value>由安装添加的防火墙规则</value>
+  </data>
+  <data name="Srv_CertificateByInstall" xml:space="preserve">
+    <value>由安装添加到信任存储的证书</value>
+  </data>
+  <data name="Srv_WmiSubscriptionByInstall" xml:space="preserve">
+    <value>由安装添加的 WMI 永久事件订阅</value>
+  </data>
+  <data name="Srv_UnloadFontFirst" xml:space="preserve">
+    <value>删除字体文件前先卸载该字体</value>
+  </data>
+  <data name="Srv_ShellExtensionInstalled" xml:space="preserve">
+    <value>安装了 Shell 扩展；仅当资源管理器占用这些文件时才会重启资源管理器</value>
+  </data>
+  <data name="Srv_RegistryKeyByInstall" xml:space="preserve">
+    <value>由安装创建的注册表项</value>
+  </data>
+  <data name="Srv_RegistryValueByInstall" xml:space="preserve">
+    <value>由安装创建的注册表值</value>
+  </data>
+  <data name="Srv_RestorePreviousValue" xml:space="preserve">
+    <value>还原安装前原有的值</value>
+  </data>
+  <data name="Srv_InstallDeletedValue" xml:space="preserve">
+    <value>安装删除了此值；还原会重新创建它</value>
+  </data>
+  <data name="Srv_PreExistingModified" xml:space="preserve">
+    <value>安装修改了原有的文件；其原始内容未知</value>
+  </data>
+  <data name="Srv_PreExistingDeleted" xml:space="preserve">
+    <value>安装删除了原有的文件</value>
+  </data>
+  <data name="Srv_ProtectedSystemFolder" xml:space="preserve">
+    <value>受保护的系统文件夹</value>
+  </data>
+  <data name="Srv_LinkByInstall" xml:space="preserve">
+    <value>由安装创建的链接（绝不改动其目标）</value>
+  </data>
+  <data name="Srv_DirectoryByInstall" xml:space="preserve">
+    <value>由安装创建的目录（仅在为空时删除）</value>
+  </data>
+  <data name="Srv_SharedRuntimeComponent" xml:space="preserve">
+    <value>共享运行时组件；绝不删除</value>
+  </data>
+  <data name="Srv_AlreadyRemoved" xml:space="preserve">
+    <value>已不存在</value>
+  </data>
+  <data name="Srv_ContentMovedHere" xml:space="preserve">
+    <value>安装将原有内容移动到了此处</value>
+  </data>
+  <data name="Srv_FileByInstall" xml:space="preserve">
+    <value>由安装创建的文件</value>
+  </data>
+  <data name="Srv_PreExistingServiceModified" xml:space="preserve">
+    <value>安装程序修改了原有的服务；保持原样</value>
+  </data>
+  <data name="Srv_PreExistingServiceDeleted" xml:space="preserve">
+    <value>安装程序删除了原有的服务；保持原样</value>
+  </data>
+  <data name="Srv_PreExistingTaskModified" xml:space="preserve">
+    <value>安装程序修改了原有的计划任务；保持原样</value>
+  </data>
+  <data name="Srv_PreExistingTaskDeleted" xml:space="preserve">
+    <value>安装程序删除了原有的计划任务；保持原样</value>
+  </data>
+  <data name="Srv_PreExistingFirewallRuleModified" xml:space="preserve">
+    <value>安装程序修改了原有的防火墙规则；保持原样</value>
+  </data>
+  <data name="Srv_PreExistingFirewallRuleDeleted" xml:space="preserve">
+    <value>安装程序删除了原有的防火墙规则；保持原样</value>
+  </data>
+  <data name="Srv_MatchesProductNameOnly" xml:space="preserve">
+    <value>仅与产品名称匹配</value>
+  </data>
+  <data name="Srv_ChangedNoTracing" xml:space="preserve">
+    <value>在安装期间发生更改（没有进程跟踪）</value>
+  </data>
+  <data name="Srv_ChangedTraceLostEvents" xml:space="preserve">
+    <value>在安装期间发生更改（跟踪丢失了事件）</value>
+  </data>
+  <data name="Srv_ChangedUntraced" xml:space="preserve">
+    <value>在安装期间由未跟踪的机制更改</value>
+  </data>
+  <data name="Srv_BrokerNotCorrelated" xml:space="preserve">
+    <value>由系统代理进程写入，与该产品无关联</value>
+  </data>
+  <data name="Srv_Deleted" xml:space="preserve">
+    <value>已删除</value>
+  </data>
+  <data name="Srv_LinkRemoved" xml:space="preserve">
+    <value>已删除链接（未改动目标）</value>
+  </data>
+  <data name="Srv_Removed" xml:space="preserve">
+    <value>已移除</value>
+  </data>
+  <data name="Srv_AlreadyOriginalValue" xml:space="preserve">
+    <value>已是原始值</value>
+  </data>
+  <data name="Srv_RestoredOriginalValue" xml:space="preserve">
+    <value>已还原原始值</value>
+  </data>
+  <data name="Srv_VariableGone" xml:space="preserve">
+    <value>该变量已不存在</value>
+  </data>
+  <data name="Srv_InstallerEntriesGone" xml:space="preserve">
+    <value>安装程序添加的条目已不存在</value>
+  </data>
+  <data name="Srv_Stopped" xml:space="preserve">
+    <value>已停止</value>
+  </data>
+  <data name="Srv_RemovedFromStore" xml:space="preserve">
+    <value>已从存储中删除</value>
+  </data>
+  <data name="Srv_FontUnloaded" xml:space="preserve">
+    <value>已卸载字体</value>
+  </data>
+  <data name="Srv_NotNeeded" xml:space="preserve">
+    <value>无需操作</value>
+  </data>
+  <data name="Srv_ExplorerRestarted" xml:space="preserve">
+    <value>已重启资源管理器</value>
+  </data>
+  <data name="Srv_OfficialUninstallerCompleted" xml:space="preserve">
+    <value>官方卸载程序已完成</value>
+  </data>
+  <data name="Srv_InUseScheduled" xml:space="preserve">
+    <value>正在使用；已安排在重启电脑时删除</value>
+  </data>
+  <data name="Srv_RemovedAtRebootAfterContents" xml:space="preserve">
+    <value>将在重启电脑时于其内容之后删除</value>
+  </data>
+  <data name="Srv_LockedSkippedByUser" xml:space="preserve">
+    <value>被正在运行的应用程序锁定（用户已跳过）</value>
+  </data>
+  <data name="Srv_NoLongerLink" xml:space="preserve">
+    <value>已不再是链接；未删除</value>
+  </data>
+  <data name="Srv_LinkChangedSincePlan" xml:space="preserve">
+    <value>制定计划后链接已被更改；未删除</value>
+  </data>
+  <data name="Srv_ReplacedByLinkSincePlan" xml:space="preserve">
+    <value>制定计划后已被链接替换；未删除</value>
+  </data>
+  <data name="Srv_ReplacedByDirectorySincePlan" xml:space="preserve">
+    <value>制定计划后已被目录替换；未删除</value>
+  </data>
+  <data name="Srv_ModifiedConfirmDelete" xml:space="preserve">
+    <value>安装后已被修改；需确认才会删除</value>
+  </data>
+  <data name="Srv_ChangedAfterReview" xml:space="preserve">
+    <value>审阅计划后再次被更改；未删除</value>
+  </data>
+  <data name="Srv_ModifiedSincePlan" xml:space="preserve">
+    <value>制定计划后已被修改；未删除（请重新制定计划以审阅）</value>
+  </data>
+  <data name="Srv_CannotCompareConfirmDelete" xml:space="preserve">
+    <value>无法与安装后的状态比较；需确认才会删除</value>
+  </data>
+  <data name="Srv_TooLargeConfirmDelete" xml:space="preserve">
+    <value>太大，无法存档；需确认才会在不备份的情况下删除</value>
+  </data>
+  <data name="Srv_MovedContentGone" xml:space="preserve">
+    <value>被移动的内容已不存在</value>
+  </data>
+  <data name="Srv_NotTheReviewedFile" xml:space="preserve">
+    <value>已不是计划审阅过的文件；未移动</value>
+  </data>
+  <data name="Srv_ReplacedNotMoved" xml:space="preserve">
+    <value>制定计划后已被替换；未移动</value>
+  </data>
+  <data name="Srv_UnverifiableNotMoved" xml:space="preserve">
+    <value>无法按计划进行验证；未移动</value>
+  </data>
+  <data name="Srv_OriginalLocationOccupied" xml:space="preserve">
+    <value>原位置已再次被占用</value>
+  </data>
+  <data name="Srv_ContainsOtherFilesKept" xml:space="preserve">
+    <value>包含并非由安装创建的文件；已保留</value>
+  </data>
+  <data name="Srv_ChangedConfirmDelete" xml:space="preserve">
+    <value>安装后已被更改；需确认才会删除</value>
+  </data>
+  <data name="Srv_ChangedConfirmRestore" xml:space="preserve">
+    <value>安装后已被更改；需确认才会还原</value>
+  </data>
+  <data name="Srv_DeletedConfirmRecreate" xml:space="preserve">
+    <value>安装后已被删除；需确认才会重新创建原始值</value>
+  </data>
+  <data name="Srv_VariableNotString" xml:space="preserve">
+    <value>该变量已不是字符串</value>
+  </data>
+  <data name="Srv_UnsupportedAction" xml:space="preserve">
+    <value>不支持的操作</value>
+  </data>
+  <data name="Srv_InUseNotScheduledCancelled" xml:space="preserve">
+    <value>正在使用；由于卸载任务已取消，未安排在重启电脑时删除</value>
+  </data>
+  <data name="Srv_OfficialUninstallerSkipped" xml:space="preserve">
+    <value>已按请求跳过官方卸载程序</value>
+  </data>
+  <data name="Srv_InUseByWriterKept" xml:space="preserve">
+    <value>正被某个进程写入；无法完整一致地存档，因此已保留</value>
+  </data>
+  <data name="Srv_LinkInUse" xml:space="preserve">
+    <value>链接正在使用；链接不会被安排在重启电脑时删除</value>
+  </data>
+  <data name="Srv_InUseByOther" xml:space="preserve">
+    <value>正被其他进程使用</value>
+  </data>
+  <data name="Srv_MalformedRenameItem" xml:space="preserve">
+    <value>格式错误的重命名项</value>
+  </data>
+  <data name="Srv_NoBeforeState" xml:space="preserve">
+    <value>未记录安装前的状态</value>
+  </data>
+  <data name="Srv_Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Srv_RefusedKindChanged" xml:space="preserve">
+    <value>已拒绝：该对象已不是扫描时报告的类型</value>
+  </data>
+  <data name="Srv_NotBelowLeftoverLocation" xml:space="preserve">
+    <value>不是残留项位置下的绝对路径</value>
+  </data>
+  <data name="Srv_OutsideLeftoverLocations" xml:space="preserve">
+    <value>位于残留项位置之外</value>
+  </data>
+  <data name="Srv_ProtectedOrSharedLocation" xml:space="preserve">
+    <value>受保护或共享的位置</value>
+  </data>
+  <data name="Srv_FolderSharedByMany" xml:space="preserve">
+    <value>由许多产品共享的文件夹</value>
+  </data>
+  <data name="Srv_ExcludedByNoiseRules" xml:space="preserve">
+    <value>被干扰项规则排除</value>
+  </data>
+  <data name="Srv_OutsideLeftoverRegistry" xml:space="preserve">
+    <value>位于残留项注册表位置之外</value>
+  </data>
+  <data name="Srv_ProtectedRegistryKey" xml:space="preserve">
+    <value>受保护的注册表项</value>
+  </data>
+  <data name="Srv_SharedRegistryKey" xml:space="preserve">
+    <value>共享的注册表项</value>
+  </data>
+  <data name="Srv_NoInteractiveUser" xml:space="preserve">
+    <value>没有已登录的交互式用户</value>
+  </data>
+  <data name="Srv_InstallingUserNotLoggedOn" xml:space="preserve">
+    <value>执行安装的用户未登录，而此卸载程序不得以 SYSTEM 身份运行（它是按用户安装的或交互式的，或者会运行或加载标准用户可以修改的文件）；未启动它</value>
+  </data>
+  <data name="Srv_Restored" xml:space="preserve">
+    <value>已还原</value>
+  </data>
+  <data name="Srv_PendingDeletionCancelled" xml:space="preserve">
+    <value>已取消其在重启电脑时的挂起删除；它从未被删除</value>
+  </data>
+  <data name="Srv_NoSuchQuarantineEntry" xml:space="preserve">
+    <value>没有此隔离项</value>
+  </data>
+  <data name="Srv_EntryRestored" xml:space="preserve">
+    <value>该项已还原</value>
+  </data>
+  <data name="Srv_EntryPurged" xml:space="preserve">
+    <value>该项已彻底删除</value>
+  </data>
+  <data name="Srv_EntryCorrupt" xml:space="preserve">
+    <value>该项已损坏</value>
+  </data>
+  <data name="Srv_NotRolledBackUninstaller" xml:space="preserve">
+    <value>该卸载任务未标记为已回滚：官方卸载程序已运行，其更改不在隔离区中</value>
+  </data>
+  <data name="Srv_NotRolledBackUnarchived" xml:space="preserve">
+    <value>该卸载任务未标记为已回滚：其部分更改未经存档（经确认删除的过大而无法存档的文件、被移回的文件），无法还原</value>
+  </data>
+  <data name="Srv_NotRolledBackPendingDeletions" xml:space="preserve">
+    <value>该卸载任务未标记为已回滚：无法取消其挂起的重启删除</value>
+  </data>
+  <data name="Srv_NotRolledBackIncomplete" xml:space="preserve">
+    <value>该卸载任务未标记为已回滚：并非所有已存档的项都已还原</value>
+  </data>
+  <data name="Srv_RefuseReplaceWithReparsePoint" xml:space="preserve">
+    <value>拒绝用重分析点替换现有对象</value>
+  </data>
+  <data name="Srv_ServiceStoppedDuringRun" xml:space="preserve">
+    <value>执行卸载任务期间服务已停止</value>
+  </data>
+  <data name="Srv_RunAlreadyExecuted" xml:space="preserve">
+    <value>该卸载任务已执行过</value>
+  </data>
+  <data name="Srv_NoProductIdentity" xml:space="preserve">
+    <value>该安装记录没有可用于匹配残留项的产品标识</value>
+  </data>
+  <data name="Srv_ServiceStoppedDuringUninstall" xml:space="preserve">
+    <value>卸载期间服务已停止</value>
+  </data>
+  <data name="Srv_ServiceStoppedWhileTracking" xml:space="preserve">
+    <value>跟踪期间服务已停止</value>
+  </data>
+  <data name="Srv_AuditKeyNotRegular" xml:space="preserve">
+    <value>审计密钥文件不是常规密钥文件</value>
+  </data>
+  <data name="Srv_AuditKeyCorrupt" xml:space="preserve">
+    <value>审计密钥文件已损坏</value>
+  </data>
+  <data name="Srv_AuditKeyBadSize" xml:space="preserve">
+    <value>审计密钥的大小异常</value>
+  </data>
+  <data name="Srv_AuditKeyMissing" xml:space="preserve">
+    <value>审计日志中已有记录，但审计密钥文件缺失</value>
+  </data>
+  <data name="Srv_RunningOfficialUninstaller" xml:space="preserve">
+    <value>正在运行官方卸载程序</value>
+  </data>
+  <data name="Srv_ScanningLeftovers" xml:space="preserve">
+    <value>正在扫描运行时残留项</value>
+  </data>
+  <data name="Srv_BaselineCaptured" xml:space="preserve">
+    <value>已捕获基线；正在跟踪</value>
+  </data>
+  <data name="Srv_InstallerRunning" xml:space="preserve">
+    <value>安装程序正在运行</value>
+  </data>
+  <data name="Srv_WaitingForTrackingEnd" xml:space="preserve">
+    <value>正在等待 tracking.end</value>
+  </data>
+  <data name="Srv_WaitingForDelayedWrites" xml:space="preserve">
+    <value>正在等待延迟写入</value>
+  </data>
+  <data name="Srv_ReadingChangeJournal" xml:space="preserve">
+    <value>正在读取更改日志</value>
+  </data>
+  <data name="Srv_DiffingRegistry" xml:space="preserve">
+    <value>正在比较注册表</value>
+  </data>
+  <data name="Srv_DiffingSystem" xml:space="preserve">
+    <value>正在比较服务、计划任务、防火墙规则、证书和 WMI 订阅</value>
+  </data>
+  <data name="Srv_AttributingChanges" xml:space="preserve">
+    <value>正在确定更改的来源</value>
+  </data>
+  <data name="Srv_SavingManifest" xml:space="preserve">
+    <value>正在保存安装清单</value>
+  </data>
+  <data name="Srv_ManifestSaved" xml:space="preserve">
+    <value>清单已保存</value>
+  </data>
+  <data name="Srv_AuditHeadMismatch" xml:space="preserve">
+    <value>审计日志头与外部锚点不匹配</value>
+  </data>
+  <data name="Srv_AuditLinkBroken" xml:space="preserve">
+    <value>前一哈希链接断开（有记录被删除或重新排序）</value>
+  </data>
+  <data name="Srv_AuditRowModified" xml:space="preserve">
+    <value>记录内容与其哈希不匹配（记录已被修改）</value>
+  </data>
+  <data name="Srv_AuditTruncated" xml:space="preserve">
+    <value>审计日志已被截断：缺少锚定的头部记录</value>
+  </data>
+  <data name="Srv_SuffixAfterRewritten" xml:space="preserve">
+    <value>{0}（之后又被重写）</value>
+  </data>
+  <data name="Srv_SuffixNoPostInstallState" xml:space="preserve">
+    <value>{0}（没有可供比较的安装后状态）</value>
+  </data>
+  <data name="Srv_SuffixNotInspected" xml:space="preserve">
+    <value>{0}（无法检查：{1}）</value>
+  </data>
+  <data name="Srv_NoOfficialUninstaller" xml:space="preserve">
+    <value>没有官方卸载程序：{0}</value>
+  </data>
+  <data name="Srv_UninstallCommandNotAbsolute" xml:space="preserve">
+    <value>卸载命令不是绝对路径：{0}</value>
+  </data>
+  <data name="Srv_UninstallerNotFound" xml:space="preserve">
+    <value>找不到卸载程序：{0}</value>
+  </data>
+  <data name="Srv_RemoveAddedEntries" xml:space="preserve">
+    <value>仅删除安装添加到 {0} 中的条目</value>
+  </data>
+  <data name="Srv_ReferencedByOtherProducts" xml:space="preserve">
+    <value>被其他产品引用（SharedDLLs 计数 {0}）</value>
+  </data>
+  <data name="Srv_WrittenByUnrelatedProcess" xml:space="preserve">
+    <value>由无关进程写入：{0}</value>
+  </data>
+  <data name="Srv_WrittenByInstallerAndOther" xml:space="preserve">
+    <value>由安装程序和 {0} 写入</value>
+  </data>
+  <data name="Srv_MovedBackTo" xml:space="preserve">
+    <value>已移回 {0}</value>
+  </data>
+  <data name="Srv_DeletedObjectsFolderRemains" xml:space="preserve">
+    <value>已删除 {0} 个对象；文件夹本身仍保留：{1}</value>
+  </data>
+  <data name="Srv_DeletedObjectsKeptSome" xml:space="preserve">
+    <value>已删除 {0} 个对象；保留了 {1} 个已更改、在存档后出现或无法删除的对象</value>
+  </data>
+  <data name="Srv_DeletedObjects" xml:space="preserve">
+    <value>已删除 {0} 个对象</value>
+  </data>
+  <data name="Srv_RemovedEntries" xml:space="preserve">
+    <value>已删除 {0}</value>
+  </data>
+  <data name="Srv_InUseLeftInPlace" xml:space="preserve">
+    <value>正在使用；无法安全地安排在重启电脑时删除；已保留在原处（{0}）</value>
+  </data>
+  <data name="Srv_InUseNotScheduled" xml:space="preserve">
+    <value>正在使用，且无法安排在重启电脑时删除：{0}</value>
+  </data>
+  <data name="Srv_CouldNotArchiveNothingDeleted" xml:space="preserve">
+    <value>无法存档（未删除任何内容）：{0}</value>
+  </data>
+  <data name="Srv_CouldNotArchiveBeforeDeletion" xml:space="preserve">
+    <value>删除前无法存档：{0}</value>
+  </data>
+  <data name="Srv_CouldNotArchive" xml:space="preserve">
+    <value>无法存档：{0}</value>
+  </data>
+  <data name="Srv_CouldNotReadKey" xml:space="preserve">
+    <value>无法读取要存档的注册表项：{0}</value>
+  </data>
+  <data name="Srv_CouldNotExportService" xml:space="preserve">
+    <value>无法导出该服务：{0}</value>
+  </data>
+  <data name="Srv_CouldNotExport" xml:space="preserve">
+    <value>无法导出：{0}</value>
+  </data>
+  <data name="Srv_Refused" xml:space="preserve">
+    <value>已拒绝：{0}</value>
+  </data>
+  <data name="Srv_CannotOpen" xml:space="preserve">
+    <value>无法打开：{0}</value>
+  </data>
+  <data name="Srv_CannotReadLink" xml:space="preserve">
+    <value>无法读取链接：{0}</value>
+  </data>
+  <data name="Srv_CannotInspectOriginal" xml:space="preserve">
+    <value>无法检查原位置：{0}</value>
+  </data>
+  <data name="Srv_CannotInspect" xml:space="preserve">
+    <value>无法检查：{0}</value>
+  </data>
+  <data name="Srv_OriginalFolderUnsafe" xml:space="preserve">
+    <value>无法安全地使用原文件夹：{0}</value>
+  </data>
+  <data name="Srv_UnexpectedError" xml:space="preserve">
+    <value>意外错误：{0}</value>
+  </data>
+  <data name="Srv_OfficialUninstallerFailed" xml:space="preserve">
+    <value>官方卸载程序失败（退出代码 {0}）</value>
+  </data>
+  <data name="Srv_UninstallerTimedOut" xml:space="preserve">
+    <value>卸载程序未在 {0} 秒内完成</value>
+  </data>
+  <data name="Srv_PendingDeletionsNotCancelled" xml:space="preserve">
+    <value>无法取消挂起的重启删除：{0}</value>
+  </data>
+  <data name="Srv_RestoreTargetExists" xml:space="preserve">
+    <value>还原目标已存在：{0}</value>
+  </data>
+  <data name="Srv_ValueChangedAfterUninstall" xml:space="preserve">
+    <value>该值在卸载后已被更改；请使用覆盖还原来替换它：{0}</value>
+  </data>
+  <data name="Srv_LinkOccupiesDirectory" xml:space="preserve">
+    <value>一个链接占据了该目录的位置：{0}</value>
+  </data>
+  <data name="Srv_DirectoryOccupiesFile" xml:space="preserve">
+    <value>一个目录占据了该文件的位置：{0}</value>
+  </data>
+  <data name="Srv_Stopping" xml:space="preserve">
+    <value>正在停止 {0}</value>
+  </data>
+  <data name="Srv_AuditKeyUnavailable" xml:space="preserve">
+    <value>无法加载审计日志密钥（{0}）；在修复之前，所有更改状态的操作均已禁用</value>
+  </data>
+</root>

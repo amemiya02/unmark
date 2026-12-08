@@ -1,0 +1,14 @@
+GetNamedPipeServerProcessId
+OpenProcess
+QueryFullProcessImageName
+OpenProcessToken
+GetTokenInformation
+TOKEN_USER
+CreateFile
+WaitNamedPipe
+OpenSCManager
+OpenService
+QueryServiceStatusEx
+SERVICE_STATUS_PROCESS
+QueryServiceConfig
+QUERY_SERVICE_CONFIGW

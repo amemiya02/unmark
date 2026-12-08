@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Unmark.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:Unmark.App.Helpers"
+    Title="Unmark">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="AppTitleBar" Height="40" Padding="12,0,0,0" AutomationProperties.AccessibilityView="Raw">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Image Source="ms-appx:///Assets/Unmark-32.png" Width="16" Height="16" AutomationProperties.AccessibilityView="Raw" />
+                <TextBlock Text="Unmark" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <!-- New version available / update in progress (dismissible; never shown when update checks are disabled by policy). -->
+        <InfoBar Grid.Row="1" x:Name="UpdateBar" Margin="12,0,12,4"
+                 IsOpen="{x:Bind Updates.IsBannerOpen, Mode=TwoWay}" IsClosable="{x:Bind Updates.IsIdleBanner, Mode=OneWay}"
+                 Severity="{x:Bind Updates.BannerSeverity, Mode=OneWay}"
+                 Title="{x:Bind Updates.BannerTitle, Mode=OneWay}" Message="{x:Bind Updates.BannerMessage, Mode=OneWay}">
+            <InfoBar.Content>
+                <StackPanel Margin="0,0,0,8">
+                    <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind helpers:Format.Vis(Updates.IsIdleBanner), Mode=OneWay}">
+                        <Button x:Uid="UpdateBar_Install" Command="{x:Bind Updates.UpdateAndRestartCommand}" Style="{StaticResource AccentButtonStyle}"
+                                Visibility="{x:Bind helpers:Format.Vis(Updates.ShowInstallButton), Mode=OneWay}" />
+                        <Button x:Uid="UpdateBar_RestartIntoInstalled" Command="{x:Bind Updates.RestartIntoInstalledCommand}" Style="{StaticResource AccentButtonStyle}"
+                                Visibility="{x:Bind helpers:Format.Vis(Updates.ShowRestartIntoInstalled), Mode=OneWay}" />
+                        <HyperlinkButton x:Uid="UpdateBar_Download" Command="{x:Bind Updates.OpenReleasePageCommand}"
+                                         Visibility="{x:Bind helpers:Format.Vis(Updates.ShowDownloadLink), Mode=OneWay}" />
+                        <Button x:Uid="UpdateBar_ReleaseNotes" Command="{x:Bind Updates.ShowReleaseNotesCommand}" />
+                        <Button x:Uid="UpdateBar_Skip" Command="{x:Bind Updates.SkipVersionCommand}" />
+                    </StackPanel>
+                    <ProgressBar x:Uid="UpdateBar_Progress" IsIndeterminate="True" Visibility="{x:Bind helpers:Format.Vis(Updates.IsInstalling), Mode=OneWay}" />
+                </StackPanel>
+            </InfoBar.Content>
+        </InfoBar>
+
+        <NavigationView x:Name="Nav" Grid.Row="2"
+                        IsBackButtonVisible="Visible"
+                        IsBackEnabled="{x:Bind ContentFrame.CanGoBack, Mode=OneWay}"
+                        IsSettingsVisible="True"
+                        PaneDisplayMode="Left"
+                        OpenPaneLength="240"
+                        SelectionChanged="Nav_SelectionChanged"
+                        BackRequested="Nav_BackRequested">
+            <NavigationView.MenuItems>
+                <NavigationViewItem x:Uid="Nav_Dashboard" Tag="dashboard">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE80F;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="Nav_Installs" Tag="installs">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE7B8;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="Nav_Track" Tag="track">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE768;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="Nav_Uninstall" Tag="uninstall">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE74D;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="Nav_Quarantine" Tag="quarantine">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE72E;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="Nav_Activity" Tag="activity">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE81C;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <InfoBar x:Uid="ServiceBar" Grid.Row="0" x:Name="ServiceBar" IsOpen="{x:Bind Connection.IsDisconnected, Mode=OneWay}"
+                         Severity="Warning" IsClosable="False" Margin="16,8,16,0" />
+                <Frame Grid.Row="1" x:Name="ContentFrame" />
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Window>
