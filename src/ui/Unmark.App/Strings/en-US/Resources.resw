@@ -315,7 +315,7 @@
     <value>Service {0} (protocol {1})</value>
   </data>
   <data name="Dashboard_AccessAdmin" xml:space="preserve">
-    <value>Running with administrator rights</value>
+    <value>Administrator account (the service makes the system changes; this app runs without elevation)</value>
   </data>
   <data name="Dashboard_AccessAuthorized" xml:space="preserve">
     <value>Authorized user</value>

@@ -311,7 +311,7 @@
     <value>服务版本 {0}（协议 {1}）</value>
   </data>
   <data name="Dashboard_AccessAdmin" xml:space="preserve">
-    <value>你拥有管理员权限</value>
+    <value>管理员账户（系统更改由服务完成，本应用无需提升权限）</value>
   </data>
   <data name="Dashboard_AccessAuthorized" xml:space="preserve">
     <value>已授权用户</value>
