@@ -6,7 +6,7 @@
 .DESCRIPTION
     1. Configures and builds the x64-release-dev preset with tests ON and runs ctest (from a
        normal prompt the [admin] cases skip).
-       Why x64-release-dev and not x64-release: v0.1.0 binaries are NOT code-signed. The
+       Why x64-release-dev and not x64-release: v0.1.x binaries are NOT code-signed. The
        strict x64-release service requires its own binary to be Authenticode-signed and pins
        every client to that signer, so an unsigned production build rejects every client
        except SYSTEM. x64-release-dev accepts unsigned clients from the install directory

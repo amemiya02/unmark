@@ -12,7 +12,7 @@ public sealed partial class ServiceConnection : ObservableObject
 
     private static UnmarkClientOptions CreateOptions()
     {
-        var version = typeof(ServiceConnection).Assembly.GetName().Version?.ToString() ?? "0.1.0";
+        var version = typeof(ServiceConnection).Assembly.GetName().Version?.ToString() ?? "0.1.1";
 #if UNMARK_DEV_HARNESS
         // Developer harness (Debug builds only; Release builds do not contain this): talk to a sandboxed
         // "unmark-service.exe --console --sandbox <dir>" instead of the real service.

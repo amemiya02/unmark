@@ -11,7 +11,7 @@ body:
     attributes:
       label: Unmark version
       description: Settings → Updates, or `unmark-service.exe --version`
-      placeholder: "0.1.0"
+      placeholder: "0.1.1"
     validations:
       required: true
   - type: input

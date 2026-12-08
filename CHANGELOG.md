@@ -6,6 +6,31 @@ All notable changes to Unmark are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
+### Fixed
+
+- **The app and the CLI couldn't reach the service unless they ran as administrator.** Before
+  talking to the service they check that it really is the Unmark service, and that check tried
+  to open the service's process, which Windows never allows a standard or non-elevated user to
+  do. They now read the service's program and account from Windows' service configuration
+  instead, which is still tied to the pipe by the service's process ID.
+- **The installer's administrator prompt could stay hidden.** When `unmark-setup.exe` was
+  started from Explorer and Windows Terminal is the default terminal, Windows only flashed a
+  shield icon in the taskbar instead of showing the prompt. Setup now gives the request its
+  console window as the owner, so Windows can show the prompt in front, and tells you to look
+  for the flashing icon if no prompt appears.
+- **Unsigned releases accepted clients from anywhere.** The documentation says that until
+  releases are signed, the service only accepts clients installed in its administrator-only
+  folder, but the service didn't check this. It now rejects clients from any other folder
+  (folders listed in the `TrustedClientDirectories` policy are still accepted).
+
+### Changed
+
+- The dashboard no longer says "Running with administrator rights" for an administrator
+  account. The app itself never runs elevated, so it now says that the account is an
+  administrator's and that the service makes the system changes.
+
 ## [0.1.0] - 2026-12-08
 
 The first public release.
@@ -62,5 +87,6 @@ The first public release.
   and updates by the release checksum fetched over HTTPS. See
   [docs/security.md](docs/security.md#residual-risks).
 
-[Unreleased]: https://github.com/amemiya02/unmark/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/amemiya02/unmark/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/amemiya02/unmark/releases/tag/v0.1.1
 [0.1.0]: https://github.com/amemiya02/unmark/releases/tag/v0.1.0

@@ -17,7 +17,7 @@ public sealed class UnmarkClientOptions
     public TimeSpan DefaultCallTimeout { get; init; } = TimeSpan.FromSeconds(30);
     /// <summary>Verify the server process identity (disable only in tests).</summary>
     public bool VerifyServer { get; init; } = true;
-    public string ClientVersion { get; init; } = "0.1.0";
+    public string ClientVersion { get; init; } = "0.1.1";
     public TimeSpan ReconnectInitialDelay { get; init; } = TimeSpan.FromMilliseconds(500);
     public TimeSpan ReconnectMaxDelay { get; init; } = TimeSpan.FromSeconds(15);
     /// <summary>Test hook: supplies the transport instead of the named pipe (no identity check is run).</summary>
