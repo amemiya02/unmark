@@ -80,7 +80,22 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
                 <InfoBar x:Uid="ServiceBar" Grid.Row="0" x:Name="ServiceBar" IsOpen="{x:Bind Connection.IsDisconnected, Mode=OneWay}"
-                         Severity="Warning" IsClosable="False" Margin="16,8,16,0" />
+                         Severity="{x:Bind Connection.ServiceBarSeverity, Mode=OneWay}" IsClosable="False" Margin="16,8,16,0">
+                    <InfoBar.ActionButton>
+                        <Button x:Uid="ServiceBar_StartService" Command="{x:Bind Connection.StartServiceCommand}"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Visibility="{x:Bind helpers:Format.Vis(Connection.ShowStartService), Mode=OneWay}"
+                                IsEnabled="{x:Bind Connection.CanStartService, Mode=OneWay}" />
+                    </InfoBar.ActionButton>
+                    <InfoBar.Content>
+                        <StackPanel Spacing="6" Margin="0,0,0,8" Visibility="{x:Bind helpers:Format.Vis(Connection.HasServiceBarDetails), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Connection.StartServiceDetail, Mode=OneWay}" TextWrapping="Wrap"
+                                       Visibility="{x:Bind helpers:Format.VisText(Connection.StartServiceDetail), Mode=OneWay}" />
+                            <ProgressBar x:Uid="ServiceBar_StartingProgress" IsIndeterminate="True"
+                                         Visibility="{x:Bind helpers:Format.Vis(Connection.IsStartingService), Mode=OneWay}" />
+                        </StackPanel>
+                    </InfoBar.Content>
+                </InfoBar>
                 <Frame Grid.Row="1" x:Name="ContentFrame" />
             </Grid>
         </NavigationView>

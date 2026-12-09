@@ -37,6 +37,7 @@ public sealed partial class DashboardViewModel : PageViewModel
             // refreshes when the connection comes up. Refreshing on every failure would bypass that backoff.
             if (!Service.IsConnected)
             {
+                _ = Service.RefreshServiceStateAsync();
                 ShowUnavailable(Service.LastConnectError ?? Loc.Get("Dashboard_NotConnectedYet"));
                 return;
             }

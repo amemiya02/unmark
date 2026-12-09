@@ -184,6 +184,19 @@ public partial class ResourceTests
     }
 
     [Fact]
+    public void EveryServiceStartFailureOutcomeHasAMessage()
+    {
+        var keys = English.Keys.ToHashSet();
+        foreach (var outcome in Enum.GetValues<ServiceStartOutcome>())
+        {
+            if (ServiceControl.OutcomeMessageKey(outcome) is { } key)
+            {
+                Assert.Contains(key, keys);
+            }
+        }
+    }
+
+    [Fact]
     public void ChineseUsesTheGlossary()
     {
         var zh = Load("zh-Hans");

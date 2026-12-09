@@ -8,6 +8,7 @@ namespace Unmark.App.ViewModels;
 public abstract partial class PageViewModel : ObservableObject
 {
     protected static ServiceConnection Service => AppServices.Connection;
+    public ServiceConnection Connection => AppServices.Connection;
 
     [ObservableProperty] public partial bool IsBusy { get; set; }
     [ObservableProperty] public partial bool HasError { get; set; }

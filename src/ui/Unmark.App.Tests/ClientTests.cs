@@ -485,4 +485,18 @@ public class ClientTests
     [InlineData(null, false)]
     public void LocalSystemSpellingsMatchTheNativeClient(string? account, bool expected) =>
         Assert.Equal(expected, ServerVerifier.IsLocalSystemAccount(account));
+
+    [Theory]
+    [InlineData(1u, WindowsServiceState.Stopped)]
+    [InlineData(2u, WindowsServiceState.StartPending)]
+    [InlineData(3u, WindowsServiceState.StopPending)]
+    [InlineData(4u, WindowsServiceState.Running)]
+    [InlineData(5u, WindowsServiceState.ContinuePending)]
+    [InlineData(6u, WindowsServiceState.PausePending)]
+    [InlineData(7u, WindowsServiceState.Paused)]
+    [InlineData(0u, WindowsServiceState.Unknown)]
+    [InlineData(8u, WindowsServiceState.Unknown)]
+    [InlineData(99u, WindowsServiceState.Unknown)]
+    public void MapsScmServiceStates(uint currentState, WindowsServiceState expected) =>
+        Assert.Equal(expected, ServerVerifier.ServiceStateFromStatus(currentState));
 }

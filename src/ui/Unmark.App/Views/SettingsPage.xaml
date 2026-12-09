@@ -81,6 +81,10 @@
                            Visibility="{x:Bind helpers:Format.VisText(ViewModel.LastErrorText), Mode=OneWay}" />
             </Grid>
             <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Uid="Settings_StartService" Command="{x:Bind ViewModel.Connection.StartServiceCommand}"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Visibility="{x:Bind helpers:Format.Vis(ViewModel.Connection.ShowStartService), Mode=OneWay}"
+                        IsEnabled="{x:Bind ViewModel.Connection.CanStartService, Mode=OneWay}" />
                 <Button x:Uid="Settings_Reconnect" Command="{x:Bind ViewModel.ReconnectCommand}" />
                 <ProgressRing x:Uid="Settings_Connecting" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="20" Height="20" />
             </StackPanel>

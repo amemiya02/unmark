@@ -9,6 +9,20 @@ using Windows.Win32.System.Threading;
 
 namespace Unmark.Client;
 
+/// <summary>Status of the registered UnmarkSvc Windows service as reported by the Service Control Manager.</summary>
+public enum WindowsServiceState
+{
+    Unknown = 0,
+    NotInstalled = 1,
+    Stopped = 2,
+    StartPending = 3,
+    StopPending = 4,
+    Running = 5,
+    ContinuePending = 6,
+    PausePending = 7,
+    Paused = 8,
+}
+
 /// <summary>What a client found out about the pipe server; <see cref="ServerVerifier.Evaluate"/> decides on it.</summary>
 /// <param name="Pid">GetNamedPipeServerProcessId.</param>
 /// <param name="ProcessImage">The server's image path; null when OpenProcess was denied (always so for the LocalSystem
@@ -39,6 +53,7 @@ public static class ServerVerifier
     public const string ServiceName = "UnmarkSvc";
     private const string LocalSystemSid = "S-1-5-18";
     private const int ErrorAccessDenied = 5;
+    private const int ErrorServiceDoesNotExist = 1060;
     private const uint ServiceRunningState = 4; // SERVICE_RUNNING
 
     public static void Verify(PipeStream pipe)
@@ -202,6 +217,45 @@ public static class ServerVerifier
     /// </summary>
     public static uint? RunningServicePid(uint currentState, uint processId) =>
         currentState == ServiceRunningState && processId != 0 ? processId : null;
+
+    /// <summary>Maps SERVICE_STATUS_PROCESS.dwCurrentState (1..7) to <see cref="WindowsServiceState"/>.</summary>
+    public static WindowsServiceState ServiceStateFromStatus(uint currentState) => currentState switch
+    {
+        1 => WindowsServiceState.Stopped,
+        2 => WindowsServiceState.StartPending,
+        3 => WindowsServiceState.StopPending,
+        4 => WindowsServiceState.Running,
+        5 => WindowsServiceState.ContinuePending,
+        6 => WindowsServiceState.PausePending,
+        7 => WindowsServiceState.Paused,
+        _ => WindowsServiceState.Unknown,
+    };
+
+    /// <summary>Best-effort SCM query for UnmarkSvc's current state (readable by standard users); never throws.</summary>
+    public static unsafe WindowsServiceState QueryServiceState()
+    {
+        const uint SC_MANAGER_CONNECT = 0x0001;
+        const uint SERVICE_QUERY_STATUS = 0x0004;
+        using var scm = PInvoke.OpenSCManager(null, null, SC_MANAGER_CONNECT);
+        if (scm.IsInvalid)
+        {
+            return WindowsServiceState.Unknown;
+        }
+        using var service = PInvoke.OpenService(scm, ServiceName, SERVICE_QUERY_STATUS);
+        if (service.IsInvalid)
+        {
+            return Marshal.GetLastWin32Error() == ErrorServiceDoesNotExist
+                ? WindowsServiceState.NotInstalled
+                : WindowsServiceState.Unknown;
+        }
+        var status = default(Windows.Win32.System.Services.SERVICE_STATUS_PROCESS);
+        var bytes = new Span<byte>(&status, sizeof(Windows.Win32.System.Services.SERVICE_STATUS_PROCESS));
+        if (!PInvoke.QueryServiceStatusEx(service, Windows.Win32.System.Services.SC_STATUS_TYPE.SC_STATUS_PROCESS_INFO, bytes, out _))
+        {
+            return WindowsServiceState.Unknown;
+        }
+        return ServiceStateFromStatus((uint)status.dwCurrentState);
+    }
 
     /// <summary>The service's configured binary (lpBinaryPathName) and account (lpServiceStartName); readable by standard users.</summary>
     private static unsafe (string BinaryPath, string Account) QueryServiceConfig()

@@ -30,12 +30,14 @@ public sealed partial class DashboardPage : Page
     {
         ViewModel.RefreshCommand.Execute(null);
         AppServices.Connection.ConnectionChanged += OnConnectionChanged;
+        AppServices.Connection.PropertyChanged += OnConnectionPropertyChanged;
         _timer = new DispatcherTimerHolder(DispatcherQueue, TimeSpan.FromSeconds(15), () => ViewModel.RefreshCommand.Execute(null));
     }
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         AppServices.Connection.ConnectionChanged -= OnConnectionChanged;
+        AppServices.Connection.PropertyChanged -= OnConnectionPropertyChanged;
         _timer?.Dispose();
         _timer = null;
     }
@@ -44,6 +46,14 @@ public sealed partial class DashboardPage : Page
     private void OnConnectionChanged(object? sender, Unmark.Client.ConnectionState s)
     {
         if (s == Unmark.Client.ConnectionState.Connected) ViewModel.RefreshCommand.Execute(null);
+    }
+
+    private void OnConnectionPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ServiceConnection.LastConnectError) && !AppServices.Connection.IsConnected)
+        {
+            ViewModel.RefreshCommand.Execute(null);
+        }
     }
 
     private void TrackNew_Click(object sender, RoutedEventArgs e) => AppServices.Navigate(typeof(TrackInstallPage));

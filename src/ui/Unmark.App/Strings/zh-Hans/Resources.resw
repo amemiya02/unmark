@@ -118,6 +118,48 @@
   <data name="ServiceBar.Message" xml:space="preserve">
     <value>Unmark 无法连接到其后台服务。它会自动重试；服务运行后，各页面即可恢复正常。</value>
   </data>
+  <data name="ServiceBar_StartService.Content" xml:space="preserve">
+    <value>启动服务</value>
+  </data>
+  <data name="ServiceBar_StartService.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>启动 Unmark 服务（需要管理员权限）</value>
+  </data>
+  <data name="ServiceBar_StartService.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>启动 Unmark 后台服务（需要管理员权限）</value>
+  </data>
+  <data name="ServiceBar_StartingProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>正在启动 Unmark 服务</value>
+  </data>
+  <data name="ServiceStart_Starting" xml:space="preserve">
+    <value>正在启动 Unmark 服务…</value>
+  </data>
+  <data name="ServiceStart_Cancelled" xml:space="preserve">
+    <value>已取消启动服务。</value>
+  </data>
+  <data name="ServiceStart_NoProcess" xml:space="preserve">
+    <value>未能启动进程</value>
+  </data>
+  <data name="ServiceStart_LaunchFailed" xml:space="preserve">
+    <value>无法启动 Unmark 服务（{0}）。</value>
+  </data>
+  <data name="ServiceStart_AccessDenied" xml:space="preserve">
+    <value>启动 Unmark 服务需要管理员权限。</value>
+  </data>
+  <data name="ServiceStart_Disabled" xml:space="preserve">
+    <value>Unmark 服务在 Windows 服务中已被禁用。请将其启动类型设为“自动”后重试。</value>
+  </data>
+  <data name="ServiceStart_NotInstalled" xml:space="preserve">
+    <value>Unmark 服务尚未安装。请运行 unmark-setup.exe 进行安装。</value>
+  </data>
+  <data name="ServiceStart_Failed" xml:space="preserve">
+    <value>无法启动 Unmark 服务（错误 {0}）。</value>
+  </data>
+  <data name="ServiceStart_StoppedDuringStart" xml:space="preserve">
+    <value>Unmark 服务在启动过程中停止了。详情请查看 %ProgramData%\Unmark\logs。</value>
+  </data>
+  <data name="ServiceStart_TimedOut" xml:space="preserve">
+    <value>Unmark 服务未能在预期时间内就绪，此窗口将继续自动重试。</value>
+  </data>
   <data name="UpdateBar_Install.Content" xml:space="preserve">
     <value>更新并重启</value>
   </data>
@@ -237,6 +279,15 @@
   </data>
   <data name="Dashboard_Refreshing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>正在刷新</value>
+  </data>
+  <data name="Dashboard_StartService.Content" xml:space="preserve">
+    <value>启动服务</value>
+  </data>
+  <data name="Dashboard_StartService.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>启动 Unmark 服务（需要管理员权限）</value>
+  </data>
+  <data name="Dashboard_StartService.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>启动 Unmark 后台服务（需要管理员权限）</value>
   </data>
   <data name="Dashboard_Refresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>刷新状态</value>
@@ -1260,6 +1311,15 @@
   </data>
   <data name="Settings_LastError.Text" xml:space="preserve">
     <value>上次连接错误</value>
+  </data>
+  <data name="Settings_StartService.Content" xml:space="preserve">
+    <value>启动服务</value>
+  </data>
+  <data name="Settings_StartService.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>启动 Unmark 服务（需要管理员权限）</value>
+  </data>
+  <data name="Settings_StartService.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>启动 Unmark 后台服务（需要管理员权限）</value>
   </data>
   <data name="Settings_Reconnect.Content" xml:space="preserve">
     <value>立即重新连接</value>

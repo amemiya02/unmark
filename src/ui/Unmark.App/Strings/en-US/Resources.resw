@@ -118,6 +118,50 @@
   <data name="ServiceBar.Message" xml:space="preserve">
     <value>Unmark cannot reach its background service. It keeps retrying automatically; pages will work again as soon as the service is running.</value>
   </data>
+  <data name="ServiceBar_StartService.Content" xml:space="preserve">
+    <value>Start service</value>
+  </data>
+  <data name="ServiceBar_StartService.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Start the Unmark service (requires administrator permission)</value>
+  </data>
+  <data name="ServiceBar_StartService.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Start the Unmark background service (requires administrator permission)</value>
+  </data>
+  <data name="ServiceBar_StartingProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Starting the Unmark service</value>
+  </data>
+  <data name="ServiceStart_Starting" xml:space="preserve">
+    <value>Starting the Unmark service...</value>
+  </data>
+  <data name="ServiceStart_Cancelled" xml:space="preserve">
+    <value>Starting the service was cancelled.</value>
+  </data>
+  <data name="ServiceStart_NoProcess" xml:space="preserve">
+    <value>no process was started</value>
+  </data>
+  <data name="ServiceStart_LaunchFailed" xml:space="preserve">
+    <value>Could not start the Unmark service ({0}).</value>
+    <comment>{0}: error message</comment>
+  </data>
+  <data name="ServiceStart_AccessDenied" xml:space="preserve">
+    <value>Administrator permission is required to start the Unmark service.</value>
+  </data>
+  <data name="ServiceStart_Disabled" xml:space="preserve">
+    <value>The Unmark service is disabled in Windows Services. Set its startup type to Automatic, then try again.</value>
+  </data>
+  <data name="ServiceStart_NotInstalled" xml:space="preserve">
+    <value>The Unmark service is not installed. Run unmark-setup.exe to install it.</value>
+  </data>
+  <data name="ServiceStart_Failed" xml:space="preserve">
+    <value>Could not start the Unmark service (error {0}).</value>
+    <comment>{0}: Windows exit code from sc.exe</comment>
+  </data>
+  <data name="ServiceStart_StoppedDuringStart" xml:space="preserve">
+    <value>The Unmark service stopped while starting. Check %ProgramData%\Unmark\logs for details.</value>
+  </data>
+  <data name="ServiceStart_TimedOut" xml:space="preserve">
+    <value>The Unmark service did not become ready in time. This window will keep retrying automatically.</value>
+  </data>
   <data name="UpdateBar_Install.Content" xml:space="preserve">
     <value>Update and restart</value>
   </data>
@@ -240,6 +284,15 @@
   </data>
   <data name="Dashboard_Refreshing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Refreshing</value>
+  </data>
+  <data name="Dashboard_StartService.Content" xml:space="preserve">
+    <value>Start service</value>
+  </data>
+  <data name="Dashboard_StartService.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Start the Unmark service (requires administrator permission)</value>
+  </data>
+  <data name="Dashboard_StartService.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Start the Unmark background service (requires administrator permission)</value>
   </data>
   <data name="Dashboard_Refresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Refresh status</value>
@@ -1280,6 +1333,15 @@
   </data>
   <data name="Settings_LastError.Text" xml:space="preserve">
     <value>Last connection error</value>
+  </data>
+  <data name="Settings_StartService.Content" xml:space="preserve">
+    <value>Start service</value>
+  </data>
+  <data name="Settings_StartService.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Start the Unmark service (requires administrator permission)</value>
+  </data>
+  <data name="Settings_StartService.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Start the Unmark background service (requires administrator permission)</value>
   </data>
   <data name="Settings_Reconnect.Content" xml:space="preserve">
     <value>Reconnect now</value>
