@@ -68,7 +68,7 @@ struct CoreConfig {
     // Registry key holding the audit-head anchor ("HKLM\\SOFTWARE\\Unmark\\State");
     // empty disables anchoring (truncation of the newest audit rows is then undetectable).
     std::wstring audit_anchor_key;
-    std::string service_version = "0.1.1";
+    std::string service_version = "0.1.2";
     std::chrono::minutes prompt_timeout{30};
     std::chrono::hours max_tracking_duration{24};
 };

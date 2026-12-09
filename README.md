@@ -107,7 +107,7 @@ were installed, tracked and removed by a real Unmark build.</sub>
    [latest release](https://github.com/amemiya02/unmark/releases/latest).
 2. Optional but recommended: check the download.
    ```powershell
-   (Get-FileHash .\unmark-0.1.1-win-x64.zip -Algorithm SHA256).Hash.ToLower()
+   (Get-FileHash .\unmark-0.1.2-win-x64.zip -Algorithm SHA256).Hash.ToLower()
    # compare with the line for the zip in SHA256SUMS.txt
    ```
 3. Extract the zip and run **`unmark-setup.exe`**. Accept the administrator prompt.
@@ -117,7 +117,7 @@ Setup installs into `%ProgramFiles%\Unmark\<version>\`, registers and starts the
 When you start it normally (for example by double-clicking), it then opens Unmark for you, never elevated.
 
 > [!NOTE]
-> Release 0.1.1 is **not code-signed** yet, so SmartScreen may warn that the publisher is
+> Release 0.1.2 is **not code-signed** yet, so SmartScreen may warn that the publisher is
 > unknown (**More info → Run anyway**). Until releases are signed, the service trusts a client
 > because of where it is installed (an administrator-only folder), not because of a signature. See
 > [Known limitations](#known-limitations).

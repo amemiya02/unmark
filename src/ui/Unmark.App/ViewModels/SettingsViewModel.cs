@@ -20,7 +20,7 @@ public sealed partial class SettingsViewModel : PageViewModel
 
     public UpdateService Updates => AppServices.Updates;
 
-    public string AppVersion { get; } = typeof(SettingsViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.1";
+    public string AppVersion { get; } = typeof(SettingsViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.1.2";
     public string AppVersionText => Loc.Format("About_Version", AppVersion);
     public string RuntimeText { get; } = Loc.Format("About_Runtime", RuntimeInformation.FrameworkDescription, RuntimeInformation.OSDescription, RuntimeInformation.ProcessArchitecture);
 

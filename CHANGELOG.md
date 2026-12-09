@@ -6,6 +6,23 @@ All notable changes to Unmark are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-09
+
+### Added
+
+- **On-demand "Start service" button in the desktop app.** When the background `UnmarkSvc`
+  service is stopped, the app now shows a **Start service** button in the top service banner, on
+  the Dashboard card, and in Settings → Service connection. The app itself stays unprivileged
+  (`asInvoker`): clicking the button launches `%SystemRoot%\System32\sc.exe start UnmarkSvc`
+  with an on-demand Windows administrator prompt, reports cancellation or startup errors, and
+  reconnects automatically once the service is running.
+
+### Fixed
+
+- **Immediate connection error updates and logging.** Dashboard and Settings now refresh right
+  away when a connection attempt fails instead of waiting up to 15 seconds on "Not connected
+  yet", and connection failures are written to the app log (`%LOCALAPPDATA%\Unmark\logs`).
+
 ## [0.1.1] - 2026-12-08
 
 ### Fixed
@@ -87,6 +104,7 @@ The first public release.
   and updates by the release checksum fetched over HTTPS. See
   [docs/security.md](docs/security.md#residual-risks).
 
-[Unreleased]: https://github.com/amemiya02/unmark/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/amemiya02/unmark/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/amemiya02/unmark/releases/tag/v0.1.2
 [0.1.1]: https://github.com/amemiya02/unmark/releases/tag/v0.1.1
 [0.1.0]: https://github.com/amemiya02/unmark/releases/tag/v0.1.0
