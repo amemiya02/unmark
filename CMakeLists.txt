@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.28)
 # vcpkg manifest mode: dependencies come from vcpkg.json; the toolchain file is supplied by
 # CMakePresets.json ($env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake).
 project(unmark
-    VERSION 0.1.2
+    VERSION 0.1.3
     DESCRIPTION "Driverless Windows software installation tracker and clean uninstaller"
     LANGUAGES CXX RC)
 

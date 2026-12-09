@@ -85,7 +85,7 @@
 1. 从[最新发布版本](https://github.com/amemiya02/unmark/releases/latest)下载 `unmark-<version>-win-x64.zip` 和 `SHA256SUMS.txt`。
 2. 可选，但建议执行：校验下载的文件。
    ```powershell
-   (Get-FileHash .\unmark-0.1.2-win-x64.zip -Algorithm SHA256).Hash.ToLower()
+   (Get-FileHash .\unmark-0.1.3-win-x64.zip -Algorithm SHA256).Hash.ToLower()
    # 与 SHA256SUMS.txt 中该 zip 对应的那一行比对
    ```
 3. 解压 zip，运行 **`unmark-setup.exe`**，并在管理员权限提示中确认。
@@ -93,7 +93,7 @@
 安装程序会将 Unmark 安装到 `%ProgramFiles%\Unmark\`，注册并启动 `UnmarkSvc` 服务，在“开始”菜单中添加快捷方式，并在**设置 → 应用**中添加条目。如果是正常启动（例如双击运行），安装完成后它会以非管理员身份打开 Unmark。
 
 > [!NOTE]
-> 0.1.2 版本尚**未进行代码签名**，因此 SmartScreen 可能会提示发布者未知（点击**更多信息 → 仍要运行**即可）。在发布版本签名之前，服务信任客户端的依据是它的安装位置（一个仅管理员可写的目录），而不是签名。参见[已知限制](#已知限制)。
+> 0.1.3 版本尚**未进行代码签名**，因此 SmartScreen 可能会提示发布者未知（点击**更多信息 → 仍要运行**即可）。在发布版本签名之前，服务信任客户端的依据是它的安装位置（一个仅管理员可写的目录），而不是签名。参见[已知限制](#已知限制)。
 
 ### 卸载 Unmark
 

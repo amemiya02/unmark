@@ -6,6 +6,26 @@ All notable changes to Unmark are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-09
+
+### Changed
+
+- **Fixed install directory (`%ProgramFiles%\Unmark\`) with atomic backup-and-rollback updates.**
+  Unmark now installs directly into `%ProgramFiles%\Unmark\` instead of creating a new
+  `%ProgramFiles%\Unmark\<version>\` subfolder on every release, so Desktop shortcuts, taskbar
+  pins, and `PATH` entries stay valid across updates and old version folders no longer
+  accumulate.
+- **In-place swap with automatic rollback and legacy cleanup.** Updates stage into
+  `.staging-<version>`, close running Unmark processes under the install root, move the current
+  files to `.backup-<id>`, move the new build into place, and verify that `UnmarkSvc` reaches
+  `RUNNING`. If startup fails, the backup (or previous `0.1.x` version folder) and service
+  configuration are restored automatically; once the new service is running, backups and any
+  legacy `0.1.x` version folders are removed.
+- **Seamless self-update relaunch (`update --launch`).** `unmark-setup.exe update` now relocates
+  itself out of the install directory before elevating so it can replace itself in place, and
+  **Update and restart** passes `--launch` so the non-elevated launcher starts the updated
+  desktop app after the update finishes.
+
 ## [0.1.2] - 2026-12-09
 
 ### Added
@@ -104,7 +124,8 @@ The first public release.
   and updates by the release checksum fetched over HTTPS. See
   [docs/security.md](docs/security.md#residual-risks).
 
-[Unreleased]: https://github.com/amemiya02/unmark/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/amemiya02/unmark/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/amemiya02/unmark/releases/tag/v0.1.3
 [0.1.2]: https://github.com/amemiya02/unmark/releases/tag/v0.1.2
 [0.1.1]: https://github.com/amemiya02/unmark/releases/tag/v0.1.1
 [0.1.0]: https://github.com/amemiya02/unmark/releases/tag/v0.1.0
