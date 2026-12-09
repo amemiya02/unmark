@@ -104,15 +104,16 @@ free. This document lists the invariants the code keeps, and why.
 - **Loading and child processes.**
   - Imports are resolved from System32 only (`/DEPENDENTLOADFLAG:0x800`), so DLLs planted next to the exe in a Downloads folder are ignored.
   - `wmain` calls `SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32)` before anything else is loaded.
-  - System tools (such as `tar.exe`) are started by absolute System32 path. Apart from those, setup only starts itself (to elevate, or from a private copy when uninstalling) and the installed app.
+  - System tools (such as `tar.exe`) are started by absolute System32 path. Apart from those, setup only starts itself (to elevate, or from a private copy when updating or uninstalling) and the installed app.
 - **The package.**
   - Only the known top-level entries are accepted.
   - Links, hard links and reparse points are refused everywhere.
-  - Files are copied without following links into a fresh admin-only `<version>.partial` folder and validated there again, so there is no TOCTOU window between check and use.
+  - Files are copied without following links into a fresh admin-only `.staging-<version>` folder and validated there again, so there is no TOCTOU window between check and use.
   - The service binary's FILEVERSION must match the version being installed.
-- **Side-by-side versions.**
-  - The package goes to `%ProgramFiles%\Unmark\<version>\`, and the service is switched by running the new `unmark-service.exe --install`.
-  - If the new service doesn't reach `RUNNING` within 60 s, the previous version is restored (exit code 6).
+- **Fixed install directory with atomic rollback.**
+  - The active installation always lives directly in `%ProgramFiles%\Unmark\`, keeping Start Menu shortcuts, user Desktop shortcuts, taskbar pins and `PATH` entries stable across updates.
+  - During activation, existing top-level files are moved into a temporary admin-only `.backup-<hex>` folder before moving the validated staging files into place and running `unmark-service.exe --install`.
+  - If the new service doesn't reach `RUNNING` within 60 s, the backup is moved back into place and restarted (exit code 6). Once the new service is running, the temporary backup and any legacy `0.1.x` version folders are deleted.
 - **Updates.**
   - Downloads use HTTPS only (TLS 1.2+); redirects must stay on `https` and on `github.com`, `api.github.com` or `*.githubusercontent.com`.
   - TLS chains must end in a root from the machine's trusted root store, so a root certificate added only to the user's store can't intercept the elevated updater.

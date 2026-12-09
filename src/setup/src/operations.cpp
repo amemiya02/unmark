@@ -65,16 +65,16 @@ std::vector<std::wstring> root_children(const std::wstring& root) {
     return out;
 }
 
-// Everything below the root except the current and the previous version. In-use trees (an
-// older UI still running) are skipped silently; they are retried by the next update.
-std::uint64_t remove_old_versions(Context& ctx, const Version& current, const std::optional<Version>& keep) {
+// Everything below the root that belongs to a legacy 0.1.x versioned install or a previous
+// interrupted update (.staging-*, .backup-*, .failed-*, *.partial, *.retired-*). Unrelated
+// entries and the active fixed-layout files (EntryKind::other) are never touched.
+std::uint64_t remove_old_versions(Context& ctx, const RemoveOptions& clean_opts) {
     std::uint64_t removed = 0;
     for (const auto& name : root_children(ctx.layout.root)) {
         const auto entry = classify_root_entry(name);
         if (entry.kind == EntryKind::other) continue;
-        if (entry.kind == EntryKind::version && (*entry.version == current || (keep && *entry.version == *keep))) continue;
         const auto dir = ctx.layout.root + L"\\" + name;
-        const auto report = remove_tree(dir);
+        const auto report = remove_tree(dir, clean_opts);
         if (report.failed.empty()) {
             if (entry.kind == EntryKind::version) ++removed;
             ctx.log.detail("removed " + u8(dir));
@@ -83,6 +83,14 @@ std::uint64_t remove_old_versions(Context& ctx, const Version& current, const st
         }
     }
     return removed;
+}
+
+std::vector<std::wstring> existing_package_entries(const std::wstring& dir) {
+    std::vector<std::wstring> out;
+    for (const wchar_t* name : k_package_entries) {
+        if (exists(dir + L"\\" + name)) out.emplace_back(name);
+    }
+    return out;
 }
 
 // The data directory under ProgramData, which any user may have created before Unmark was
@@ -189,7 +197,7 @@ OutcomeStatus ensure_update_checks_allowed(Platform& platform) {
 }
 
 OutcomeStatus ensure_not_busy(Context& ctx, const std::optional<InstallRecord>& installed) {
-    const auto cli = installed && is_inside(installed->current_dir, ctx.layout.root)
+    const auto cli = installed && is_inside(installed->current_dir, ctx.layout.root, true)
                          ? installed->current_dir + L"\\" + k_cli_exe
                          : std::wstring{};
     const auto busy = ctx.platform.query_busy(cli);
@@ -237,11 +245,11 @@ Outcome<TreeStats> validate_staged(Context& ctx, const std::wstring& dir, const 
 }
 
 Outcome<Activation> activate_staged(Context& ctx, const Version& v, const std::optional<InstallRecord>& previous,
-                                    const SignerPolicy& signer) {
+                                    const SignerPolicy& signer, const std::wstring& trash_dir) {
     auto& log = ctx.log;
     auto& pf = ctx.platform;
     const auto staging = ctx.layout.staging_dir(v);
-    const auto target = ctx.layout.version_dir(v);
+    const auto target = ctx.layout.install_dir();
 
     auto stats = validate_staged(ctx, staging, v, signer);
     if (!stats) {
@@ -258,33 +266,46 @@ Outcome<Activation> activate_staged(Context& ctx, const Version& v, const std::o
     ::SetConsoleCtrlHandler(nullptr, TRUE);
     auto restore_ctrl_c = wil::scope_exit([] { ::SetConsoleCtrlHandler(nullptr, FALSE); });
 
-    // What to restart if the new version does not run: the recorded previous version, else the
-    // binary the service runs now (no or an unreadable install record), but only a binary in a
-    // version directory of the install root and never the one being installed.
     const auto new_service = target + L"\\" + k_service_exe;
-    const auto usable_rollback = [&](const std::wstring& exe) {
-        return is_inside(exe, ctx.layout.root) && exists(exe) && path::normalized_key(exe) != path::normalized_key(new_service);
+    const bool had_fixed_service = exists(new_service);
+
+    // When migrating from a legacy 0.1.x versioned folder (<root>\<ver>\), the rollback target
+    // is the legacy service binary (never touched until the new service runs). Only a binary
+    // inside the install root is ever trusted for rollback.
+    const auto usable_legacy_rollback = [&](const std::wstring& exe) {
+        return is_inside(exe, ctx.layout.root) && exists(exe) &&
+               path::normalized_key(exe) != path::normalized_key(new_service);
     };
-    std::optional<std::wstring> rollback_exe;
-    std::string rollback_label;
-    if (previous && usable_rollback(previous->current_dir + L"\\" + k_service_exe)) {
-        rollback_exe = previous->current_dir + L"\\" + k_service_exe;
-        rollback_label = "version " + previous->version.text();
-    } else if (const auto svc = pf.query_service(); svc && !svc->binary_path.empty()) {
-        std::wstring bin = svc->binary_path;
-        if (bin.starts_with(L'"')) bin = bin.substr(1, bin.find(L'"', 1) == std::wstring::npos ? std::wstring::npos
-                                                                                                : bin.find(L'"', 1) - 1);
-        if (usable_rollback(bin)) {
-            rollback_exe = path::normalize(bin);
-            rollback_label = u8(*rollback_exe);
+    std::optional<std::wstring> legacy_rollback_exe;
+    std::string rollback_label = previous ? ("version " + previous->version.text()) : "the previous version";
+    if (!had_fixed_service) {
+        if (previous && usable_legacy_rollback(previous->current_dir + L"\\" + k_service_exe)) {
+            legacy_rollback_exe = previous->current_dir + L"\\" + k_service_exe;
+        } else if (const auto svc = pf.query_service(); svc && !svc->binary_path.empty()) {
+            std::wstring bin = svc->binary_path;
+            if (bin.starts_with(L'"')) {
+                bin = bin.substr(1, bin.find(L'"', 1) == std::wstring::npos ? std::wstring::npos : bin.find(L'"', 1) - 1);
+            }
+            if (usable_legacy_rollback(bin)) {
+                legacy_rollback_exe = path::normalize(bin);
+                rollback_label = u8(*legacy_rollback_exe);
+            }
         }
     }
     const auto restart_previous = [&]() -> bool {
-        if (!rollback_exe) return false;
-        log.info("Restarting the previous Unmark service ({})", rollback_label);
-        auto st = pf.install_service(*rollback_exe);
-        if (!st) log.error("restarting the previous service failed: {}", reason(st.error()));
-        return static_cast<bool>(st);
+        if (had_fixed_service && exists(new_service)) {
+            log.info("Restarting the previous Unmark service ({})", rollback_label);
+            auto st = pf.install_service(new_service);
+            if (!st) log.error("restarting the previous service failed: {}", reason(st.error()));
+            return static_cast<bool>(st);
+        }
+        if (legacy_rollback_exe) {
+            log.info("Restarting the previous Unmark service ({})", rollback_label);
+            auto st = pf.install_service(*legacy_rollback_exe);
+            if (!st) log.error("restarting the previous service failed: {}", reason(st.error()));
+            return static_cast<bool>(st);
+        }
+        return false;
     };
 
     log.info("Stopping the Unmark service");
@@ -292,48 +313,96 @@ Outcome<Activation> activate_staged(Context& ctx, const Version& v, const std::o
         (void)remove_tree(staging);
         return fail_with(exit_code::io, "cannot stop the Unmark service: " + reason(st.error()));
     }
+    // Release files inside the fixed install tree (UI, CLI) before swapping directories;
+    // close_processes_under skips unmark-setup.exe and unmark-service.exe.
+    pf.close_processes_under(ctx.layout.root, log);
 
-    std::optional<std::wstring> retired;
-    if (exists(target)) {
-        retired = target + L".retired-" + random_suffix();
-        if (!::MoveFileExW(ext(target).c_str(), ext(*retired).c_str(), 0)) {
-            const DWORD err = ::GetLastError();
+    RemoveOptions clean_opts;
+    if (!trash_dir.empty() && same_volume(trash_dir, ctx.layout.root)) {
+        clean_opts.trash_dir = trash_dir;
+    }
+    clean_opts.reboot_fallback = ctx.enforce_acl;
+    clean_opts.reboot_directories = true;
+
+    std::optional<std::wstring> backup;
+    std::vector<std::wstring> backed_up;
+    const auto restore_backup_files = [&] {
+        if (!backup) return;
+        for (const auto& entry : backed_up) {
+            (void)::MoveFileExW(ext(*backup + L"\\" + entry).c_str(), ext(target + L"\\" + entry).c_str(), 0);
+        }
+        (void)remove_tree(*backup, clean_opts);
+        backup.reset();
+        backed_up.clear();
+    };
+
+    const auto existing = existing_package_entries(target);
+    if (!existing.empty()) {
+        auto b = create_private_directory(target, L".backup-", ctx.enforce_acl ? k_sddl_install_root : nullptr);
+        if (!b) {
             (void)remove_tree(staging);
             restart_previous();
-            return fail_with(exit_code::io, std::format("{} is in use ({}); close Unmark and retry", u8(target),
-                                                        win32_reason(err)));
+            return fail_with(exit_code::io, "cannot create a backup directory: " + reason(b.error()));
         }
-    }
-    if (!::MoveFileExW(ext(staging).c_str(), ext(target).c_str(), 0)) {
-        const DWORD err = ::GetLastError();
-        if (retired) ::MoveFileExW(ext(*retired).c_str(), ext(target).c_str(), 0);
-        (void)remove_tree(staging);
-        restart_previous();
-        return fail_with(exit_code::io, std::format("cannot move the new version into place: {}", win32_reason(err)));
+        backup = std::move(*b);
+        for (const auto& entry : existing) {
+            const auto from = target + L"\\" + entry;
+            const auto to = *backup + L"\\" + entry;
+            if (!::MoveFileExW(ext(from).c_str(), ext(to).c_str(), 0)) {
+                const DWORD err = ::GetLastError();
+                restore_backup_files();
+                (void)remove_tree(staging);
+                restart_previous();
+                return fail_with(exit_code::io, std::format("{} is in use ({}); close Unmark and retry", u8(from),
+                                                            win32_reason(err)));
+            }
+            backed_up.push_back(entry);
+        }
     }
 
+    std::vector<std::wstring> placed;
+    for (const auto& entry : root_children(staging)) {
+        const auto from = staging + L"\\" + entry;
+        const auto to = target + L"\\" + entry;
+        if (!::MoveFileExW(ext(from).c_str(), ext(to).c_str(), 0)) {
+            const DWORD err = ::GetLastError();
+            for (const auto& p : placed) {
+                (void)::MoveFileExW(ext(target + L"\\" + p).c_str(), ext(staging + L"\\" + p).c_str(), 0);
+            }
+            restore_backup_files();
+            (void)remove_tree(staging);
+            restart_previous();
+            return fail_with(exit_code::io, std::format("cannot move the new version into place: {}", win32_reason(err)));
+        }
+        placed.push_back(entry);
+    }
+    (void)remove_tree(staging);
+
     log.info("Registering and starting the Unmark service {}", v.text());
-    if (auto st = pf.install_service(target + L"\\" + k_service_exe); !st) {
+    if (auto st = pf.install_service(new_service); !st) {
         log.error("the Unmark service {} did not start: {}", v.text(), reason(st.error()));
         (void)pf.stop_service();
-        if (retired) {
-            // Same version reinstalled: bring the previous tree back under its name.
-            const auto failed_tree = target + L".retired-" + random_suffix();
-            if (::MoveFileExW(ext(target).c_str(), ext(failed_tree).c_str(), 0) &&
-                ::MoveFileExW(ext(*retired).c_str(), ext(target).c_str(), 0)) {
-                (void)remove_tree(failed_tree);
-                if (pf.install_service(target + L"\\" + k_service_exe)) {
-                    return fail_with(exit_code::rolled_back,
-                                     "the reinstalled service did not start; the previous files were restored");
+        pf.close_processes_under(ctx.layout.root, log);
+        if (auto failed = create_private_directory(target, L".failed-", ctx.enforce_acl ? k_sddl_install_root : nullptr)) {
+            for (const auto& p : placed) {
+                if (!::MoveFileExW(ext(target + L"\\" + p).c_str(), ext(*failed + L"\\" + p).c_str(), 0)) {
+                    (void)remove_tree(target + L"\\" + p, clean_opts);
                 }
             }
-            return fail_with(exit_code::io, "the Unmark service did not start and could not be restored");
+            (void)remove_tree(*failed, clean_opts);
+        } else {
+            for (const auto& p : placed) (void)remove_tree(target + L"\\" + p, clean_opts);
         }
-        if (restart_previous()) {
-            (void)remove_tree(target);
-            return fail_with(exit_code::rolled_back,
-                             std::format("the new Unmark service {} did not start ({}); {} was restored", v.text(),
-                                         reason(st.error()), rollback_label));
+
+        const bool had_previous = had_fixed_service || legacy_rollback_exe.has_value();
+        restore_backup_files();
+        if (had_previous) {
+            if (restart_previous()) {
+                return fail_with(exit_code::rolled_back,
+                                 std::format("the new Unmark service {} did not start ({}); {} was restored", v.text(),
+                                             reason(st.error()), rollback_label));
+            }
+            return fail_with(exit_code::io, "the Unmark service did not start and could not be restored");
         }
         return fail_with(exit_code::io, "the Unmark service did not start: " + reason(st.error()));
     }
@@ -358,8 +427,8 @@ Outcome<Activation> activate_staged(Context& ctx, const Version& v, const std::o
     if (auto st = pf.write_install_record(record); !st) {
         problems.push_back("install record: " + reason(st.error()));
     }
-    if (retired) (void)remove_tree(*retired);
-    result.removed_versions = remove_old_versions(ctx, v, result.previous);
+    if (backup) (void)remove_tree(*backup, clean_opts);
+    result.removed_versions = remove_old_versions(ctx, clean_opts);
     if (!problems.empty()) {
         std::string joined;
         for (const auto& p : problems) joined += (joined.empty() ? "" : "; ") + p;
@@ -395,14 +464,14 @@ Outcome<Activation> install_package(Context& ctx, const InstallOptions& o) {
     if (!aside.empty()) {
         log.warn("{} was writable by non-administrators; it was moved to {} and recreated", u8(ctx.layout.root), u8(aside));
     }
-    if (is_inside(source, ctx.layout.root, true) && path::key(source) != path::key(ctx.layout.version_dir(v))) {
+    if (is_inside(source, ctx.layout.root, true)) {
         return fail_with(exit_code::usage, "run the installer from its package, not from " + u8(source));
     }
     const auto staging = ctx.layout.staging_dir(v);
     if (const auto stale = remove_tree(staging); !stale.failed.empty()) {
         return fail_with(exit_code::io, "cannot remove the stale " + u8(staging));
     }
-    log.info("Copying Unmark {} to {}", v.text(), u8(ctx.layout.version_dir(v)));
+    log.info("Copying Unmark {} to {}", v.text(), u8(ctx.layout.install_dir()));
     // Created with the install root DACL itself: inheritance from a misconfigured root cannot
     // make the staged binaries writable for anyone else.
     if (auto c = copy_tree(source, staging, ctx.enforce_acl ? k_sddl_install_root : nullptr); !c) {
@@ -410,7 +479,7 @@ Outcome<Activation> install_package(Context& ctx, const InstallOptions& o) {
         const int code = c.error().code == Errc::precondition_failed ? exit_code::integrity : exit_code::io;
         return fail_with(code, "copying the package failed: " + reason(c.error()));
     }
-    return activate_staged(ctx, v, previous, o.signer);
+    return activate_staged(ctx, v, previous, o.signer, o.trash_dir);
 }
 
 Outcome<Activation> update(Context& ctx, const UpdateOptions& o) {
@@ -539,7 +608,7 @@ Outcome<Activation> update(Context& ctx, const UpdateOptions& o) {
                                                                      str::trim(std::string_view(extracted->output)))
                                                        : reason(extracted.error())));
     }
-    return activate_staged(ctx, target, installed, o.signer);
+    return activate_staged(ctx, target, installed, o.signer, o.trash_dir);
 }
 
 Outcome<UninstallResult> uninstall(Context& ctx, const UninstallOptions& o) {

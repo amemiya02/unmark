@@ -107,13 +107,14 @@ Releases come from GitHub `amemiya02/unmark`: `GET https://api.github.com/repos/
   banner says "A newer version of Unmark is installed" and offers "Restart into the installed version" instead.
 
 "Update and restart" (the app itself is never elevated):
-1. Offered only when the app runs from `%ProgramFiles%\Unmark\<version>\app\` and `..\unmark-setup.exe` exists; otherwise
-   the user is pointed to the GitHub release page.
+1. Offered only when the app runs from `%ProgramFiles%\Unmark\app\` (or a legacy `%ProgramFiles%\Unmark\<version>\app\`)
+   and `..\unmark-setup.exe` exists; otherwise the user is pointed to the GitHub release page.
 2. Refused while the service reports an active tracking session or uninstall run (`system.status`).
-3. After a confirmation dialog, runs `unmark-setup.exe update --version X.Y.Z --no-pause` (hidden console) with the `runas`
-   verb (Windows shows the UAC prompt; declining shows "Update cancelled") and waits for it. The process is started on a
-   worker thread, so the window keeps responding while the UAC prompt is open. The version must be what unmark-setup
-   accepts: `MAJOR.MINOR.PATCH`, ASCII digits, no leading zeros, each part at most 65535.
+3. After a confirmation dialog, runs `unmark-setup.exe update --version X.Y.Z --no-pause --launch` (unelevated, hidden
+   console). `unmark-setup` requests UAC itself, downloads and verifies the release before touching the installation,
+   closes the running UI only when swapping `%ProgramFiles%\Unmark\` in place, and relaunches the updated `Unmark.exe`
+   unelevated. The version must be what unmark-setup accepts: `MAJOR.MINOR.PATCH`, ASCII digits, no leading zeros, each
+   part at most 65535.
 4. Exit codes (stable; meanings never change):
 
    | Code | Meaning | App |

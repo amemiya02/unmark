@@ -224,15 +224,40 @@ std::wstring own_image_path() {
     return path::normalize(buf);
 }
 
-std::wstring Layout::version_dir(const Version& v) const { return root + L"\\" + v.wtext(); }
-std::wstring Layout::staging_dir(const Version& v) const { return root + L"\\" + v.wtext() + L".partial"; }
+std::wstring Layout::staging_dir(const Version& v) const { return root + L"\\.staging-" + v.wtext(); }
+std::wstring Layout::legacy_version_dir(const Version& v) const { return root + L"\\" + v.wtext(); }
+
+namespace {
+bool is_hex_suffix(std::wstring_view suffix) noexcept {
+    return !suffix.empty() && suffix.size() <= 32 &&
+           suffix.find_first_not_of(L"0123456789abcdef") == std::wstring_view::npos;
+}
+}  // namespace
 
 RootEntry classify_root_entry(std::wstring_view name) {
-    // Suffixes first: "1.0.0-rc.1.partial" would also parse as a pre-release version.
     RootEntry e;
-    constexpr std::wstring_view staging = L".partial";
-    if (name.ends_with(staging)) {
-        if (auto v = parse_version(name.substr(0, name.size() - staging.size()))) {
+    constexpr std::wstring_view new_staging = L".staging-";
+    if (name.starts_with(new_staging)) {
+        if (auto v = parse_version(name.substr(new_staging.size()))) {
+            e.kind = EntryKind::staging;
+            e.version = std::move(v);
+        }
+        return e;
+    }
+    constexpr std::wstring_view backup = L".backup-";
+    if (name.starts_with(backup)) {
+        if (is_hex_suffix(name.substr(backup.size()))) e.kind = EntryKind::backup;
+        return e;
+    }
+    constexpr std::wstring_view failed = L".failed-";
+    if (name.starts_with(failed)) {
+        if (is_hex_suffix(name.substr(failed.size()))) e.kind = EntryKind::backup;
+        return e;
+    }
+    // Legacy 0.1.x suffixes first: "1.0.0-rc.1.partial" would also parse as a pre-release version.
+    constexpr std::wstring_view legacy_staging = L".partial";
+    if (name.ends_with(legacy_staging)) {
+        if (auto v = parse_version(name.substr(0, name.size() - legacy_staging.size()))) {
             e.kind = EntryKind::staging;
             e.version = std::move(v);
         }
@@ -241,9 +266,7 @@ RootEntry classify_root_entry(std::wstring_view name) {
     constexpr std::wstring_view retired = L".retired-";
     if (const auto pos = name.find(retired); pos != std::wstring_view::npos) {
         const auto suffix = name.substr(pos + retired.size());
-        const bool hex = !suffix.empty() && suffix.size() <= 32 &&
-                         suffix.find_first_not_of(L"0123456789abcdef") == std::wstring_view::npos;
-        if (auto v = parse_version(name.substr(0, pos)); v && hex) {
+        if (auto v = parse_version(name.substr(0, pos)); v && is_hex_suffix(suffix)) {
             e.kind = EntryKind::retired;
             e.version = std::move(v);
         }

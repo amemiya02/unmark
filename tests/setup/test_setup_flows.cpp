@@ -61,6 +61,7 @@ struct FakePlatform final : Platform {
     std::wstring service_exe;
     std::vector<std::wstring> installs;
     int stops = 0;
+    int closed_processes = 0;
     BusyInfo busy;
     std::function<bool(const std::wstring&)> service_starts = [](const std::wstring&) { return true; };
     std::map<std::wstring, crypto::SignatureInfo> signatures;
@@ -131,7 +132,7 @@ struct FakePlatform final : Platform {
         const auto it = signatures.find(path::normalized_key(file));
         return it != signatures.end() ? it->second : crypto::SignatureInfo{true, false, {}, {}, "unsigned"};
     }
-    void close_processes_under(const std::wstring&, Log&) override {}
+    void close_processes_under(const std::wstring&, Log&) override { ++closed_processes; }
 };
 
 struct Env {
@@ -287,12 +288,13 @@ TEST_CASE("install copies the package and registers it", "[setup][flow]") {
     const auto r = env.install("0.1.0");
     INFO(env.log.captured());
     REQUIRE(r);
-    const auto dir = env.root + L"\\0.1.0";
+    const auto dir = env.root;
     CHECK(r->version_dir == dir);
     CHECK(test::read_text(std::filesystem::path(dir) / L"app" / L"Unmark.exe") == "unmark 0.1.0");
-    CHECK_FALSE(exists(env.root + L"\\0.1.0.partial"));
+    CHECK_FALSE(exists(Layout{env.root}.staging_dir(ver("0.1.0"))));
     CHECK(env.platform.installs == std::vector<std::wstring>{dir + L"\\unmark-service.exe"});
     CHECK(env.platform.stops >= 1);
+    CHECK(env.platform.closed_processes >= 1);
     REQUIRE(env.platform.record);
     CHECK(env.platform.record->install_root == env.root);
     CHECK(env.platform.record->current_dir == dir);
@@ -302,10 +304,10 @@ TEST_CASE("install copies the package and registers it", "[setup][flow]") {
     CHECK(env.platform.arp->estimated_size_kb == 0);  // a few bytes
     CHECK(env.platform.shortcut == dir + L"\\app\\Unmark.exe");
 
-    SECTION("a reinstall of the same version replaces the tree") {
-        test::write_text(std::filesystem::path(dir) / L"stale.txt", "old");
+    SECTION("a reinstall of the same version replaces the tree cleanly") {
+        test::write_text(std::filesystem::path(dir) / L"app" / L"stale.txt", "old");
         REQUIRE(env.install("0.1.0"));
-        CHECK_FALSE(exists(dir + L"\\stale.txt"));
+        CHECK_FALSE(exists(dir + L"\\app\\stale.txt"));
         CHECK(exists(dir + L"\\unmark-service.exe"));
     }
     SECTION("an older package does not replace a newer installation") {
@@ -319,18 +321,19 @@ TEST_CASE("install copies the package and registers it", "[setup][flow]") {
         const auto busy = env.install("0.1.1");
         REQUIRE_FALSE(busy);
         CHECK(busy.error().exit_code == exit_code::busy);
-        CHECK_FALSE(exists(env.root + L"\\0.1.1"));
-        CHECK_FALSE(exists(env.root + L"\\0.1.1.partial"));
+        CHECK_FALSE(exists(Layout{env.root}.staging_dir(ver("0.1.1"))));
+        CHECK(test::read_text(std::filesystem::path(dir) / L"unmark-service.exe") == "unmark 0.1.0");
     }
     SECTION("an unanswerable service blocks unless forced") {
         env.platform.busy = {BusyInfo::State::unknown, "the running service could not be asked"};
         CHECK(env.install("0.1.1").error().exit_code == exit_code::busy);
         env.ctx.force = true;
         CHECK(env.install("0.1.1"));
+        CHECK(test::read_text(std::filesystem::path(dir) / L"unmark-service.exe") == "unmark 0.1.1");
     }
 }
 
-TEST_CASE("update activation switches versions, keeps the previous one and rolls back", "[setup][flow]") {
+TEST_CASE("update activation swaps in place, cleans leftovers and rolls back", "[setup][flow]") {
     Env env;
     REQUIRE(env.install("0.1.0"));
 
@@ -339,55 +342,66 @@ TEST_CASE("update activation switches versions, keeps the previous one and rolls
     INFO(env.log.captured());
     REQUIRE(r);
     CHECK(r->previous->text() == "0.1.0");
-    CHECK(env.platform.record->current_dir == env.root + L"\\0.2.0");
-    CHECK(env.platform.service_exe == env.root + L"\\0.2.0\\unmark-service.exe");
-    CHECK(exists(env.root + L"\\0.1.0\\unmark-service.exe"));  // previous version kept
+    CHECK(env.platform.record->current_dir == env.root);
+    CHECK(env.platform.record->version.text() == "0.2.0");
+    CHECK(env.platform.service_exe == env.root + L"\\unmark-service.exe");
+    CHECK(test::read_text(std::filesystem::path(env.root) / L"unmark-service.exe") == "unmark 0.2.0");
+    CHECK(test::read_text(std::filesystem::path(env.root) / L"app" / L"Unmark.exe") == "unmark 0.2.0");
 
-    // A leftover staging tree and a retired tree are cleaned up with the oldest version.
+    // Leftover legacy version dirs, staging, retired and backup trees are all removed; unrelated files stay.
+    test::write_text(std::filesystem::path(env.root) / L"0.1.0" / L"unmark-service.exe", "unmark 0.1.0");
+    test::write_text(std::filesystem::path(env.root) / L"0.1.1" / L"unmark-service.exe", "unmark 0.1.1");
     test::write_text(std::filesystem::path(env.root) / L"0.2.5.partial" / L"x", "x");
+    test::write_text(std::filesystem::path(env.root) / L".staging-0.2.6" / L"x", "x");
+    test::write_text(std::filesystem::path(env.root) / L".backup-0011223344556677" / L"x", "x");
     test::write_text(std::filesystem::path(env.root) / L"0.1.0.retired-0011223344556677" / L"x", "x");
     test::write_text(std::filesystem::path(env.root) / L"notes" / L"x", "unrelated");
     env.stage("0.3.0");
     r = activate_staged(env.ctx, ver("0.3.0"), env.platform.record, {});
     REQUIRE(r);
-    CHECK(r->removed_versions == 1);
+    CHECK(r->removed_versions == 2);
     CHECK_FALSE(exists(env.root + L"\\0.1.0"));
-    CHECK(exists(env.root + L"\\0.2.0"));
+    CHECK_FALSE(exists(env.root + L"\\0.1.1"));
     CHECK_FALSE(exists(env.root + L"\\0.2.5.partial"));
+    CHECK_FALSE(exists(env.root + L"\\.staging-0.2.6"));
+    CHECK_FALSE(exists(env.root + L"\\.backup-0011223344556677"));
     CHECK_FALSE(exists(env.root + L"\\0.1.0.retired-0011223344556677"));
     CHECK(exists(env.root + L"\\notes\\x"));
+    CHECK(test::read_text(std::filesystem::path(env.root) / L"unmark-service.exe") == "unmark 0.3.0");
 
-    SECTION("a new service that does not start is rolled back") {
-        env.platform.service_starts = [](const std::wstring& exe) { return exe.find(L"0.4.0") == std::wstring::npos; };
+    SECTION("a new service that does not start is rolled back from backup") {
+        env.platform.service_starts = [](const std::wstring& exe) {
+            return test::read_text(exe).find("0.4.0") == std::string::npos;
+        };
         env.stage("0.4.0");
         const auto failed = activate_staged(env.ctx, ver("0.4.0"), env.platform.record, {});
         REQUIRE_FALSE(failed);
         CHECK(failed.error().exit_code == exit_code::rolled_back);
-        CHECK(env.platform.service_exe == env.root + L"\\0.3.0\\unmark-service.exe");
+        CHECK(env.platform.service_exe == env.root + L"\\unmark-service.exe");
+        CHECK(test::read_text(std::filesystem::path(env.root) / L"unmark-service.exe") == "unmark 0.3.0");
+        CHECK(test::read_text(std::filesystem::path(env.root) / L"app" / L"Unmark.exe") == "unmark 0.3.0");
         CHECK(env.platform.record->version.text() == "0.3.0");
-        CHECK_FALSE(exists(env.root + L"\\0.4.0"));
-        CHECK(exists(env.root + L"\\0.2.0"));
+        CHECK_FALSE(exists(Layout{env.root}.staging_dir(ver("0.4.0"))));
     }
-    SECTION("without an install record the rollback target is the binary the service runs") {
-        env.platform.record.reset();
-        env.platform.service_starts = [](const std::wstring& exe) { return exe.find(L"0.4.0") == std::wstring::npos; };
+    SECTION("an in-use unmark-setup.exe is replaced and disposed into trash_dir") {
+        const auto setup_exe = env.root + L"\\unmark-setup.exe";
+        REQUIRE(::CopyFileW(UNMARK_SETUP_EXE, setup_exe.c_str(), FALSE));
+        HMODULE mapped = ::LoadLibraryExW(setup_exe.c_str(), nullptr, LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+        REQUIRE(mapped != nullptr);
+        const auto trash = env.tmp.path() / L"trash";
+        std::filesystem::create_directories(trash);
+
         env.stage("0.4.0");
-        const auto failed = activate_staged(env.ctx, ver("0.4.0"), std::nullopt, {});
-        REQUIRE_FALSE(failed);
-        CHECK(failed.error().exit_code == exit_code::rolled_back);
-        CHECK(env.platform.service_exe == env.root + L"\\0.3.0\\unmark-service.exe");
-        CHECK_FALSE(exists(env.root + L"\\0.4.0"));
-    }
-    SECTION("a rollback target outside the install root is never run") {
-        env.platform.record->current_dir = env.tmp.wstr();
-        env.platform.service_exe = (env.tmp.path() / L"unmark-service.exe").wstring();
-        test::write_text(env.tmp.path() / L"unmark-service.exe", "unmark 0.3.0");
-        env.platform.service_starts = [](const std::wstring& exe) { return exe.find(L"0.4.0") == std::wstring::npos; };
-        env.stage("0.4.0");
-        const auto failed = activate_staged(env.ctx, ver("0.4.0"), env.platform.record, {});
-        REQUIRE_FALSE(failed);
-        CHECK(failed.error().exit_code == exit_code::io);
-        CHECK(env.platform.installs.back() == env.root + L"\\0.4.0\\unmark-service.exe");
+        const auto upgraded = activate_staged(env.ctx, ver("0.4.0"), env.platform.record, {}, trash.wstring());
+        ::FreeLibrary(mapped);
+        INFO(env.log.captured());
+        REQUIRE(upgraded);
+        CHECK(test::read_text(std::filesystem::path(env.root) / L"unmark-setup.exe") == "unmark 0.4.0");
+        // No leftover .backup-* directory under the install root.
+        for (const auto& entry : std::filesystem::directory_iterator(env.root)) {
+            CHECK(classify_root_entry(entry.path().filename().wstring()).kind == EntryKind::other);
+        }
+        CHECK(remove_tree(trash.wstring()).failed.empty());
     }
     SECTION("a staged package with the wrong service version is refused before anything stops") {
         const int stops = env.platform.stops;
@@ -396,7 +410,7 @@ TEST_CASE("update activation switches versions, keeps the previous one and rolls
         REQUIRE_FALSE(bad);
         CHECK(bad.error().exit_code == exit_code::integrity);
         CHECK(env.platform.stops == stops);
-        CHECK_FALSE(exists(env.root + L"\\0.5.0.partial"));
+        CHECK_FALSE(exists(Layout{env.root}.staging_dir(ver("0.5.0"))));
         CHECK(env.platform.record->version.text() == "0.3.0");
     }
     SECTION("a staged package containing a junction is refused") {
@@ -431,6 +445,69 @@ TEST_CASE("update activation switches versions, keeps the previous one and rolls
     }
 }
 
+TEST_CASE("migrating from legacy 0.1.x versioned folders moves to fixed layout and rolls back safely", "[setup][flow]") {
+    Env env;
+    const auto v11 = env.root + L"\\0.1.1";
+    const auto v12 = env.root + L"\\0.1.2";
+    make_package(v11, "0.1.1");
+    make_package(v12, "0.1.2");
+    env.platform.service_installed = true;
+    env.platform.service_exe = v12 + L"\\unmark-service.exe";
+    env.platform.record = InstallRecord{env.root, ver("0.1.2"), v12, {}};
+
+    SECTION("successful migration removes all legacy version folders") {
+        env.stage("0.1.3");
+        const auto r = activate_staged(env.ctx, ver("0.1.3"), env.platform.record, {});
+        INFO(env.log.captured());
+        REQUIRE(r);
+        CHECK(r->removed_versions == 2);
+        CHECK(r->version_dir == env.root);
+        CHECK(env.platform.service_exe == env.root + L"\\unmark-service.exe");
+        CHECK(env.platform.record->current_dir == env.root);
+        CHECK(env.platform.record->version.text() == "0.1.3");
+        CHECK(env.platform.shortcut == env.root + L"\\app\\Unmark.exe");
+        CHECK(test::read_text(std::filesystem::path(env.root) / L"app" / L"Unmark.exe") == "unmark 0.1.3");
+        CHECK_FALSE(exists(v11));
+        CHECK_FALSE(exists(v12));
+    }
+    SECTION("failed migration rolls back to the legacy 0.1.x service") {
+        env.platform.service_starts = [](const std::wstring& exe) {
+            return test::read_text(exe).find("0.1.3") == std::string::npos;
+        };
+        env.stage("0.1.3");
+        const auto failed = activate_staged(env.ctx, ver("0.1.3"), env.platform.record, {});
+        REQUIRE_FALSE(failed);
+        CHECK(failed.error().exit_code == exit_code::rolled_back);
+        CHECK(env.platform.service_exe == v12 + L"\\unmark-service.exe");
+        CHECK_FALSE(exists(env.root + L"\\unmark-service.exe"));
+        CHECK(exists(v12 + L"\\unmark-service.exe"));
+    }
+    SECTION("without an install record, rollback falls back to the SCM service binary inside root") {
+        env.platform.record.reset();
+        env.platform.service_starts = [](const std::wstring& exe) {
+            return test::read_text(exe).find("0.1.3") == std::string::npos;
+        };
+        env.stage("0.1.3");
+        const auto failed = activate_staged(env.ctx, ver("0.1.3"), std::nullopt, {});
+        REQUIRE_FALSE(failed);
+        CHECK(failed.error().exit_code == exit_code::rolled_back);
+        CHECK(env.platform.service_exe == v12 + L"\\unmark-service.exe");
+    }
+    SECTION("a rollback target outside the install root is never run") {
+        env.platform.record->current_dir = env.tmp.wstr();
+        env.platform.service_exe = (env.tmp.path() / L"unmark-service.exe").wstring();
+        test::write_text(env.tmp.path() / L"unmark-service.exe", "unmark 0.1.2");
+        env.platform.service_starts = [](const std::wstring& exe) {
+            return test::read_text(exe).find("0.1.3") == std::string::npos;
+        };
+        env.stage("0.1.3");
+        const auto failed = activate_staged(env.ctx, ver("0.1.3"), env.platform.record, {});
+        REQUIRE_FALSE(failed);
+        CHECK(failed.error().exit_code == exit_code::io);
+        CHECK(env.platform.installs.back() == env.root + L"\\unmark-service.exe");
+    }
+}
+
 TEST_CASE("a late registration failure after the switch is 'installed with warnings'", "[setup][flow]") {
     Env env;
     REQUIRE(env.install("0.1.0"));
@@ -441,14 +518,13 @@ TEST_CASE("a late registration failure after the switch is 'installed with warni
     REQUIRE_FALSE(r);
     CHECK(r.error().exit_code == exit_code::installed_with_warnings);
     CHECK(r.error().message.find("Start Menu shortcut") != std::string::npos);
-    // The new version is in place and registered as far as possible: the UI can hand over to it.
-    CHECK(env.platform.service_exe == env.root + L"\\0.2.0\\unmark-service.exe");
+    // The new version is in place and registered as far as possible.
+    CHECK(env.platform.service_exe == env.root + L"\\unmark-service.exe");
     REQUIRE(env.platform.record);
     CHECK(env.platform.record->version.text() == "0.2.0");
-    CHECK(env.platform.record->current_dir == env.root + L"\\0.2.0");
+    CHECK(env.platform.record->current_dir == env.root);
     REQUIRE(env.platform.arp);
     CHECK(env.platform.arp->version.text() == "0.2.0");
-    CHECK(exists(env.root + L"\\0.1.0\\unmark-service.exe"));  // previous version kept
     CHECK(std::string_view(describe_exit_code(exit_code::installed_with_warnings)).starts_with("installed"));
 }
 
@@ -490,7 +566,7 @@ TEST_CASE("uninstall removes the installation and keeps data unless purged", "[s
     test::write_text(data / L"vault" / L"1.uqv", "quarantined");
     const auto outside = env.tmp.path() / L"outside";
     test::write_text(outside / L"keep.txt", "precious");
-    REQUIRE(fs::create_junction(env.root + L"\\0.1.0\\app\\junction", outside.wstring()));
+    REQUIRE(fs::create_junction(env.root + L"\\app\\junction", outside.wstring()));
     const auto trash = env.tmp.path() / L"trash";
     std::filesystem::create_directories(trash);
 
@@ -500,7 +576,7 @@ TEST_CASE("uninstall removes the installation and keeps data unless purged", "[s
 
     SECTION("default: data kept") {
         // The running uninstaller's own image is in use: it is moved into the trash directory.
-        const auto image = env.root + L"\\0.1.0\\unmark-setup.exe";
+        const auto image = env.root + L"\\unmark-setup.exe";
         REQUIRE(::CopyFileW(UNMARK_SETUP_EXE, (image + L".running").c_str(), FALSE));
         HMODULE mapped = ::LoadLibraryExW((image + L".running").c_str(), nullptr, LOAD_LIBRARY_AS_IMAGE_RESOURCE);
         REQUIRE(mapped != nullptr);
@@ -549,7 +625,7 @@ TEST_CASE("uninstall removes the installation and keeps data unless purged", "[s
         const auto r = uninstall(env.ctx, o);
         REQUIRE_FALSE(r);
         CHECK(r.error().exit_code == exit_code::busy);
-        CHECK(exists(env.root + L"\\0.1.0\\unmark-service.exe"));
+        CHECK(exists(env.root + L"\\unmark-service.exe"));
         CHECK_FALSE(env.platform.service_deleted);
     }
 }
@@ -567,9 +643,9 @@ TEST_CASE("SystemPlatform registry records and shortcut (HKCU sandbox)", "[setup
     SystemPlatform platform(cfg);
 
     CHECK_FALSE(*platform.read_install_record());
-    const InstallRecord record{L"C:\\Program Files\\Unmark", ver("0.2.0"), L"C:\\Program Files\\Unmark\\0.2.0"};
+    const InstallRecord record{L"C:\\Program Files\\Unmark", ver("0.2.0"), L"C:\\Program Files\\Unmark"};
     REQUIRE(platform.write_install_record(record));
-    CHECK(reg.get_sz(L"Machine\\Install", L"CurrentDir") == L"C:\\Program Files\\Unmark\\0.2.0");
+    CHECK(reg.get_sz(L"Machine\\Install", L"CurrentDir") == L"C:\\Program Files\\Unmark");
     CHECK(reg.get_sz(L"Machine\\Install", L"CurrentVersion") == L"0.2.0");
     CHECK(reg.get_sz(L"Machine\\Install", L"InstallRoot") == L"C:\\Program Files\\Unmark");
     const auto back = platform.read_install_record();
@@ -577,6 +653,13 @@ TEST_CASE("SystemPlatform registry records and shortcut (HKCU sandbox)", "[setup
     REQUIRE(*back);
     CHECK((*back)->current_dir == record.current_dir);
     CHECK((*back)->version == record.version);
+
+    // Legacy 0.1.x versioned CurrentDir is still accepted so upgrades migrate smoothly.
+    reg.set_sz(L"Machine\\Install", L"CurrentDir", L"C:\\Program Files\\Unmark\\0.2.0");
+    const auto legacy = platform.read_install_record();
+    REQUIRE(legacy);
+    REQUIRE(*legacy);
+    CHECK((*legacy)->current_dir == L"C:\\Program Files\\Unmark\\0.2.0");
 
     reg.set_sz(L"Machine\\Install", L"CurrentDir", L"C:\\Users\\Public\\evil");
     const auto inconsistent = platform.read_install_record();
@@ -591,7 +674,7 @@ TEST_CASE("SystemPlatform registry records and shortcut (HKCU sandbox)", "[setup
     e.install_date = L"20261208";
     REQUIRE(platform.write_uninstall_entry(e));
     CHECK(reg.get_sz(L"Uninstall\\Unmark", L"UninstallString") ==
-          L"\"C:\\Program Files\\Unmark\\0.2.0\\unmark-setup.exe\" uninstall");
+          L"\"C:\\Program Files\\Unmark\\unmark-setup.exe\" uninstall");
     CHECK(reg.get_sz(L"Uninstall\\Unmark", L"DisplayName") == L"Unmark");
     REQUIRE(platform.delete_uninstall_entry());
     CHECK_FALSE(reg.key_exists(L"Uninstall\\Unmark"));

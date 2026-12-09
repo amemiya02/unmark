@@ -5,10 +5,10 @@
 //      elevated through ShellExecuteEx("runas") with the same arguments plus
 //      --elevated-child, waits, and returns the child's exit code. Only P ever launches the
 //      UI, so the UI never runs elevated.
-//   E  the elevated process. It does the work, except for an uninstall started from inside
-//      the install tree: E then copies itself into a fresh admin-only directory below
+//   E  the elevated process. It does the work, except for an update or uninstall started from
+//      inside the install tree: E then copies itself into a fresh admin-only directory below
 //      %SystemRoot%\Temp, runs the copy (C, with --relocated) and waits for it, so the tree
-//      can be deleted while P and E still run.
+//      can be replaced or deleted while P and E still run.
 
 #include <windows.h>
 #include <objbase.h>
@@ -62,6 +62,7 @@ options
   update:    --version <X.Y.Z>    install this release instead of the latest one (also allowed
                                   when update checks are disabled by policy)
              --allow-downgrade    allow reinstalling the same or an older version
+             --launch             start Unmark (unelevated) after updating
   uninstall: --purge-data  also delete %ProgramData%\Unmark (quarantine vault, audit log,
                            database) and HKLM\SOFTWARE\Unmark (policy, audit anchor) after a
                            typed confirmation (no confirmation with --quiet)
@@ -70,10 +71,10 @@ options
 install, update and uninstall need administrator rights and ask for them (UAC) unless
 --no-elevate is given. The UI is always started without elevation.
 
-Installed layout: %ProgramFiles%\Unmark\<version>\ (versions side by side), service UnmarkSvc,
-Start Menu shortcut, an Apps & features entry and HKLM\SOFTWARE\Unmark\Install (InstallRoot,
-CurrentVersion, CurrentDir). Without --purge-data, uninstall keeps %ProgramData%\Unmark and
-HKLM\SOFTWARE\Unmark\Policy and \State.
+Installed layout: %ProgramFiles%\Unmark\ (fixed directory; updates swap atomically with a
+temporary backup and rollback), service UnmarkSvc, Start Menu shortcut, an Apps & features
+entry and HKLM\SOFTWARE\Unmark\Install (InstallRoot, CurrentVersion, CurrentDir). Without
+--purge-data, uninstall keeps %ProgramData%\Unmark and HKLM\SOFTWARE\Unmark\Policy and \State.
 
 Policy: HKLM\SOFTWARE\Unmark\Policy DWORD DisableUpdateCheck = 1 disables update checks: check
 and update without --version then exit with code 11 without contacting GitHub.
@@ -113,6 +114,7 @@ struct Options {
     bool no_pause = false;
     bool no_elevate = false;
     bool no_launch = false;
+    bool launch = false;
     bool force = false;
     bool purge_data = false;
     bool allow_downgrade = false;
@@ -171,6 +173,8 @@ std::expected<Options, std::string> parse(int argc, wchar_t** argv) {
             o.no_elevate = true;
         } else if (a == L"--no-launch") {
             o.no_launch = true;
+        } else if (a == L"--launch") {
+            o.launch = true;
         } else if (a == L"--force") {
             o.force = true;
         } else if (a == L"--purge-data") {
@@ -194,12 +198,15 @@ std::expected<Options, std::string> parse(int argc, wchar_t** argv) {
     if (o.target && o.verb != Verb::update) return std::unexpected("--version <X.Y.Z> applies to update only");
     if (o.purge_data && o.verb != Verb::uninstall) return std::unexpected("--purge-data applies to uninstall only");
     if (o.no_launch && o.verb != Verb::install) return std::unexpected("--no-launch applies to install only");
+    if (o.launch && o.verb != Verb::update) return std::unexpected("--launch applies to update only");
     if (o.allow_downgrade && o.verb != Verb::install && o.verb != Verb::update) {
         return std::unexpected("--allow-downgrade applies to install and update only");
     }
     if (o.json && o.verb != Verb::check) return std::unexpected("--json applies to check only");
     if (o.force && o.verb == Verb::check) return std::unexpected("--force does not apply to check");
-    if (o.relocated && o.verb != Verb::uninstall) return std::unexpected("--relocated is internal to uninstall");
+    if (o.relocated && o.verb != Verb::uninstall && o.verb != Verb::update) {
+        return std::unexpected("--relocated is internal to update and uninstall");
+    }
     return o;
 }
 
@@ -287,15 +294,17 @@ int relaunch_elevated(const Options& o, Log& log) {
     sei.cbSize = sizeof(sei);
     sei.fMask = SEE_MASK_NOCLOSEPROCESS | SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI | SEE_MASK_UNICODE;
     // Without an owner window UAC treats the request as coming from the background and only
-    // flashes a taskbar button. The console window is the owner: under a ConPTY terminal (such
-    // as Windows Terminal as the default terminal) it is a pseudo-window owned by the
-    // terminal's window, so the consent prompt is shown in front of it.
-    sei.hwnd = ::GetConsoleWindow();
+    // flashes a taskbar button. Use the console window when visible (including ConPTY / Windows
+    // Terminal), or fall back to the current foreground window when launched headlessly by the UI.
+    HWND owner = ::GetConsoleWindow();
+    const bool headless = owner == nullptr;
+    if (headless) owner = ::GetForegroundWindow();
+    sei.hwnd = owner;
     sei.lpVerb = L"runas";
     sei.lpFile = self.c_str();
     sei.lpParameters = params.c_str();
     sei.lpDirectory = dir.c_str();
-    sei.nShow = SW_SHOWNORMAL;
+    sei.nShow = headless ? SW_HIDE : SW_SHOWNORMAL;
     log.info("Requesting administrator rights: confirm the Windows prompt. If none appears, look for the flashing "
              "shield icon in the taskbar.");
     if (!::ShellExecuteExW(&sei)) {
@@ -322,7 +331,7 @@ int relaunch_elevated(const Options& o, Log& log) {
 void launch_ui(Log& log) {
     SystemPlatform platform;
     const auto record = platform.read_install_record();
-    if (!record || !*record || !is_inside((*record)->current_dir, default_install_root())) {
+    if (!record || !*record || !is_inside((*record)->current_dir, default_install_root(), true)) {
         log.warn("the installed Unmark app was not found; start it from the Start menu");
         return;
     }
@@ -387,7 +396,9 @@ int relocate_and_run(const Options& o, Log& log, const std::wstring& self) {
 
 void report_activation(const Activation& a, Log& log, const char* what) {
     log.info("Unmark {} {} in {}.", a.version.text(), what, u8(a.version_dir));
-    if (a.previous && *a.previous != a.version) log.info("Version {} is kept as the previous version.", a.previous->text());
+    if (a.removed_versions > 0) {
+        log.info("Removed {} legacy version folder(s).", a.removed_versions);
+    }
 }
 
 int fail_exit(const Failure& f, Log& log) {
@@ -403,7 +414,7 @@ int run_admin_verb(const Options& o, Log& log) {
     const bool redirection_trust = enforce_redirection_trust();
     const auto self = own_image_path();
     const auto root = default_install_root();
-    if (o.verb == Verb::uninstall && !o.relocated && is_inside(self, root)) {
+    if ((o.verb == Verb::uninstall || o.verb == Verb::update) && !o.relocated && is_inside(self, root)) {
         return relocate_and_run(o, log, self);
     }
     const auto lock = SetupLock::acquire();
@@ -445,6 +456,10 @@ int run_admin_verb(const Options& o, Log& log) {
             uo.requested = o.target;
             uo.allow_downgrade = o.allow_downgrade;
             uo.staging_parent = windows_temp_directory();
+            if (o.relocated) {
+                const std::wstring own_dir(path::parent(self));
+                if (fs::object_is_admin_controlled(own_dir).value_or(false)) uo.trash_dir = own_dir;
+            }
             uo.signer = signer_policy(platform, installed, self);
             if (uo.signer.sha256.empty()) {
                 log.info("The installed version is not code-signed: the release checksum (HTTPS) is the integrity anchor.");
@@ -590,6 +605,11 @@ int wmain(int argc, wchar_t** argv) {
                          verb_name(o.verb), rc, describe_exit_code(rc), u8(default_data_dir()));
             }
             if (o.verb == Verb::install && !o.no_launch) launch_ui(log);
+            if (o.verb == Verb::update && o.launch) launch_ui(log);
+        } else if (rc == exit_code::rolled_back) {
+            log.error("unmark-setup {} failed with exit code {}: {}. Details: {}\\logs\\setup.log", verb_name(o.verb), rc,
+                      describe_exit_code(rc), u8(default_data_dir()));
+            if (o.verb == Verb::update && o.launch) launch_ui(log);
         } else if (rc != exit_code::not_elevated) {
             log.error("unmark-setup {} failed with exit code {}: {}. Details: {}\\logs\\setup.log", verb_name(o.verb), rc,
                       describe_exit_code(rc), u8(default_data_dir()));
@@ -603,6 +623,10 @@ int wmain(int argc, wchar_t** argv) {
     if ((rc == exit_code::ok || rc == exit_code::installed_with_warnings) && o.verb == Verb::install && !o.no_launch &&
         !o.elevated_child) {
         log.info("Start Unmark from the Start menu (it is not started from an elevated setup).");
+    }
+    if ((rc == exit_code::ok || rc == exit_code::installed_with_warnings || rc == exit_code::rolled_back) &&
+        o.verb == Verb::update && o.launch && !o.elevated_child && !o.relocated) {
+        launch_ui(log);
     }
     if (interactive && (rc != exit_code::ok || !o.elevated_child)) pause_before_exit();
     return rc;

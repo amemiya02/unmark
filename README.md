@@ -70,8 +70,9 @@ it removes goes into an encrypted quarantine first, so a mistake costs one click
   support, plus `unmark.exe` for scripting and headless test machines.
 - **English and Simplified Chinese.** The app follows your Windows language, or pick one in
   Settings.
-- **Updates itself safely.** It checks GitHub Releases, then installs the new version side by
-  side, verifies it, switches the service over, and rolls back if the new service doesn't start.
+- **Updates itself safely.** It checks GitHub Releases, verifies the new package in a staging
+  folder, atomically swaps `%ProgramFiles%\Unmark\` with a temporary backup, switches the
+  service over, and rolls back if the new service doesn't start.
 
 ## Screenshots
 
@@ -112,7 +113,7 @@ were installed, tracked and removed by a real Unmark build.</sub>
    ```
 3. Extract the zip and run **`unmark-setup.exe`**. Accept the administrator prompt.
 
-Setup installs into `%ProgramFiles%\Unmark\<version>\`, registers and starts the
+Setup installs into `%ProgramFiles%\Unmark\`, registers and starts the
 `UnmarkSvc` service, and adds a Start menu shortcut and an entry in **Settings → Apps**.
 When you start it normally (for example by double-clicking), it then opens Unmark for you, never elevated.
 
@@ -143,7 +144,7 @@ install folder. Your quarantine and audit log in `%ProgramData%\Unmark` are kept
 
 **Command line**
 
-`unmark.exe` lives next to the service in `%ProgramFiles%\Unmark\<version>\`. It isn't on
+`unmark.exe` lives next to the service in `%ProgramFiles%\Unmark\`. It isn't on
 `PATH`, so call it with its full path or add the folder yourself.
 
 ```powershell
@@ -235,8 +236,9 @@ turn automatic checks off there. The request sends nothing but a generic `User-A
 2. checks it against `SHA256SUMS.txt`;
 3. extracts it into an admin-only folder and validates it: no links, the expected files, a
    matching version and, once releases are signed, the same signer;
-4. installs it side by side, switches the service to the new version (rolling back if it
-   doesn't start), and reopens the app.
+4. swaps `%ProgramFiles%\Unmark\` atomically using a temporary backup, switches the service to
+   the new version (rolling back if it doesn't start), cleans up the backup and reopens the
+   app.
 
 Administrators can run the same steps by hand:
 

@@ -266,6 +266,9 @@ public class InstallLayoutTests
     private const string Pf = @"C:\Program Files";
 
     [Theory]
+    [InlineData(@"C:\Program Files\Unmark\app\", @"C:\Program Files\Unmark\unmark-setup.exe")]
+    [InlineData(@"C:\Program Files\Unmark\app", @"C:\Program Files\Unmark\unmark-setup.exe")]
+    [InlineData(@"c:\program files\UNMARK\app\", @"c:\program files\UNMARK\unmark-setup.exe")]
     [InlineData(@"C:\Program Files\Unmark\0.1.0\app\", @"C:\Program Files\Unmark\0.1.0\unmark-setup.exe")]
     [InlineData(@"C:\Program Files\Unmark\0.1.0\app", @"C:\Program Files\Unmark\0.1.0\unmark-setup.exe")]
     [InlineData(@"c:\program files\UNMARK\0.1.0\app\", @"c:\program files\UNMARK\0.1.0\unmark-setup.exe")]
@@ -282,6 +285,8 @@ public class InstallLayoutTests
     public void RefusesCopiesNotInstalledBySetup(string appDir) => Assert.Null(InstallLayout.SetupPathFor(appDir, Pf));
 
     [Theory]
+    [InlineData(@"C:\Program Files\Unmark", @"C:\Program Files\Unmark\app\Unmark.exe")]
+    [InlineData(@"C:\Program Files\Unmark\", @"C:\Program Files\Unmark\app\Unmark.exe")]
     [InlineData(@"C:\Program Files\Unmark\0.2.0", @"C:\Program Files\Unmark\0.2.0\app\Unmark.exe")]
     [InlineData(@"C:\Program Files\Unmark\0.2.0\", @"C:\Program Files\Unmark\0.2.0\app\Unmark.exe")]
     public void FindsTheNewApp(string currentDir, string expected) =>
@@ -290,7 +295,7 @@ public class InstallLayoutTests
     [Theory]
     [InlineData(null)]
     [InlineData("")]
-    [InlineData(@"C:\Program Files\Unmark")]
+    [InlineData(@"C:\Program Files\UnmarkEvil")]
     [InlineData(@"C:\Users\me\AppData\Local\Temp\evil")]
     [InlineData(@"C:\Program Files\Unmark\..\..\Windows")]
     [InlineData("relative\\dir")]
@@ -323,7 +328,7 @@ public class InstallLayoutTests
     [Fact]
     public void BuildsUpdaterArguments()
     {
-        Assert.Equal("update --version 0.2.0 --no-pause", InstallLayout.UpdateArguments("0.2.0"));
+        Assert.Equal("update --version 0.2.0 --no-pause --launch", InstallLayout.UpdateArguments("0.2.0"));
         Assert.Throws<ArgumentException>(() => InstallLayout.UpdateArguments("0.2.0 & calc"));
     }
 
@@ -361,8 +366,10 @@ public class InstallLayoutTests
     private static bool Exists(string path) => path.EndsWith(@"\app\Unmark.exe", StringComparison.OrdinalIgnoreCase);
 
     [Theory]
-    [InlineData(@"C:\Program Files\Unmark\0.2.0", "0.2.0")]
-    [InlineData(@"C:\Program Files\Unmark\0.3.0\", "0.3.0")]   // newer than requested
+    [InlineData(@"C:\Program Files\Unmark", "0.2.0")]          // fixed install layout
+    [InlineData(@"C:\Program Files\Unmark\", "0.3.0")]         // newer than requested
+    [InlineData(@"C:\Program Files\Unmark\0.2.0", "0.2.0")]    // legacy versioned layout
+    [InlineData(@"C:\Program Files\Unmark\0.3.0\", "0.3.0")]
     [InlineData(@"c:\program files\unmark\0.2.0", "v0.2.0")]
     public void HandsOverToTheInstalledVersion(string currentDir, string currentVersion)
     {
@@ -372,6 +379,11 @@ public class InstallLayoutTests
         Assert.True(SemVer.TryParse(currentVersion, out var v));
         Assert.Equal(v, target.Value.Version);
     }
+
+    [Fact]
+    public void DoesNotHandOverToTheSameFixedInstallDirectory() =>
+        Assert.Null(InstallLayout.HandOverTarget(@"C:\Program Files\Unmark", "0.2.0", Target,
+            @"C:\Program Files\Unmark\app\", Pf, Exists));
 
     [Theory]
     [InlineData(@"C:\Program Files\Unmark\0.1.5", "0.1.5")]        // older than requested (exit 7 before the switch)

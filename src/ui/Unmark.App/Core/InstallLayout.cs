@@ -3,8 +3,9 @@ using System.Text.RegularExpressions;
 namespace Unmark.App.Core;
 
 /// <summary>
-/// Layout written by unmark-setup: %ProgramFiles%\Unmark\&lt;version&gt;\ holds unmark-setup.exe, unmark-service.exe,
-/// unmark.exe and app\Unmark.exe; HKLM\SOFTWARE\Unmark\Install "CurrentDir" names the active version folder.
+/// Layout written by unmark-setup: %ProgramFiles%\Unmark\ holds unmark-setup.exe, unmark-service.exe,
+/// unmark.exe and app\Unmark.exe (legacy 0.1.x used %ProgramFiles%\Unmark\&lt;version&gt;\);
+/// HKLM\SOFTWARE\Unmark\Install "CurrentDir" names the active folder.
 /// </summary>
 public static partial class InstallLayout
 {
@@ -30,9 +31,22 @@ public static partial class InstallLayout
         return full.StartsWith(Root(programFiles) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>True when <paramref name="path"/> is %ProgramFiles%\Unmark itself or strictly inside it (case-insensitive, after normalizing).</summary>
+    public static bool IsAtOrUnderRoot(string? path, string programFiles)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return false;
+        string full;
+        try { full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path)); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException) { return false; }
+        var root = Root(programFiles);
+        return string.Equals(full, root, StringComparison.OrdinalIgnoreCase)
+            || full.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+    }
+
     /// <summary>
-    /// The installed updater next to this app (…\&lt;version&gt;\unmark-setup.exe for an app in …\&lt;version&gt;\app\), or null when the
-    /// app does not run from %ProgramFiles%\Unmark. Existence is not checked.
+    /// The installed updater next to this app (…\unmark-setup.exe for an app in %ProgramFiles%\Unmark\app\ or a
+    /// legacy %ProgramFiles%\Unmark\&lt;version&gt;\app\), or null when the app does not run from %ProgramFiles%\Unmark.
+    /// Existence is not checked.
     /// </summary>
     public static string? SetupPathFor(string appBaseDirectory, string programFiles)
     {
@@ -41,10 +55,10 @@ public static partial class InstallLayout
         return IsUnderRoot(setup, programFiles) ? setup : null;
     }
 
-    /// <summary>CurrentDir\app\Unmark.exe when CurrentDir is inside %ProgramFiles%\Unmark; otherwise null. Existence is not checked.</summary>
+    /// <summary>CurrentDir\app\Unmark.exe when CurrentDir is %ProgramFiles%\Unmark (or a legacy subfolder inside it); otherwise null. Existence is not checked.</summary>
     public static string? AppExeFromCurrentDir(string? currentDir, string programFiles)
     {
-        if (!IsUnderRoot(currentDir, programFiles)) return null;
+        if (!IsAtOrUnderRoot(currentDir, programFiles)) return null;
         var exe = Path.GetFullPath(Path.Combine(currentDir!, "app", "Unmark.exe"));
         return IsUnderRoot(exe, programFiles) ? exe : null;
     }
@@ -84,7 +98,7 @@ public static partial class InstallLayout
 
     /// <summary>Arguments for "unmark-setup.exe update"; throws for an invalid version.</summary>
     public static string UpdateArguments(string version) =>
-        IsValidUpdateVersion(version) ? $"update --version {version} --no-pause" : throw new ArgumentException("Invalid version.", nameof(version));
+        IsValidUpdateVersion(version) ? $"update --version {version} --no-pause --launch" : throw new ArgumentException("Invalid version.", nameof(version));
 
     /// <summary>Resource key describing an unmark-setup exit code (see the updater contract in src/ui/README.md).</summary>
     public static string ExitCodeMessageKey(int exitCode) => exitCode switch

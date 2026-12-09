@@ -36,7 +36,7 @@ inline constexpr wchar_t k_disable_update_check_value[] = L"DisableUpdateCheck";
 struct InstallRecord {
     std::wstring install_root;  // InstallRoot
     Version version;            // CurrentVersion
-    std::wstring current_dir;   // CurrentDir = InstallRoot\CurrentVersion
+    std::wstring current_dir;   // CurrentDir (= InstallRoot, or InstallRoot\<ver> for legacy 0.1.x)
     // SignerSha256: Authenticode signer thumbprint of the installed service (lower-case hex),
     // empty for unsigned installations. Every later update must carry the same signer.
     std::string signer_sha256;

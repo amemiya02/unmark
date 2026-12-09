@@ -191,8 +191,9 @@ TEST_CASE("https URLs and the redirect host allow-list", "[setup][release][secur
 
 TEST_CASE("install paths and containment", "[setup][layout]") {
     const Layout layout{L"C:\\Program Files\\Unmark"};
-    CHECK(layout.version_dir(v("0.1.0")) == L"C:\\Program Files\\Unmark\\0.1.0");
-    CHECK(layout.staging_dir(v("0.2.0-rc.1")) == L"C:\\Program Files\\Unmark\\0.2.0-rc.1.partial");
+    CHECK(layout.install_dir() == L"C:\\Program Files\\Unmark");
+    CHECK(layout.staging_dir(v("0.2.0-rc.1")) == L"C:\\Program Files\\Unmark\\.staging-0.2.0-rc.1");
+    CHECK(layout.legacy_version_dir(v("0.1.0")) == L"C:\\Program Files\\Unmark\\0.1.0");
 
     const std::wstring root = L"C:\\Program Files\\Unmark";
     CHECK(is_inside(L"C:\\Program Files\\Unmark\\0.1.0\\app\\Unmark.exe", root));
@@ -213,11 +214,16 @@ TEST_CASE("install paths and containment", "[setup][layout]") {
     CHECK_FALSE(is_inside(L"\\\\server\\share\\Unmark\\0.1.0", root));
 
     CHECK(classify_root_entry(L"0.1.0").kind == EntryKind::version);
+    CHECK(classify_root_entry(L".staging-0.2.0-rc.1").kind == EntryKind::staging);
+    CHECK(classify_root_entry(L".staging-0.2.0-rc.1").version->text() == "0.2.0-rc.1");
     CHECK(classify_root_entry(L"0.2.0-rc.1.partial").kind == EntryKind::staging);
     CHECK(classify_root_entry(L"0.2.0-rc.1.partial").version->text() == "0.2.0-rc.1");
     CHECK(classify_root_entry(L"0.1.0.retired-0123456789abcdef").kind == EntryKind::retired);
-    for (const wchar_t* other : {L"logs", L"0.1", L"0.1.0.partial.x", L"x.partial", L"0.1.0.retired-", L"0.1.0.retired-XYZ",
-                                 L"0.1.0.retired-../x", L"Unmark.lnk"}) {
+    CHECK(classify_root_entry(L".backup-0123456789abcdef").kind == EntryKind::backup);
+    CHECK(classify_root_entry(L".failed-0123456789abcdef").kind == EntryKind::backup);
+    for (const wchar_t* other : {L"app", L"unmark-service.exe", L"logs", L"0.1", L"0.1.0.partial.x", L"x.partial",
+                                 L".staging-", L".staging-notaversion", L".backup-", L".backup-XYZ", L".failed-",
+                                 L"0.1.0.retired-", L"0.1.0.retired-XYZ", L"0.1.0.retired-../x", L"Unmark.lnk"}) {
         CHECK(classify_root_entry(other).kind == EntryKind::other);
     }
 }
@@ -226,7 +232,7 @@ TEST_CASE("the Add/Remove Programs entry", "[setup][platform]") {
     UninstallEntry e;
     e.version = v("0.2.0");
     e.install_root = L"C:\\Program Files\\Unmark";
-    e.version_dir = L"C:\\Program Files\\Unmark\\0.2.0";
+    e.version_dir = L"C:\\Program Files\\Unmark";
     e.estimated_size_kb = 1234;
     e.install_date = L"20261208";
     std::map<std::wstring, RegValueData> values;
@@ -235,10 +241,10 @@ TEST_CASE("the Add/Remove Programs entry", "[setup][platform]") {
     CHECK(std::get<std::wstring>(values.at(L"DisplayVersion")) == L"0.2.0");
     CHECK(std::get<std::wstring>(values.at(L"Publisher")) == L"Unmark");
     CHECK(std::get<std::wstring>(values.at(L"UninstallString")) ==
-          L"\"C:\\Program Files\\Unmark\\0.2.0\\unmark-setup.exe\" uninstall");
+          L"\"C:\\Program Files\\Unmark\\unmark-setup.exe\" uninstall");
     CHECK(std::get<std::wstring>(values.at(L"QuietUninstallString")) ==
-          L"\"C:\\Program Files\\Unmark\\0.2.0\\unmark-setup.exe\" uninstall --quiet");
-    CHECK(std::get<std::wstring>(values.at(L"DisplayIcon")) == L"C:\\Program Files\\Unmark\\0.2.0\\app\\Unmark.exe,0");
+          L"\"C:\\Program Files\\Unmark\\unmark-setup.exe\" uninstall --quiet");
+    CHECK(std::get<std::wstring>(values.at(L"DisplayIcon")) == L"C:\\Program Files\\Unmark\\app\\Unmark.exe,0");
     CHECK(std::get<std::wstring>(values.at(L"InstallLocation")) == L"C:\\Program Files\\Unmark");
     CHECK(std::get<std::wstring>(values.at(L"URLInfoAbout")) == L"https://github.com/amemiya02/unmark");
     CHECK(std::get<std::wstring>(values.at(L"HelpLink")) == L"https://github.com/amemiya02/unmark");

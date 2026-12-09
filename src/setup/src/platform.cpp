@@ -206,8 +206,10 @@ Result<std::optional<InstallRecord>> SystemPlatform::read_install_record() {
     const auto v = version ? parse_version(*version) : std::nullopt;
     if (!root || !v || !dir) return fail(Errc::parse_error, "the install record (Install key) is incomplete");
     InstallRecord r{path::normalize(*root), *v, path::normalize(*dir), {}};
-    if (!path::is_absolute(r.install_root) ||
-        path::key(r.current_dir) != path::key(Layout{r.install_root}.version_dir(r.version))) {
+    const auto dir_key = path::key(r.current_dir);
+    const bool valid_dir = dir_key == path::key(r.install_root) ||
+                           dir_key == path::key(Layout{r.install_root}.legacy_version_dir(r.version));
+    if (!path::is_absolute(r.install_root) || !valid_dir) {
         return fail(Errc::parse_error, "the install record (Install key) is inconsistent");
     }
     if (const auto signer = get_sz(key.get(), L"SignerSha256"); signer && !signer->empty()) {

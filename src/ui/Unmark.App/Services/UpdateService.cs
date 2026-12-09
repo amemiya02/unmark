@@ -38,7 +38,7 @@ public sealed partial class UpdateService : ObservableObject
     public string CurrentVersionText => CurrentVersion.ToString();
     /// <summary>HKLM\SOFTWARE\Unmark\Policy DisableUpdateCheck = 1: GitHub is never contacted.</summary>
     public bool IsPolicyDisabled { get; }
-    /// <summary>The installed updater next to this app, when this copy runs from %ProgramFiles%\Unmark\&lt;version&gt;\app.</summary>
+    /// <summary>The installed updater next to this app, when this copy runs from %ProgramFiles%\Unmark\app (or legacy &lt;version&gt;\app).</summary>
     public string? SetupPath { get; }
     public bool CanInstallInPlace => SetupPath is not null;
 
@@ -273,15 +273,14 @@ public sealed partial class UpdateService : ObservableObject
         {
             var psi = new ProcessStartInfo(setup, InstallLayout.UpdateArguments(version))
             {
-                UseShellExecute = true,
-                Verb = "runas", // only the updater is elevated, after the Windows prompt
-                // The app shows the progress; the updater's console stays hidden (--no-pause: nothing waits for Enter).
-                WindowStyle = ProcessWindowStyle.Hidden,
-                WorkingDirectory = Environment.SystemDirectory, // never hold a handle on a version folder the updater may replace
+                // Run unmark-setup unelevated (P): it requests UAC itself (E), closes this UI only after the new
+                // package is downloaded and verified, swaps %ProgramFiles%\Unmark in place, and relaunches the new
+                // Unmark.exe unelevated (--launch). Keeping UseShellExecute=false avoids an extra console window.
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                WorkingDirectory = Environment.SystemDirectory, // never hold a handle on the install folder
             };
             AppLog.Info($"Starting '{setup}' {psi.Arguments}");
-            // ShellExecuteEx with "runas" returns only once the UAC prompt is answered: off the UI thread, so the window
-            // keeps responding meanwhile. Declining still surfaces here as Win32Exception 1223.
             using var p = await Task.Run(() => Process.Start(psi));
             if (p is null)
             {
@@ -327,7 +326,7 @@ public sealed partial class UpdateService : ObservableObject
         }
         Fail(ExitCodeText(exitCode), exitCode switch
         {
-            8 => InfoBarSeverity.Informational,
+            2 or 8 => InfoBarSeverity.Informational,
             5 or 9 => InfoBarSeverity.Warning,
             _ => InfoBarSeverity.Error,
         });

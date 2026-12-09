@@ -79,24 +79,28 @@ struct SignerPolicy {
 
 struct Activation {
     Version version;
-    std::wstring version_dir;
+    std::wstring version_dir;  // the active installation directory (Layout::install_dir)
     std::optional<Version> previous;
-    std::uint64_t removed_versions = 0;
+    std::uint64_t removed_versions = 0;  // legacy 0.1.x version folders removed after switching
 };
 
-// Makes <root>\<v>.partial the current version: validate, stop the service, rename into
-// place, "<v>\unmark-service.exe --install", roll back to the previous version when the new
-// service does not run (rolled_back), then shortcut, Add/Remove Programs entry, Install key and
-// cleanup of older versions (all but the new and the previous one). A failure of one of those
-// late steps fails with installed_with_warnings: the new version runs regardless.
+// Makes <root>\.staging-<v> the active installation directly in <root>: validate, stop the
+// service and close processes under <root>, move existing top-level package entries into a
+// temporary .backup-<hex>, move staged entries into <root>, run "unmark-service.exe --install",
+// roll back from .backup-<hex> (or the legacy 0.1.x service) when the new service does not run
+// (rolled_back), then update shortcut, Add/Remove Programs entry, Install key, and delete the
+// backup plus any legacy versioned or temporary folders. A failure of one of those late
+// registration steps fails with installed_with_warnings: the new version runs regardless.
 [[nodiscard]] Outcome<Activation> activate_staged(Context& ctx, const Version& v,
                                                   const std::optional<InstallRecord>& previous,
-                                                  const SignerPolicy& signer);
+                                                  const SignerPolicy& signer,
+                                                  const std::wstring& trash_dir = {});
 
 struct InstallOptions {
     std::wstring package_dir;  // the directory unmark-setup.exe runs from
     Version version;           // the package version (this setup's own)
     bool allow_downgrade = false;
+    std::wstring trash_dir;    // same-volume admin-only directory for in-use backup images (optional)
     SignerPolicy signer;
 };
 [[nodiscard]] Outcome<Activation> install_package(Context& ctx, const InstallOptions& options);
@@ -105,6 +109,7 @@ struct UpdateOptions {
     std::optional<Version> requested;  // nullopt: the latest release (refused when disabled by policy)
     bool allow_downgrade = false;
     std::wstring staging_parent;       // admin-only download directory is created below it
+    std::wstring trash_dir;            // same-volume admin-only directory for in-use backup images (optional)
     SignerPolicy signer;
 };
 [[nodiscard]] Outcome<Activation> update(Context& ctx, const UpdateOptions& options);

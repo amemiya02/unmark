@@ -1,11 +1,12 @@
 #pragma once
 // Installed layout and the file system work of unmark-setup.
 //
-//   %ProgramFiles%\Unmark\             install root: admin-writable only, readable by Users
-//       <ver>\                         one complete package per version (side by side, so a
-//                                      running UI never blocks an update)
-//       <ver>.partial\                 a package being copied / extracted (never executed)
-//       <ver>.retired-<hex>\           a same-version tree moved aside by a reinstall
+//   %ProgramFiles%\Unmark\             install root: admin-writable only, readable by Users;
+//                                      holds the single active installation directly so shortcuts,
+//                                      taskbar pins and PATH entries stay stable across updates
+//       .staging-<ver>\                a package being copied / extracted (never executed)
+//       .backup-<hex>\                 the previous files while an update is being activated
+//       <ver>\                         legacy 0.1.x side-by-side folders (cleaned up on update)
 //
 // Every walk here refuses (packages) or never follows (removal) reparse points.
 
@@ -53,16 +54,17 @@ inline constexpr wchar_t k_sddl_private_dir[] = L"O:BAD:P(A;OICI;FA;;;SY)(A;OICI
 struct Layout {
     std::wstring root;  // normalized
 
-    [[nodiscard]] std::wstring version_dir(const Version& v) const;  // <root>\<ver>
-    [[nodiscard]] std::wstring staging_dir(const Version& v) const;  // <root>\<ver>.partial
+    [[nodiscard]] const std::wstring& install_dir() const noexcept { return root; }
+    [[nodiscard]] std::wstring staging_dir(const Version& v) const;          // <root>\.staging-<ver>
+    [[nodiscard]] std::wstring legacy_version_dir(const Version& v) const;   // <root>\<ver> (0.1.x)
 };
 
-enum class EntryKind : std::uint8_t { version, staging, retired, other };
+enum class EntryKind : std::uint8_t { version, staging, retired, backup, other };
 struct RootEntry {
     EntryKind kind = EntryKind::other;
     std::optional<Version> version;
 };
-// Classifies a direct child name of the install root.
+// Classifies a direct child name of the install root (temporary dirs and legacy 0.1.x folders).
 [[nodiscard]] RootEntry classify_root_entry(std::wstring_view name);
 
 // ---- package trees -----------------------------------------------------------------------------
