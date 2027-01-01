@@ -92,6 +92,10 @@ regional settings. (The WinRT `Windows.Globalization.ApplicationLanguages` does 
 `Unmark-32.png` is the 16-DIP title bar logo and `Unmark-64.png` the logo in Settings > About. `Assets\**` ships as
 content next to the exe.
 
+The sources are SVG: `assets\brand\unmark-logo.svg` for 64 px and up, and `assets\brand\small\unmark-<size>.svg` for
+16-48 px, which are drawn on the pixel grid of their size (scaling the large one down would blur the edges).
+`Unmark.ico` and `Unmark-256.png` are the same files as in `assets\brand`; replace both copies together.
+
 ## Updates
 Releases come from GitHub `amemiya02/unmark`: `GET https://api.github.com/repos/amemiya02/unmark/releases/latest` with
 `Accept: application/vnd.github+json` and `User-Agent: Unmark/<version>` only (no personal data, no token). Tags are

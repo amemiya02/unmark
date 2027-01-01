@@ -94,16 +94,8 @@
             <StackPanel Orientation="Horizontal" Spacing="16">
                 <Image Source="ms-appx:///Assets/Unmark-64.png" Width="64" Height="64" VerticalAlignment="Center" x:Uid="About_Logo" />
                 <StackPanel VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="Unmark" Style="{StaticResource SubtitleTextBlockStyle}">
-                        <TextBlock.Foreground>
-                            <!-- Brand gradient, used only here. -->
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Color="#7B61FF" Offset="0" />
-                                <GradientStop Color="#4C6FFF" Offset="0.5" />
-                                <GradientStop Color="#14B8C8" Offset="1" />
-                            </LinearGradientBrush>
-                        </TextBlock.Foreground>
-                    </TextBlock>
+                    <!-- Brand green (the slab of the icon), used only here; about the same contrast in both themes. -->
+                    <TextBlock Text="Unmark" Style="{StaticResource SubtitleTextBlockStyle}" Foreground="#168F77" />
                     <TextBlock x:Uid="About_Tagline" />
                     <TextBlock Text="{x:Bind ViewModel.AppVersionText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                 </StackPanel>

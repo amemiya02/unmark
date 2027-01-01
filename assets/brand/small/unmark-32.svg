@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Unmark">
+  <title>Unmark</title>
+  <defs>
+    <linearGradient id="um-body" x1="0" y1="8" x2="0" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1AA287"/>
+      <stop offset="1" stop-color="#0C7561"/>
+    </linearGradient>
+    <linearGradient id="um-piece" x1="0" y1="1" x2="0" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF7C47"/>
+      <stop offset="1" stop-color="#F04F1A"/>
+    </linearGradient>
+  </defs>
+  <!-- The slab: a slot cut to size leaves the letter U. -->
+  <path fill="#52D0B0" d="M2 11V9A1 1 0 0 1 3 8H10V11ZM30 11V9A1 1 0 0 0 29 8H22V11ZM10 20A2 2 0 0 0 12 22H20A2 2 0 0 0 22 20V24H10Z"/>
+  <path fill="url(#um-body)" d="M3 10H10V22A2 2 0 0 0 12 24H20A2 2 0 0 0 22 22V10H29A1 1 0 0 1 30 11V20A10 10 0 0 1 20 30H12A10 10 0 0 1 2 20V11A1 1 0 0 1 3 10Z"/>
+  <!-- The piece taken out: exactly the slot's shape, lifted straight up, so it can go straight back. -->
+  <path fill="#FFC3A0" d="M10 1H22V4H10Z"/>
+  <path fill="url(#um-piece)" d="M10 3H22V13A2 2 0 0 1 20 15H12A2 2 0 0 1 10 13Z"/>
+</svg>
