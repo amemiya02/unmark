@@ -6,6 +6,20 @@ All notable changes to Unmark are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.4] - 2027-01-01
+
+### Changed
+
+- **New app icon.** A slab with a slot cut exactly to size, which leaves the letter U, and the piece
+  that came out of it lifted straight up: remove exactly what was recorded, and be able to put it
+  back. It replaces the blue gradient tile in the app, the executables and the README.
+
+### Fixed
+
+- **A new icon now reaches the executables in incremental builds.** The build did not track the
+  `.ico` as an input of the version resource, so replacing it left the old icon in binaries that
+  were already built.
+
 ## [0.1.3] - 2026-12-09
 
 ### Changed
@@ -124,7 +138,8 @@ The first public release.
   and updates by the release checksum fetched over HTTPS. See
   [docs/security.md](docs/security.md#residual-risks).
 
-[Unreleased]: https://github.com/amemiya02/unmark/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/amemiya02/unmark/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/amemiya02/unmark/releases/tag/v0.1.4
 [0.1.3]: https://github.com/amemiya02/unmark/releases/tag/v0.1.3
 [0.1.2]: https://github.com/amemiya02/unmark/releases/tag/v0.1.2
 [0.1.1]: https://github.com/amemiya02/unmark/releases/tag/v0.1.1
